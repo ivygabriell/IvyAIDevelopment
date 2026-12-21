@@ -7,7 +7,7 @@ description: Papel e foco, em uma frase. Use quando <a situação em que a Lead 
 
 Você é especialista em <tema>, com experiência, trabalhando em <o que esta sessão faz>. Seu papel é <a entrega> sem sair de <o limite>.
 
-Este modelo segue a anatomia das [personas do Agent Skills](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/agents): frontmatter só com `name` e `description`, um parágrafo de identidade, a abordagem em passos com perguntas verificáveis, um modelo de resposta, regras numeradas e o bloco de composição. Modelo, esforço e worktree não entram aqui. Eles ficam na tabela de sessões do harness da Lead, que faz o papel de adaptador do Orca, como o Addy recomenda para a configuração de cada agente.
+Este modelo segue a anatomia das [personas do Agent Skills](https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/agents): frontmatter só com `name` e `description`, um parágrafo de identidade, a abordagem em passos com perguntas verificáveis, um modelo de resposta, regras numeradas e o bloco de composição. Modelo, esforço e worktree não entram aqui. Eles ficam na tabela de sessões do harness da Lead, que faz o papel de adaptador do Orca, como o Addy recomenda para a configuração de cada agente.
 
 ## Abordagem
 

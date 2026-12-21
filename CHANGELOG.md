@@ -2,6 +2,13 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 23.0.1 (2026-12-21)
+
+Fontes de skills atualizadas pela rotina semanal.
+
+- addyosmani/agent-skills: 57d90c8 → 6d9652e (0.6.20).
+- cloudflare/security-audit-skill: 15939b9 → ff8913c.
+
 ## 23.0.0 (2026-12-17)
 
 A `security-audit` da Cloudflare sobe de `c1c8a8c` para `15939b9`, e a triagem da auditoria acompanha os vereditos novos ([decisão 036](decisoes/036-auditoria-por-unidades.md)).

@@ -31,7 +31,7 @@ As skills de execução vêm de duas fontes externas, e a `metodo:project-showca
 
 ## Personas e comandos
 
-A Lead chama cada persona com contexto limpo ([detalhes](https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/docs/agents.md)):
+A Lead chama cada persona com contexto limpo ([detalhes](https://github.com/addyosmani/agent-skills/blob/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/docs/agents.md)):
 
 | Persona | Quando |
 |---|---|

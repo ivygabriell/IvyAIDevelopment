@@ -16,7 +16,7 @@
       "source": {
         "source": "github",
         "repo": "addyosmani/agent-skills",
-        "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+        "sha": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
       },
       "description": "Agent Skills, do Addy Osmani: as 26 skills, as 5 personas e os comandos /agent-skills:*, no SHA que o método usa."
     },
@@ -25,7 +25,7 @@
       "source": {
         "source": "github",
         "repo": "cloudflare/security-audit-skill",
-        "sha": "15939b9ecd55c2dcf402c1fb053d370ac94da467"
+        "sha": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f"
       },
       "description": "A skill security-audit, da Cloudflare, para a auditoria completa de segurança, no SHA que o método usa."
     }

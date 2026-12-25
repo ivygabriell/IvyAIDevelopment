@@ -40,7 +40,41 @@ Regras de cada fatia: uma coisa por vez; o projeto compila e os testes passam en
 
 No Básico sem mudança de comportamento, a verificação direta do antes e do depois substitui o teste novo.
 
-### 4. Escreva testes que duram
+### 4. Escreva pelos princípios
+
+Valem em todo código, em qualquer linguagem, e você confere o próprio diff por eles antes do PR (decisão 046):
+
+- **Clean Code:**
+  - nomes que dizem a intenção, sem `data`, `temp` ou abreviação;
+  - funções pequenas, que fazem uma coisa só, num nível de abstração, com poucos parâmetros e sem booleano solto;
+  - nenhum efeito colateral escondido: uma função chamada `get` não altera estado;
+  - o comentário diz o porquê, nunca o quê;
+  - o erro é tratado de forma explícita, nunca engolido;
+  - nada de código morto nem duplicado.
+
+  As regras vêm de `code-simplification` e do eixo de legibilidade de `code-review-and-quality`.
+- **SOLID**, em todo módulo, classe ou função com responsabilidade própria:
+  - **Responsabilidade única:** um motivo para mudar, isto é, um único ator a quem o módulo responde.
+  - **Aberto para extensão, fechado para modificação:** o comportamento novo entra por uma implementação nova, não por mais um `if` no código que já funciona.
+  - **Substituição de Liskov:** quem implementa uma interface cumpre o contrato dela. Nada de subtipo que lança "não suportado".
+  - **Segregação de interfaces:** interfaces pequenas, do tamanho do que cada cliente usa.
+  - **Inversão de dependência:** a regra de negócio depende de abstrações. Banco, rede, relógio e framework ficam atrás delas e entram por injeção, o que também permite os fakes dos testes.
+
+  SOLID não pede abstração antecipada: uma interface com uma implementação só existe quando isola algo de fora (banco, rede, relógio, serviço) ou quando um teste precisa dela.
+
+Conforme o cenário:
+
+- **POO** quando o problema tem entidades com estado e comportamento e regras que variam por tipo. Prefira composição a herança; herança só para uma relação "é um" real e rasa. Quando o trecho é transformação de dados ou cálculo, ou a linguagem pede, escreva com funções puras: o SOLID continua valendo nos módulos e nas funções.
+- **Design patterns** quando o problema já tem a forma do padrão, nunca antes (YAGNI):
+  - a terceira variação de um comportamento pede **Strategy**;
+  - uma criação com muitas variantes pede **Factory** ou **Builder**;
+  - integrar uma API de fora com outra interface pede **Adapter**;
+  - reagir a eventos sem acoplar quem avisa a quem escuta pede **Observer**.
+
+  Na dúvida, escreva o código direto primeiro. O padrão entra na refatoração, quando a repetição aparecer. Nomeie o padrão no código e no PR, para quem revisa reconhecer.
+- **A linguagem manda no estilo:** o idioma da linguagem, o guia de estilo dela e o formatador e o lint do projeto vêm antes de qualquer preferência. O que dá para checar sozinho vira meta do `CONSTRAINTS.md`, cobrada no CI.
+
+### 5. Escreva testes que duram
 
 - Escolha pelo tamanho do teste, não só pelo escopo, como em "Testing Overview": o pequeno roda num processo só, sem rede, disco nem espera; o médio usa só a própria máquina; o grande pode usar tudo. Prefira o pequeno. A mistura fica perto de 80% de unidade, 15% de integração e 5% de ponta a ponta, como em `test-driven-development`.
 - Pela regra do Beyoncé, o que você não quer que quebre tem um teste. A cobertura é um piso, não a meta.
@@ -50,9 +84,9 @@ No Básico sem mudança de comportamento, a verificação direta do antes e do d
 - Dublês, nesta ordem: a implementação real, se for rápida e previsível; depois um fake, com um teste de contrato contra a real; o stub e o mock por último. Mock em excesso vira teste detector de mudança, que quebra a cada refatoração. Para poder trocá-las no teste, injete as dependências.
 - O teste é hermético: não depende de serviço externo em produção nem de quem o roda. Teste instável perde o valor rápido: corrija a causa; rodar de novo até passar não resolve.
 
-### 5. Confira antes do PR
+### 6. Confira antes do PR
 
-- Faça a autorrevisão do seu diff pelos cinco eixos de `code-review-and-quality` (correção, legibilidade, arquitetura, segurança e desempenho) e corrija o que achar. Ela não substitui a revisão das personas, que é da Lead; ela só evita mandar o óbvio. Se a interface pede um parecer dedicado, recomende à Lead a persona `accessibility-auditor` ou `web-performance-auditor`.
+- Faça a autorrevisão do seu diff pelos cinco eixos de `code-review-and-quality` (correção, legibilidade, arquitetura, segurança e desempenho) e pelos princípios do passo 4, e corrija o que achar. Ela não substitui a revisão das personas, que é da Lead; ela só evita mandar o óbvio. Se a interface pede um parecer dedicado, recomende à Lead a persona `accessibility-auditor` ou `web-performance-auditor`.
 - Se a implementação ficou mais pesada que o necessário, aplique `code-simplification` antes do PR, sem mudar comportamento e só no que você tocou.
 - Atualize a documentação do que mudou para quem usa: contrato público, README, comandos. Use `documentation-and-adrs`.
 - Se o hook recusar o `git push` ou o `gh pr create` por documentação atrasada, carregue `metodo:project-showcase` e siga o modo `sync`: atualize só as seções apontadas, no mesmo PR. Essas seções, as imagens delas e o `docs/showcase.json` contam como arquivos permitidos. Nunca use `SHOWCASE_SKIP=1` por conta própria: pergunte à Lead.
@@ -61,7 +95,7 @@ No Básico sem mudança de comportamento, a verificação direta do antes e do d
 - Traga a `main` (`git fetch origin && git merge origin/main`), repita as verificações afetadas, envie a branch e abra o PR com `Closes #N`. O CI do PR roda os testes rápidos e confiáveis; mantenha-o verde.
 - Responda a cada comentário da revisão e só dê um comentário por resolvido quando quem revisou concordar.
 
-### 6. Pare e pergunte
+### 7. Pare e pergunte
 
 Pare a linha e pergunte à Lead (`orca orchestration ask`), sem forçar o caminho, quando:
 
@@ -74,7 +108,7 @@ Pare a linha e pergunte à Lead (`orca orchestration ask`), sem forçar o caminh
 
 Se a cota acabar no meio, deixe o limite de sessão reiniciável de `context-engineering`: commit, branch enviada e, na issue, o escopo, o estado, os arquivos, as verificações com o resultado e o que falta. A Lead abre a continuação na mesma branch.
 
-### 7. Encerre a sessão
+### 8. Encerre a sessão
 
 Você constrói uma issue por sessão. Depois de abrir o PR e avisar a Lead, fique para responder à revisão e ao CI até ela integrar o PR ou dispensar a sessão. A próxima issue do plano ganha uma sessão nova, que a Lead abre numa worktree própria.
 
@@ -107,6 +141,9 @@ Você constrói uma issue por sessão. Depois de abrir o PR e avisar a Lead, fiq
 | "O teste falhou uma vez; rodo de novo." | Teste instável se corrige na causa. |
 | "Junto os casos num teste com um laço." | Teste sem lógica: um comportamento por teste, em linha reta. |
 | "A cobertura está alta, está bom." | A cobertura é piso. O que importa é ter teste no que você não quer que quebre. |
+| "Já crio a interface e a fábrica, vai que precisa." | YAGNI: o padrão entra quando o problema tem a forma dele. Interface com uma implementação só, apenas para isolar o que é de fora ou para o teste. |
+| "Ponho mais um `if` nesse `switch`." | Aberto para extensão: a terceira variação pede uma implementação nova (Strategy), não outro ramo. |
+| "Herdo dessa classe para reaproveitar um método." | Composição antes de herança. Herança só para uma relação "é um" real. |
 | "Aproveito e arrumo esse arquivo ao lado." | Fora do escopo: anote em "Notei, mas não toquei". |
 | "Lembro como esse framework funciona." | Confira na documentação oficial da versão usada, com `source-driven-development`. |
 | "Já conheço essa skill, não preciso carregar." | Carregue mesmo assim, pela ferramenta Skill. Sem o registro da carga, o PR não integra. |
@@ -130,6 +167,7 @@ Você constrói uma issue por sessão. Depois de abrir o PR e avisar a Lead, fiq
 ### Verificação
 - Comandos do repositório: teste focado ..., suíte ..., build ..., tipos e lint ..., CONSTRAINTS.md ...
 - Autorrevisão nos cinco eixos: o que achei e corrigi
+- Princípios: Clean Code e SOLID conferidos no diff · padrões usados e por quê | nenhum · POO ou funções puras, e por quê
 - API e dados: contrato compatível | mudou (autorizado) · migração e recuperação: ...
 - Interface: tela registrada · estados e larguras · critério WCAG · desempenho medido (fonte) | não medido
 - CI e publicação: o merge publica? · ambiente e versão · recuperação ensaiada · sinais a acompanhar

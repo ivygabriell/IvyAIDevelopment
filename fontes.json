@@ -61,6 +61,18 @@
       "por": "OpenTelemetry, citado em observability-and-instrumentation"
     },
     {
+      "prefixo": "https://blog.cleancoder.com",
+      "por": "SOLID, de Robert C. Martin, nos princípios de código da Builder (decisão 046)"
+    },
+    {
+      "prefixo": "https://martinfowler.com",
+      "por": "YAGNI e as regras de desenho de Beck, de Martin Fowler (decisão 046)"
+    },
+    {
+      "prefixo": "https://refactoring.com",
+      "por": "catálogo de refatorações de Martin Fowler (decisão 046)"
+    },
+    {
       "prefixo": "https://www.designtokens.org",
       "por": "formato DTCG dos tokens do Designer (decisão 045)"
     }

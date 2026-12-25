@@ -1,7 +1,7 @@
 # 026 · Quanto verificar, quem aprova e o que vale como aprovação
 
 **Data:** 2026-11-28
-**Status:** aceita pela pessoa, sem caso real. Completa as decisões [019](019-fluxo-por-impacto.md) (trilhas), [022](022-integracao-direta-por-impacto.md) (integração direta) e [023](023-addy-e-cloudflare-como-fontes.md) (aprovação pelo plano).
+**Status:** aceita pela pessoa, sem caso real. Completa as decisões [019](019-fluxo-por-impacto.md) (trilhas), [022](022-integracao-direta-por-impacto.md) (integração direta) e [023](023-addy-e-cloudflare-como-fontes.md) (aprovação pelo plano). A tabela "Quanto verificar" foi substituída pelo roteiro da tarefa da [decisão 042](042-roteiro-da-tarefa.md) em 2026-12-25.
 
 ## Contexto
 

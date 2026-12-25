@@ -53,7 +53,7 @@ Trocar a cor de um botão e mexer no login não pedem o mesmo trabalho. A Lead e
 
 ![Três trilhas: Básico para ajuste local que volta com git revert, Padrão para comportamento novo sem área sensível e Profundo para área sensível ou o que é difícil de desfazer.](imagens/trilhas.svg)
 
-O tamanho da mudança não reduz a trilha. Uma linha no login continua no Profundo. [Quanto verificar](nucleo/01-fluxo-de-ponta-a-ponta.md#quanto-verificar)
+Toda tarefa segue o mesmo roteiro de 8 passos: entender, planejar, construir, verificar, revisar, integrar, publicar e a definição de pronto. A trilha muda só a profundidade de cada passo. O tamanho da mudança não reduz a trilha: uma linha no login continua no Profundo. [Roteiro da tarefa](nucleo/01-fluxo-de-ponta-a-ponta.md#roteiro-da-tarefa)
 
 ## Quem faz o quê
 

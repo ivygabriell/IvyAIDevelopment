@@ -225,7 +225,7 @@ Ao fim de um projeto, ou de um marco grande, o método aprende com ele. É o que
 
 ## Portões de aprovação
 
-A pessoa participa só das aprovações com **impacto potencialmente grande**; as demais, a Lead aprova ([decisão 013](../decisoes/013-lead-e-builders-com-codex-e-claude.md), que continua valendo para os gatilhos). Uma decisão é **da pessoa** quando aciona **pelo menos um gatilho**:
+A pessoa participa só das aprovações com **impacto potencialmente grande**; as demais, a Lead aprova ([decisão 026](../decisoes/026-matriz-de-verificacao-e-aprovacao.md) e [decisão 032](../decisoes/032-lead-integra-sem-impacto.md)). Uma decisão é **da pessoa** quando aciona **pelo menos um gatilho**:
 
 1. Muda **o que** será construído (escopo, critérios de aceite, prioridade).
 2. É **difícil ou impossível de desfazer** (apaga dados, reescreve histórico, configuração de conta).

@@ -360,7 +360,7 @@ checar('ciclo de um bug: a Lead completa a issue antes de entregar à Builder', 
 checar('CLAUDE.md do projeto: bug fora do escopo vira issue nova', ler('modelos/CLAUDE-projeto.md').includes('fora do escopo'));
 checar('agentes/lead: faz a triagem dos bugs', ler('modelos/agentes/lead.md').includes('triagem dos bugs'));
 checar('decisão 014: aceita sem caso real', ler('decisoes/014-fluxo-de-correcao-de-bugs.md').includes('sem caso real'));
-// Revisão final (Codex) da 4.0.0: o que ainda contradizia a decisão 013
+// Revisão final da 4.0.0: o que ainda contradizia os portões por gatilho
 checar('agentes/lead: merge sem gatilho não vai mais à pessoa (parte 8)', !ler('modelos/agentes/lead.md').includes('sempre por um portão: merge,'));
 checar('CLAUDE.md do projeto: integrar PR sem gatilho não pede confirmação', !ler('modelos/CLAUDE-projeto.md').includes('push, abrir ou integrar PR, deploy') && ler('modelos/CLAUDE-projeto.md').includes('gatilho'));
 for (const p of ['modelos/agentes/architect.md'])
@@ -396,7 +396,7 @@ checar('modelo de PR: requisitos atendidos e telas conferidas', ler('modelos/pul
 for (const p of ['modelos/CLAUDE-projeto.md'])
   checar(`${p}: nenhuma tela codada sem estar aprovada em processo/telas/; mudança de desenho vem antes do código`, ler(p).includes('processo/telas/') && ler(p).includes('antes do código'));
 checar('decisão 015: aceita sem caso real', ler('decisoes/015-requisitos-e-telas-antes-do-codigo.md').includes('sem caso real'));
-// Revisão do Codex da 5.0.0
+// Revisão da 5.0.0
 checar('sessões: a especificação da tarefa leva os requisitos e as telas', (sessoes.split('**Ciclo de uma tarefa:**')[1] || '').slice(0, 600).includes('requisitos (R-xx)'));
 checar('fluxo: o portão da Fase 2 só exige identidade e telas com interface', /\(com interface\)/.test((fase2.split('- **Portão:**')[1] || '').split('\n')[0]));
 checar('sessões: o Builder entra em tarefa de construção (API, interface, CI)', /\| Builder \|.*\| em tarefa de construção/.test(sessoes));
@@ -697,6 +697,10 @@ checar('023: VERSION é 11.0.0 ou maior', Number(versao.split('.')[0]) >= 11, ve
 const comCodex = vivos.flatMap(([n, t]) => t.split('\n').map((l, i) => (/codex|gpt-6|Ferramenta por papel|--agente\b|revisão cruzada|AGENTS-projeto/i.test(l.replace(/decisoes\/\d{3}-[a-z0-9-]+\.md/g, '')) ? `${n}:${i + 1}` : null)).filter(Boolean));
 checar('024: nada de Codex, ferramenta por papel, --agente ou revisão cruzada fora do histórico', comCodex.length === 0, comCodex.slice(0, 6).join(', '));
 checar('024: sai o modelo de AGENTS.md do projeto', !existsSync(join(RAIZ, 'modelos/AGENTS-projeto.md')));
+// Revisão do ponto 1 (2026-12-25): os arquivos ativos só citam o Claude Code, nem por link para as decisões da época do Codex (007, 010, 013)
+const linkCodex = vivos.flatMap(([n, t]) => t.split('\n').map((l, i) => (/decisoes\/0(07|10|13)-|decisão 0(07|10|13)\b/i.test(l) ? `${n}:${i + 1}` : null)).filter(Boolean));
+checar('024: nenhum arquivo ativo cita as decisões do Codex (007, 010, 013)', linkCodex.length === 0, linkCodex.slice(0, 6).join(', '));
+
 checar('024: o núcleo 02 diz que todas as sessões rodam no Claude Code', sessoes.includes('Todas as sessões rodam no Claude Code'));
 checar('024: VERSION é 12.0.0 ou maior', Number(versao.split('.')[0]) >= 12, versao);
 

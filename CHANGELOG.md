@@ -2,6 +2,14 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 24.0.1 (2026-12-25)
+
+Os arquivos ativos passam a citar só o Claude Code, como a pessoa pediu na revisão do método (ponto 1).
+
+- **Portões:** o núcleo 01 deixa de apoiar os gatilhos na decisão 013, da época do Codex, e cita as decisões 026 e 032, que valem hoje.
+- **Verificador:** recusa link ou citação das decisões 007, 010 e 013 fora do histórico. Dois comentários internos deixam de citar a ferramenta antiga.
+- O histórico (decisões, planos e este registro) continua como está.
+
 ## 24.0.0 (2026-12-25)
 
 A Lead passa a usar o `claude-opus-5-6`, e as outras sessões e os subagentes escolhem o modelo pela trilha da tarefa ([decisão 037](decisoes/037-modelo-pela-complexidade.md)).

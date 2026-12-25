@@ -206,10 +206,23 @@ checar('git/GitHub/CI: worktrees pelo Orca', ler('nucleo/05-git-github-e-ci.md')
 const promptCoord = ler('modelos/prompt-lead-orca.md');
 checar('prompt da Lead do Orca: não diz que a Lead é sempre Claude', !/sempre Claude/i.test(promptCoord));
 const secaoFerramentas = (sessoes.split('### Claude Code e passagens')[1] || '').split('\n### ')[0];
-for (const termo of ['--agent claude --model claude-opus-5-5', 'contrato da API', 'cota', 'comenta na issue onde parou', 'mesma branch', 'revisão independente'])
+for (const termo of ['claude-opus-5-6', 'tabela de sessões', 'contrato da API', 'cota', 'comenta na issue onde parou', 'mesma branch', 'revisão independente'])
   checar(`sessões: Claude Code e passagens (${termo})`, secaoFerramentas.includes(termo));
 const regraAntiga = ARQUIVOS_VIVOS.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => (/nunca as duas|nunca os dois|Agente principal:|um agente principal|uma ferramenta por projeto/i.test(l) ? `${f.slice(RAIZ.length + 1)}:${i + 1}` : null)).filter(Boolean));
 checar('regra de um agente principal fora do histórico (decisão 013)', regraAntiga.length === 0, regraAntiga.slice(0, 5).join(', '));
+// Decisão 037: o modelo das sessões é o claude-opus-5-6; o 5.5 só fica no histórico
+const modeloAntigo = ARQUIVOS_VIVOS.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => (l.includes('claude-opus-5-' + '5') ? `${f.slice(RAIZ.length + 1)}:${i + 1}` : null)).filter(Boolean));
+checar('modelo antigo fora do histórico (decisão 037)', modeloAntigo.length === 0, modeloAntigo.slice(0, 5).join(', '));
+// Decisão 037: a Lead usa o Opus 5.6; as outras sessões e os subagentes seguem a tabela da Lead, pela trilha; sem Fable
+const leadH = ler('modelos/agentes/lead.md');
+const tabelaModelos = (leadH.split('### 4. Abra as sessões')[1] || '').split('\n### ')[0];
+checar('Lead: tabela de modelos pela trilha (Básico, Padrão, Profundo) com Opus 5.6, Sonnet 5.6 e Haiku 5.5', ['| Papel | Básico | Padrão | Profundo |', 'claude-opus-5-6', 'claude-sonnet-5-6', 'claude-haiku-5-5'].every((t) => tabelaModelos.includes(t)));
+checar('Lead: a Auditoria e o security-auditor ficam sempre no Opus 5.6', /\| Auditoria \|[^\n]*claude-opus-5-6[^\n]*\|[^\n]*claude-opus-5-6[^\n]*\|[^\n]*claude-opus-5-6/.test(tabelaModelos) && /\| `security-auditor` \|[^\n]*claude-opus-5-6/.test(tabelaModelos));
+checar('Lead: o modelo segue a trilha, sobe quando trava e fica registrado na issue', ['sobe de trilha', 'duas tentativas', 'registre na issue o modelo'].every((t) => tabelaModelos.includes(t)));
+checar('Builder: duas tentativas sem avanço param e voltam à Lead (decisão 037)', ler('modelos/agentes/builder.md').includes('Duas tentativas na mesma causa sem avanço'));
+const comFable = ARQUIVOS_VIVOS.filter((f) => /claude-fable|\bFable\b/.test(readFileSync(f, 'utf8')) && !/o método não usa o Fable/i.test(readFileSync(f, 'utf8')));
+checar('nenhum arquivo ativo usa o Fable (decisão 037)', comFable.length === 0, comFable.map((f) => f.slice(RAIZ.length + 1)).join(', '));
+checar('Lead: diz que o método não usa o Fable', tabelaModelos.includes('O método não usa o Fable'));
 const issueModelo = ler('modelos/issue-tarefa.yml');
 checar('issue: campo "Plano e passo" (a issue basta numa passagem)', issueModelo.includes('label: Plano e passo'));
 checar('memória do projeto: anota a ferramenta e as passagens por tarefa', ler('modelos/memoria-do-projeto.md').includes('passagens'));
@@ -255,7 +268,7 @@ function checarHarness(nome) {
   checar(`agentes/${nome}: composição no formato do Addy (chame diretamente, chame por, não chame de outra sessão)`, ['**Chame diretamente quando:**', '**Chame por:**', '**Não chame de outra sessão.**'].every((t) => compo.includes(t)));
   checar(`agentes/${nome}: lê o CLAUDE.md do projeto`, texto.includes('CLAUDE.md') && !texto.includes('AGENTS.md'));
   const comandos = texto.split('\n').filter((l) => l.includes('worker-start --') || /^\s*\| .* \| `--agent/.test(l));
-  checar(`agentes/${nome}: abre sessões no Claude Code (--agent claude --model claude-opus-5-5)`, comandos.every((l) => l.includes('--agent claude --model claude-opus-5-5')), comandos.find((l) => !l.includes('--agent claude')) || '');
+  checar(`agentes/${nome}: abre sessões no Claude Code com um modelo da tabela (decisão 037)`, comandos.every((l) => /--agent claude --model (claude-opus-5-6|claude-sonnet-5-6|<modelo>) /.test(l)), comandos.find((l) => !/--agent claude --model (claude-opus-5-6|claude-sonnet-5-6|<modelo>) /.test(l)) || '');
   if (nome === 'lead') checar('agentes/Lead: integra e cria portões (gh pr merge, gate-create)', texto.includes('gh pr merge') && texto.includes('gate-create'));
   else checar(`agentes/${nome}: nunca integra e fala pelo Orca (orca orchestration)`, /nunca integra/i.test(texto) && texto.includes('orca orchestration'));
   checar(`agentes/${nome}: sem links relativos (o harness vai para dentro do projeto)`, !/\]\((?!https?:)/.test(texto));
@@ -518,7 +531,7 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
     checar('novo-projeto.sh: DESENVOLVIMENTO.md explica o modo Orca', dev.includes('Orca'));
     checar('novo-projeto.sh: não cria AGENTS.md nem o cita (decisão 024)', !existsSync(join(alvo, 'AGENTS.md')) && !dev.includes('AGENTS.md'));
     const linhaPapel = (texto, papel) => (texto.match(new RegExp(`^\\| ${papel} \\| ([^|]+) \\|`, 'm')) || [])[1]?.trim();
-    checar('novo-projeto.sh: o projeto usa só o Claude Code, com claude-opus-5-5', dev.includes('Ferramenta: Claude Code') && dev.includes('claude-opus-5-5') && !/codex|gpt-6|Ferramenta por papel/i.test(dev));
+    checar('novo-projeto.sh: o projeto usa só o Claude Code, com claude-opus-5-6', dev.includes('Ferramenta: Claude Code') && dev.includes('claude-opus-5-6') && !/codex|gpt-6|Ferramenta por papel/i.test(dev));
     checar('novo-projeto.sh: DESENVOLVIMENTO.md tem a seção Aprovações com os seis gatilhos', dev.includes('## Aprovações') && ['o que** será construído', 'desfazer', 'usuários reais', 'dinheiro ou muita cota', 'aceita um risco', 'regras do jogo'].every((g) => (dev.split('## Aprovações')[1] || '').includes(g)));
     const memProj = existsSync(join(alvo, 'processo/memoria-do-projeto.md')) ? readFileSync(join(alvo, 'processo/memoria-do-projeto.md'), 'utf8') : '';
     checar('novo-projeto.sh: memória anota agente e retrabalho por tarefa', memProj.includes('retrabalho'));

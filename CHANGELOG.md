@@ -2,6 +2,17 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 24.0.0 (2026-12-25)
+
+A Lead passa a usar o `claude-opus-5-6`, e as outras sessões e os subagentes escolhem o modelo pela trilha da tarefa ([decisão 037](decisoes/037-modelo-pela-complexidade.md)).
+
+- **Modelo da Lead:** sobe do `claude-opus-5-5` para o `claude-opus-5-6`, o mesmo que a pessoa já usa.
+- **Tabela de modelos:** fica no harness da Lead. O Builder usa o Sonnet 5.6 no Básico e o Opus 5.6 no Padrão e no Profundo. A Auditoria e o `security-auditor` ficam sempre no Opus 5.6, e os subagentes de busca usam o Haiku 5.5. O método não usa o Fable.
+- **Sobe quando trava:** duas tentativas na mesma causa sem avanço param a sessão, e a Lead reabre a tarefa com o Opus 5.6 na mesma branch. A regra entra no harness da Builder.
+- **Registro:** a issue anota o modelo de cada sessão, e a memória do projeto mede o consumo e o retrabalho por modelo.
+- **Verificador:** recusa o modelo antigo fora do histórico, sessão aberta com modelo fora da tabela e o Fable.
+- **Versão maior:** muda a regra de modelo do núcleo 02.
+
 ## 23.0.0 (2026-12-17)
 
 A `security-audit` da Cloudflare sobe de `c1c8a8c` para `15939b9`, e a triagem da auditoria acompanha os vereditos novos ([decisão 036](decisoes/036-auditoria-por-unidades.md)).

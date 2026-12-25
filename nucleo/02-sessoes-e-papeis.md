@@ -102,7 +102,7 @@ O [Orca](https://github.com/stablyai/orca) coordena vários agentes de código, 
 
 | Sessões abertas à mão | Com o Orca |
 |---|---|
-| A pessoa abre uma sessão por tarefa e cola o [prompt da Builder](../modelos/prompt-builder.md) | A Lead abre o agente na worktree com `orca orchestration worker-start --agent claude --model claude-opus-5-5`, passando a especificação da tarefa |
+| A pessoa abre uma sessão por tarefa e cola o [prompt da Builder](../modelos/prompt-builder.md) | A Lead abre o agente na worktree com `orca orchestration worker-start --agent claude --model claude-opus-5-6`, passando a especificação da tarefa |
 | `nova-tarefa.sh` cria a worktree | O Orca cria a worktree (`worker-start --worktree new-child`, ou `orca worktree create`) |
 | A Builder comenta na issue e a pessoa avisa a Lead | O agente pergunta com `orca orchestration ask` e espera; a Lead responde com `orca orchestration reply` |
 | A pessoa acompanha cada terminal | A Lead espera com `orca orchestration check --wait` e o painel do Orca avisa quando um agente termina |
@@ -128,12 +128,12 @@ O [Orca](https://github.com/stablyai/orca) coordena vários agentes de código, 
 
 ### Claude Code e passagens
 
-**Todas as sessões rodam no Claude Code**, com o modelo `claude-opus-5-5` ([decisão 024](../decisoes/024-so-claude-code.md)): a Lead, o Designer, as Builders e os revisores. No Orca, toda sessão abre com `--agent claude --model claude-opus-5-5`, e cada uma lê o `CLAUDE.md` do projeto no início.
+**Todas as sessões rodam no Claude Code** ([decisão 024](../decisoes/024-so-claude-code.md)): a Lead, o Designer, as Builders e os revisores. A Lead usa sempre o `claude-opus-5-6`. As outras sessões e os subagentes usam o modelo da tabela de sessões do harness da Lead, escolhido pela trilha da tarefa ([decisão 037](../decisoes/037-modelo-pela-complexidade.md)). No Orca, toda sessão abre com `--agent claude --model <modelo>`, e cada uma lê o `CLAUDE.md` do projeto no início.
 
 - **Revisão independente:** no Padrão e no Profundo, o PR recebe a revisão de uma persona do Agent Skills (`code-reviewer`, `test-engineer` e as outras, conforme o risco) ou de outra sessão com contexto limpo. Nunca da sessão que construiu. No Básico, a revisão focada da Lead basta.
 - **Passagem quando a cota acaba no meio da tarefa:** a Builder faz commit, envia a branch e **comenta na issue onde parou** e qual é o próximo passo. Quando a cota volta, a Lead abre outra sessão na **mesma branch**, e ela continua a partir do comentário e do campo "Plano e passo" da issue. O estado vive no Git e na issue, nunca só na conversa.
 - **Contrato primeiro, quando back e front correm em paralelo.** Antes da primeira tarefa de construção, uma tarefa fecha o **contrato da API** num arquivo do repositório (`processo/contrato-api.md`, ou o formato que a stack pedir, como OpenAPI), e a pessoa aprova num portão. Depois, o contrato só muda por uma tarefa própria: a mudança que quebra quem usa passa por um portão da pessoa; a aditiva (um campo novo opcional), pela Lead. Cada lado tem a sua pasta (por exemplo, `back/` e `front/`, decididas na Fase 2), e os **arquivos comuns** (CI, dependências da raiz, contrato, memória do projeto) têm um dono só, nunca duas tarefas ao mesmo tempo.
-- **Medição.** A memória do projeto anota, por tarefa, as passagens, se houve retrabalho e por quê, e o consumo.
+- **Medição.** A memória do projeto anota, por tarefa, o modelo de cada sessão, as passagens, se houve retrabalho e por quê, e o consumo.
 
 **O que observar no primeiro projeto:** quantas passagens houve e se alguma perdeu trabalho; se a revisão independente achou o que a Builder não achou; quantas sessões em paralelo a cota aguentou.
 
@@ -154,7 +154,7 @@ Cada papel tem um harness, e o harness é a fonte de regras do papel: os prompts
 
 - **Harnesses:** o gerador copia sempre os modelos de [`modelos/agentes/`](../modelos/agentes/) para `processo/agentes/`. Cada harness segue a anatomia das personas do Agent Skills ([decisão 025](../decisoes/025-agentes-como-personas.md)): frontmatter com `name` e `description`, um parágrafo de identidade, a abordagem em passos com perguntas verificáveis, um modelo de resposta em markdown, regras numeradas e o bloco de composição (chame diretamente quando, chame por, não chame de outra sessão). Modelo, esforço e worktree ficam na tabela de sessões do harness da Lead.
 - **Composição:** a Lead aciona as revisões especializadas e reúne os pareceres. Um parecerista recomenda outra revisão à Lead; não a chama. O escopo e os portões do projeto governam o uso de skills e personas.
-- **Modelo:** `claude-opus-5-5` em todas as sessões. O esforço varia por papel e vai em todo `worker-start` (`--agent claude --model claude-opus-5-5 --effort <esforço>`).
+- **Modelo:** a Lead usa o `claude-opus-5-6`. As outras sessões e os subagentes seguem a tabela de modelos do harness da Lead, pela trilha (Sonnet 5.6, Opus 5.6 ou Haiku 5.5; o método não usa o Fable). O modelo e o esforço vão em todo `worker-start` (`--agent claude --model <modelo> --effort <esforço>`).
 - **No Orca:** mantenha o padrão **Settings → Orchestration → Nested worker depth = 1**. A Lead abre todas as sessões com `worker-start --worktree new-child`, da pasta principal. A dúvida de qualquer sessão (`ask`) chega direto à Lead, que leva à pessoa só o que é dela decidir.
 - **Worktrees e visibilidade:** a pessoa vê cada agente no Orca, na sua worktree, sempre **filha da worktree principal**. O Designer, a Auditoria ou um guia em sessão própria fica na worktree do papel (`worker-start --worktree new-child --name <papel>`). Cada Builder fica numa worktree por issue (`builder-12-login`, branch `builder/12-login`: o Orca tira a branch do `--name`). **Nome da Builder:** `Builder #<issue> · <resumo>` no `--display-name` (por exemplo, `Builder #12 · login`). A issue é a identidade única (leva à issue, à branch e ao PR), e o resumo dá o assunto. O mesmo nome vai no título do PR e nos comentários da issue. As outras sessões aparecem só com o nome do papel (`--display-name Designer`). Sem o Orca, a branch segue o `nova-tarefa.sh` (`feat/12-login`) e o nome vai na issue e no PR. Quem só revisa lê a worktree do trabalho; numa worktree, só a dona da tarefa escreve. Testado no Orca 1.4.241.
 - **Limite de sessões:** o mesmo de [Limites e custo](#limites-e-custo): no máximo 4 sessões (a Lead, o Designer e até duas Builders) e uma Builder por padrão. Uma sessão própria do Product, do Architect ou da Auditoria entra no lugar de uma Builder.

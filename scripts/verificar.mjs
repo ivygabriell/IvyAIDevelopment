@@ -979,7 +979,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
     checar(`referências do Architect: cita ${url}`, refArq.includes(url));
   for (const termo of ['sustentável', 'trade-offs', 'mais simples', 'lei de Hyrum', 'regra da versão única', 'contrato primeiro', 'erros consistentes', 'acrescentar', 'fronteiras de confiança', 'ativos', 'STRIDE', 'casos de abuso', 'risco residual', 'Alternativas consideradas', 'Data', 'substituída', 'processo/decisoes/', 'como removeríamos'])
     checar(`agentes/architect: aplica o conceito "${termo}"`, arq.includes(termo));
-  checar('agentes/architect: sem conceitos de fora das fontes do Addy', !/Nygard|AIP-180|\bC4\b|monólito|Monolith|compatibilidade de fonte|contêineres|arquitetura\.md/.test(arq + refArq));
+  checar('agentes/architect: sem conceitos de fora das fontes aprovadas (o Addy e, desde a decisão 047, as de system design)', !/Nygard|AIP-180|\bC4\b|compatibilidade de fonte|contêineres|arquitetura\.md/.test(arq + refArq));
   checar('agentes/architect: tem a tabela de desculpas e respostas', arq.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(arq));
   for (const sk of ['api-and-interface-design', 'source-driven-development', 'documentation-and-adrs', 'doubt-driven-development', 'deprecation-and-migration', 'security-and-hardening', 'observability-and-instrumentation'])
     checar(`agentes/architect: usa a skill ${sk}`, arq.includes(`\`${sk}\``));
@@ -1543,7 +1543,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('043: a abertura do núcleo 01 separa as fases do plano, da tarefa e do fechamento', /Fases 0 a 3[^\n]*uma vez por plano/.test(fl.split('## Ciclo do Agent Skills')[0]));
   checar('043: o ciclo do Agent Skills junta 4 a 6 numa linha', fl.includes('| 4–6 · Executar cada tarefa |') && !/^\| [456] · /m.test(fl));
   const f2 = sec('## Fase 2 · Desenho e spec');
-  checar('043: o detalhe do Designer sai da Fase 2 (fica no harness)', !f2.includes('do token à tela, 1)') && !f2.includes('tokens (cores, tipografia') && f2.length < 3300, String(f2.length));
+  checar('043: o detalhe do Designer sai da Fase 2 (fica no harness)', !f2.includes('do token à tela, 1)') && !f2.includes('tokens (cores, tipografia') && f2.length < 3600, String(f2.length));
   checar('043: as Fases 2 e 3 dimensionam pelo roteiro, sem repetir a profundidade', f2.includes('#roteiro-da-tarefa') && sec('## Fase 3 · Plano').includes('#roteiro-da-tarefa'));
   const f7 = sec('## Fase 7 · Publicar');
   checar('043: a publicação e a auditoria são issues do plano, e aprovar o plano as autoriza', f7.includes('issue') && /aprovar o plano/i.test(f7) && !f7.includes('a pessoa autoriza a publicação') && f7.includes('fora do plano'));
@@ -1601,6 +1601,26 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
     checar(`046: a referência da Builder cita ${url}`, r46.includes(url));
   checar('046: a referência cita os livros Clean Code e Design Patterns', r46.includes('*Clean Code*') && r46.includes('*Design Patterns*'));
   { const v = versao.split('.').map(Number); checar('046: decisão registrada e VERSION 31.1.0 ou maior', existsSync(join(RAIZ, 'decisoes/046-principios-de-codigo.md')) && (v[0] > 31 || (v[0] === 31 && v[1] >= 1)), versao); }
+}
+
+// 31.2.0 (decisão 047): system design, estilos de arquitetura e escolha da stack, decididos em cada projeto
+{
+  const a47 = ler('modelos/agentes/architect.md');
+  const r47 = ler('modelos/referencias/architect.md');
+  const sd47 = (a47.split('### 3. Faça o system design')[1] || '').split('\n### ')[0];
+  const est47 = (a47.split('### 4. Escolha o estilo e a stack')[1] || '').split('\n### ')[0];
+  checar('047: o Architect faz o system design com requisitos não funcionais em números', sd47.length > 0 && ['latência', 'disponibilidade', 'consistência', 'SLO', 'estimativa', 'cache', 'fila', 'banco', 'backup'].every((t) => sd47.includes(t)) && /escalável/.test(sd47));
+  checar('047: o catálogo de estilos diz quando usar e quando evitar cada um', ['Monolito modular', 'Camadas', 'Hexagonal', 'Microsserviços', 'Orientado a eventos', 'CQRS', 'Web, fila e worker'].every((t) => est47.includes(`| **${t}`)) && est47.includes('| Estilo | Quando usar | Quando evitar |'));
+  checar('047: cada projeto decide o estilo e a stack num ADR, com quando revisitar', /cada projeto decide/i.test(est47) && est47.includes('ADR') && /revisitar/.test(est47));
+  checar('047: a stack se escolhe por critérios e vai para a linha Stack', ['suporte de longo prazo', 'documentação oficial', 'custo', 'linha `Stack:`'].every((t) => est47.includes(t)) && /^- \*\*Stack:\*\*/m.test(ler('modelos/CLAUDE-projeto.md')));
+  checar('047: os padrões de resiliência entram pelo catálogo', ['Retry', 'Circuit Breaker', 'Cache-Aside', 'Queue-Based Load Leveling', 'Saga', 'Strangler Fig'].every((t) => a47.includes(t)));
+  checar('047: o modelo de requisitos tem os requisitos não funcionais', /## Requisitos não funcionais/.test(ler('modelos/modelo-requisitos.md')));
+  checar('047: a Fase 2 traz o system design, o estilo e a stack', /system design/.test((fluxo.split('## Fase 2 · Desenho e spec')[1] || '').split('\n## ')[0]) && fluxo.includes('047-system-design-e-stack.md'));
+  for (const url of ['https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/', 'https://learn.microsoft.com/en-us/azure/architecture/patterns/', 'https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html', 'https://sre.google/sre-book/service-level-objectives/', 'https://sre.google/sre-book/addressing-cascading-failures/', 'https://alistair.cockburn.us/hexagonal-architecture/', 'https://martinfowler.com/articles/microservices.html', 'https://martinfowler.com/bliki/MonolithFirst.html', 'https://martinfowler.com/bliki/CQRS.html', 'https://12factor.net/'])
+    checar(`047: a referência do Architect cita ${url}`, r47.includes(url));
+  checar('047: a referência cita Designing Data-Intensive Applications', r47.includes('*Designing Data-Intensive Applications*'));
+  const v = versao.split('.').map(Number);
+  checar('047: decisão registrada e VERSION 31.2.0 ou maior', existsSync(join(RAIZ, 'decisoes/047-system-design-e-stack.md')) && (v[0] > 31 || (v[0] === 31 && v[1] >= 2)), versao);
 }
 
 // 22.0.0 (decisão 035): a project-showcase entra no plugin, e os hooks dele seguram a documentação atrasada

@@ -14,6 +14,7 @@ O que vale só aqui. A Lead preenche e mantém esta seção; as regras do métod
 
 - **Publicação:** (o merge na `main` põe no ar, ou a produção sai por release; o mesmo `merge_publica` de `processo/aprovacoes.json`)
 - **Jira:** (a chave do projeto Scrum que espelha o plano, como `ABC`, ou "não usa"; a Lead mantém a sprint e os tickets pelo MCP da Atlassian)
+- **Stack:** (linguagem e versão, framework, banco e hospedagem, escolhidos na Fase 2 e registrados num ADR)
 - **Telas:** (caminho do arquivo `.figcraft` do FigCraft; o registro em `processo/telas/` é a fonte; "sem interface" se não houver)
 - **Comandos:**
   - Testes: (preencha)

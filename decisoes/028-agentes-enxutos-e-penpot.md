@@ -1,7 +1,7 @@
 # 028 · Menos agentes, uma Builder por padrão e o Penpot no Designer
 
 **Data:** 2026-11-28
-**Status:** aceita pela pessoa, sem caso real. Revê a [decisão 008](008-agentes-especialistas.md) (especialistas), a [020](020-harnesses-agent-skills.md) (oito harnesses) e, na ferramenta de desenho, a [023](023-addy-e-cloudflare-como-fontes.md).
+**Status:** aceita pela pessoa, sem caso real. O limite de sessões (no máximo 4 e uma Builder por padrão) foi substituído pela [decisão 039](039-sessoes-em-paralelo.md) em 2026-12-25: uma Builder por issue pronta, sem colisão, até a cota. Revê a [decisão 008](008-agentes-especialistas.md) (especialistas), a [020](020-harnesses-agent-skills.md) (oito harnesses) e, na ferramenta de desenho, a [023](023-addy-e-cloudflare-como-fontes.md).
 
 ## Contexto
 

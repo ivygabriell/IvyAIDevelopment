@@ -80,14 +80,13 @@
       ],
       "seen": {
         "modelos/agentes/architect.md": "b0a1f021cc6c",
-        "modelos/agentes/builder.md": "518d6176556b",
+        "modelos/agentes/builder.md": "42d3370cdebf",
         "modelos/agentes/designer.md": "21e115aa943e",
-        "modelos/agentes/lead.md": "328c06db7c53",
+        "modelos/agentes/lead.md": "a70499eedd8b",
         "modelos/agentes/product.md": "9107b561cb29",
-        "nucleo/02-sessoes-e-papeis.md": "6aff3c19a159"
+        "nucleo/02-sessoes-e-papeis.md": "c197dbc54e37"
       },
-      "text": "3bf2dec313ae",
-      "note": "só mudou onde ficam os parâmetros do projeto (seção Este projeto do CLAUDE.md); o texto da seção continua certo"
+      "text": "071bc898acd9"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",
@@ -215,12 +214,13 @@
         "modelos/memoria-do-projeto.md": "1df69937e159",
         "modelos/modelo-criterios-de-aceite.md": "9c3925f47a27",
         "modelos/modelo-requisitos.md": "2c6a0fff3d98",
-        "modelos/nova-tarefa.sh": "31f775022b46",
+        "modelos/nova-tarefa.sh": "5f514003671b",
         "modelos/pull_request_template.md": "7c6cea4f0b67",
         "modelos/remover-tarefa.sh": "d368a413a717",
         "scripts/novo-projeto.sh": "e56bf7dcbfc3"
       },
-      "text": "d1221d4093fc"
+      "text": "d1221d4093fc",
+      "note": "o script continua criando uma worktree por tarefa; só a faixa de portas cresceu"
     },
     {
       "doc": "imagens/src/identity.json",

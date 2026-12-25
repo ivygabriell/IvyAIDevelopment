@@ -131,7 +131,7 @@ const readme = ler('README.md');
     'imagens/banner.svg': ['IvyAIDevelopment', 'aprovo #12', 'main'],
     'imagens/caminho-do-pr.svg': ['A Builder abre o PR', 'O CI confere a política', 'As personas revisam', 'lead-integra', 'precisa-da-sua-aprovacao', 'O hook confere', 'main'],
     'imagens/trilhas.svg': ['Básico', 'Padrão', 'Profundo', 'git revert', 'área sensível'],
-    'imagens/equipe.svg': ['Você', 'Lead', 'Designer', 'Builder', 'Auditoria', 'Product', 'Architect', 'Nenhuma sessão abre outra', 'no máximo 4'],
+    'imagens/equipe.svg': ['Você', 'Lead', 'Designer', 'Builder', 'Auditoria', 'Product', 'Architect', 'Nenhuma sessão abre outra', 'não colidem'],
     'imagens/aprovacao.svg': ['A Lead integra sozinha', 'aprovo #N', 'Segurança', 'Pagamentos', 'Dados', 'Contrato da API', 'Publicação em produção', 'git revert', 'regras', 'CI e infraestrutura', 'precisa-da-sua-aprovacao', 'lead-integra', 'GitHub'],
   };
   for (const [cam, termos] of Object.entries(conteudo)) {
@@ -197,7 +197,10 @@ checar('fluxo: Fase 2 modela riscos com security-and-hardening', ((fluxo.split('
 const sessoes = ler('nucleo/02-sessoes-e-papeis.md');
 for (const termo of ['## Quando dividir', '## Quando NÃO dividir', 'Lead', 'Builder', '## Modos de falha'])
   checar(`sessões: ${termo}`, sessoes.includes(termo));
-checar('sessões: limite único de sessões (Lead, Designer e até duas Builders; uma Builder por padrão)', sessoes.includes('No máximo **4 sessões**') && sessoes.includes('Uma Builder por vez, por padrão') && !/9 sessões|até 3 agentes|1 Lead e 2 Builders/.test(sessoes));
+checar('039: sessões sem limite fixo, uma Builder por issue pronta, limitadas pela colisão e pela cota', ['Sem limite fixo de sessões', 'issue pronta', 'não colide', 'ponto quente', 'O limite é a cota'].every((t) => sessoes.includes(t)) && !sessoes.includes('No máximo **4 sessões**') && !sessoes.includes('Uma Builder por vez'));
+checar('039: modos de falha cobrem a cota esgotada com várias sessões', sessoes.includes('primeiro aviso de limite'));
+checar('039: a medição anota as sessões em paralelo e as colisões', /\*\*Medição\.\*\*[^\n]*sessões em paralelo[^\n]*colisões/.test(sessoes));
+checar('039: a faixa de portas das tarefas cobre 90 worktrees (3010 a 3099)', sessoes.includes('de 3010 a 3099') && ler('modelos/nova-tarefa.sh').includes('inicio + 90'));
 for (const termo of ['## Com o Orca', 'Lead', 'orchestration worker-start', 'gate-create', 'orchestration ask'])
   checar(`sessões: modo Orca (${termo})`, sessoes.includes(termo));
 checar('fluxo: Orca como modo de execução na Fase 3', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('Orca'));
@@ -946,9 +949,10 @@ checar('028: o núcleo 01 diz que as telas se desenham no Penpot', fluxo.include
 checar('028: VERSION é 16.0.0 ou maior', Number(versao.split('.')[0]) >= 16, versao);
 
 // Decisão 028: uma Builder por padrão, no máximo duas em paralelo, quando o plano marca fatias independentes
-const limiteVelho = vivos.filter(([, t]) => /9 sessões|até 3 agentes|no máximo 3 agentes|1 Lead e 2 Builders/.test(t)).map(([n]) => n);
+const limiteVelho = vivos.filter(([, t]) => /9 sessões|até 3 agentes|no máximo 3 agentes|1 Lead e 2 Builders|4 sessões|quatro sessões|até duas Builders|uma Builder por vez|uma Builder por padrão|duas só com fatias/i.test(t)).map(([n]) => n);
 checar('028: nenhum limite antigo de sessões fora do histórico', limiteVelho.length === 0, limiteVelho.join(', '));
-checar('028: a Lead abre uma Builder por padrão e a segunda só com fatias independentes', lead.includes('uma Builder por vez') && lead.includes('fatias independentes') && lead.includes('4 sessões'));
+checar('039: a Lead abre uma Builder para cada issue pronta que não colide, até o aviso de cota', ['uma Builder para cada issue pronta', 'colisão', 'primeiro aviso de limite', 'tragam a `main`'].every((t) => lead.includes(t)));
+checar('039: a decisão 028 aponta a substituição do limite', ler('decisoes/028-agentes-enxutos-e-penpot.md').includes('039-sessoes-em-paralelo.md'));
 checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima', ler('modelos/agentes/builder.md').includes('uma issue por sessão'));
 
 // 16.0.0: o Builder tem o mapa de cenários e a auditoria das skills do Addy para construir
@@ -1108,10 +1112,10 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   const comTodo = vivos.filter(([n, x]) => /(?<![\w-])todo\.md/.test(x) && n !== 'modelos/CLAUDE-projeto.md').map(([n]) => n);
   checar('030: as issues são a lista de tarefas; nenhum arquivo ativo pede o tasks/todo.md', comTodo.length === 0, comTodo.join(', '));
   checar('030: a tabela do CLAUDE.md do projeto diz que as issues substituem o tasks/todo.md', /planning-and-task-breakdown[^\n]*\|[^\n]*em vez do `tasks\/todo\.md`/.test(precM));
-  // Uma sessão de Builder por issue, aberta pela Lead em sequência
+  // Uma sessão de Builder por issue, aberta pela Lead (em paralelo quando não colidem, decisão 039)
   const bld = t('modelos/agentes/builder.md');
   checar('030: o Builder constrói uma issue por sessão e não pega a próxima', bld.includes('uma issue por sessão') && !/pegue a próxima tarefa|segue o plano em sequência/.test(bld));
-  for (const c of ['modelos/agentes/lead.md', 'nucleo/02-sessoes-e-papeis.md']) checar(`030: ${c} diz uma sessão de Builder por issue, em sequência`, t(c).includes('uma sessão por issue'));
+  for (const c of ['modelos/agentes/lead.md', 'nucleo/02-sessoes-e-papeis.md']) checar(`030: ${c} diz uma sessão de Builder por issue`, t(c).includes('uma sessão por issue'));
   const emSequencia = vivos.filter(([, x]) => /segue as tarefas do plano em sequência|segue o plano em sequência|pega a próxima depois de entregar/.test(x)).map(([n]) => n);
   checar('030: nenhum arquivo diz que a mesma Builder segue o plano', emSequencia.length === 0, emSequencia.join(', '));
   // Restos de versões antigas

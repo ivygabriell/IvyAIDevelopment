@@ -75,11 +75,14 @@ Um bug é um comportamento que diverge do combinado (critério de aceite, contra
 
 ## Worktrees e portas
 
-Uma **worktree** é uma segunda pasta do mesmo repositório, em outra branch, sem clonar de novo. Cada tarefa tem a sua, fora da pasta do projeto, com o seu próprio `node_modules` (ou equivalente) e a sua própria pasta de build. Atribua portas por faixa (por exemplo, a Lead na 3000, o preview na 3001 e as tarefas de 3010 a 3019) para os servidores não colidirem. Os scripts em [modelos](../modelos/) automatizam a criação e a remoção.
+Uma **worktree** é uma segunda pasta do mesmo repositório, em outra branch, sem clonar de novo. Cada tarefa tem a sua, fora da pasta do projeto, com o seu próprio `node_modules` (ou equivalente) e a sua própria pasta de build. Atribua portas por faixa (por exemplo, a Lead na 3000, o preview na 3001 e as tarefas de 3010 a 3099) para os servidores não colidirem. Os scripts em [modelos](../modelos/) automatizam a criação e a remoção.
 
 ## Limites e custo
 
-- No máximo **4 sessões** ao mesmo tempo, em qualquer modo: a Lead, o Designer e até duas Builders ([decisão 028](../decisoes/028-agentes-enxutos-e-penpot.md)). As personas não contam, porque são subagentes da Lead. Uma Builder por vez, por padrão: a Lead abre uma sessão por issue, em sequência, e cada uma constrói a sua tarefa com `/agent-skills:build`, num PR, com o contexto limpo. A sessão termina quando a Lead integra o PR, e a próxima abre para a issue seguinte. A segunda Builder só abre quando o plano marca as fatias como independentes (sem arquivos em comum, sem migração, com o contrato fechado), como em `planning-and-task-breakdown`. O gargalo é a revisão: mais Builders em paralelo só aumentam a fila de PRs.
+- **Sem limite fixo de sessões** ([decisão 039](../decisoes/039-sessoes-em-paralelo.md)). A Lead abre, ao mesmo tempo, uma Builder para cada **issue pronta**: as dependências já foram integradas, o contrato está fechado quando há um, e a tarefa **não colide** com nenhuma tarefa aberta. Cada Builder constrói a sua issue com `/agent-skills:build`, num PR, com o contexto limpo, e termina quando a Lead integra o PR.
+- **O que é colidir:** as listas de arquivos permitidos se cruzam; as duas tarefas tocam um **ponto quente** (dependências da raiz e o lockfile, migração, configuração de CI e os pontos quentes da lista do projeto); ou dividem estado (o mesmo banco de teste, a mesma conta externa). A tarefa que colide espera a outra ser integrada. O Designer, a Auditoria e os guias em sessão própria seguem a mesma regra; as personas não contam, porque são subagentes da Lead.
+- **O limite é a cota, não um número.** No primeiro aviso de limite de uso ou de taxa, a Lead para de abrir sessões. As abertas terminam ou passam a tarefa como na passagem por cota.
+- **A revisão acompanha:** a Lead revisa cada PR quando ele chega, na ordem das dependências, com as personas em paralelo. Depois de cada merge, as Builders abertas trazem a `main` antes de pedir a revisão.
 - A Lead fica **enxuta**: não relê o projeto inteiro, valida o que mudou e o que pode ter quebrado.
 - Tarefa pequena não precisa de sessão própria.
 - Dentro de **uma** sessão também dá para paralelizar com subagentes; isso é outra coisa: os subagentes não têm memória da conversa e devolvem um relatório.
@@ -89,6 +92,7 @@ Uma **worktree** é uma segunda pasta do mesmo repositório, em outra branch, se
 | Falha | Causa | Como evitar |
 |---|---|---|
 | Duas tarefas mexeram no mesmo arquivo | Listas de arquivos não conferidas | A Lead confere as listas ao abrir cada issue; tarefas que se cruzam vão em sequência |
+| A cota acabou com várias sessões abertas | A Lead seguiu abrindo sessões | No primeiro aviso de limite, a Lead para de abrir sessões; as abertas passam a tarefa como na passagem por cota |
 | Branch desatualizada gerou conflito | A Builder não trouxe a `main` | Regra do passo 5 do Builder; a proteção da `main` exige a branch em dia |
 | A Builder perguntou à pessoa | Prompt sem a regra | O [prompt](../modelos/prompt-builder.md) manda subir a dúvida para a Lead |
 | "CI verde" aceito como prova | Validação superficial | O checklist da Lead exige abrir o navegador e comparar com os critérios |
@@ -120,7 +124,7 @@ O [Orca](https://github.com/stablyai/orca) coordena vários agentes de código, 
 3. A Lead aplica os critérios de integração direta e verifica os gatilhos. Cria portão para autorização aplicável pendente. Registra decisões diretas no resumo por marco.
 4. Com a evidência completa e os portões resolvidos, integra o SHA verificado, confere a `main` e o CI e libera o agente.
 
-**Limite de sessões:** o mesmo de [Limites e custo](#limites-e-custo): uma Builder por padrão e no máximo 4 sessões.
+**Limite de sessões:** o mesmo de [Limites e custo](#limites-e-custo): uma Builder por issue pronta, sem colisão, até o aviso de cota.
 
 **Na Fase 9:** as conversas dos agentes ficam pesquisáveis com `orca search`; a sessão do método pode consultá-las (só leitura, com a autorização da pessoa) para recuperar correções feitas durante o trabalho.
 
@@ -133,7 +137,7 @@ O [Orca](https://github.com/stablyai/orca) coordena vários agentes de código, 
 - **Revisão independente:** no Padrão e no Profundo, o PR recebe a revisão de uma persona do Agent Skills (`code-reviewer`, `test-engineer` e as outras, conforme o risco) ou de outra sessão com contexto limpo. Nunca da sessão que construiu. No Básico, a revisão focada da Lead basta.
 - **Passagem quando a cota acaba no meio da tarefa:** a Builder faz commit, envia a branch e **comenta na issue onde parou** e qual é o próximo passo. Quando a cota volta, a Lead abre outra sessão na **mesma branch**, e ela continua a partir do comentário e do campo "Plano e passo" da issue. O estado vive no Git e na issue, nunca só na conversa.
 - **Contrato primeiro, quando back e front correm em paralelo.** Antes da primeira tarefa de construção, uma tarefa fecha o **contrato da API** num arquivo do repositório (`processo/contrato-api.md`, ou o formato que a stack pedir, como OpenAPI), e a pessoa aprova num portão. Depois, o contrato só muda por uma tarefa própria: a mudança que quebra quem usa passa por um portão da pessoa; a aditiva (um campo novo opcional), pela Lead. Cada lado tem a sua pasta (por exemplo, `back/` e `front/`, decididas na Fase 2), e os **arquivos comuns** (CI, dependências da raiz, contrato, memória do projeto) têm um dono só, nunca duas tarefas ao mesmo tempo.
-- **Medição.** A memória do projeto anota, por tarefa, o modelo de cada sessão, as passagens, se houve retrabalho e por quê, e o consumo.
+- **Medição.** A memória do projeto anota, por tarefa, o modelo de cada sessão, quantas sessões em paralelo havia, as colisões que escaparam da conferência, as passagens, se houve retrabalho e por quê, e o consumo.
 
 **O que observar no primeiro projeto:** quantas passagens houve e se alguma perdeu trabalho; se a revisão independente achou o que a Builder não achou; quantas sessões em paralelo a cota aguentou.
 
@@ -147,7 +151,7 @@ Cada papel tem um harness, e o harness é a fonte de regras do papel: os prompts
 |---|---|---|---|
 | Lead | coordenação, descoberta, spec, plano, validação final (QA) e integração | a pessoa abre | sempre |
 | Designer | UI e UX: identidade, design system e todas as telas no Penpot (Fase 2, antes do código), registro em `processo/telas/`; não escreve código do produto | sessão que a Lead abre | com interface (Fases 1 e 2, tela nova) |
-| Builder | constrói uma issue: API e dados, interface ou CI e publicação | sessão que a Lead abre, uma sessão por issue, em sequência | em tarefa de construção |
+| Builder | constrói uma issue: API e dados, interface ou CI e publicação | sessão que a Lead abre, uma sessão por issue; várias ao mesmo tempo quando as issues não colidem | em tarefa de construção |
 | Product | necessidade, requisitos R-xx com o peso, riscos e aceite | guia que a Lead aplica na própria sessão; sessão própria só quando o volume pede | Fases 0 a 2 e requisito novo |
 | Architect | estrutura, contrato da API, decisões técnicas e mapa de riscos de segurança | guia que a Lead aplica na própria sessão; sessão própria só quando o volume pede | decisão técnica, contrato, desenho inicial, mudança de exposição |
 | Auditoria | a `security-audit` da Cloudflare, sem harness, sob as regras do núcleo 03 | sessão que a Lead abre, com a aprovação da pessoa | antes da primeira publicação e em mudança relevante de exposição |
@@ -157,11 +161,11 @@ Cada papel tem um harness, e o harness é a fonte de regras do papel: os prompts
 - **Modelo e esforço:** a Lead usa o `claude-opus-5-6` com esforço `high`. As outras sessões e os subagentes seguem a tabela de modelos do harness da Lead, que dá o modelo (Sonnet 5.6, Opus 5.6 ou Haiku 5.5; o método não usa o Fable) e o esforço (`low`, `medium` ou `high`) pela trilha. Os dois vão em todo `worker-start` (`--agent claude --model <modelo> --effort <esforço>`).
 - **No Orca:** mantenha o padrão **Settings → Orchestration → Nested worker depth = 1**. A Lead abre todas as sessões com `worker-start --worktree new-child`, da pasta principal. A dúvida de qualquer sessão (`ask`) chega direto à Lead, que leva à pessoa só o que é dela decidir.
 - **Worktrees e visibilidade:** a pessoa vê cada agente no Orca, na sua worktree, sempre **filha da worktree principal**. O Designer, a Auditoria ou um guia em sessão própria fica na worktree do papel (`worker-start --worktree new-child --name <papel>`). Cada Builder fica numa worktree por issue (`builder-12-login`, branch `builder/12-login`: o Orca tira a branch do `--name`). **Nome da Builder:** `Builder #<issue> · <resumo>` no `--display-name` (por exemplo, `Builder #12 · login`). A issue é a identidade única (leva à issue, à branch e ao PR), e o resumo dá o assunto. O mesmo nome vai no título do PR e nos comentários da issue. As outras sessões aparecem só com o nome do papel (`--display-name Designer`). Sem o Orca, a branch segue o `nova-tarefa.sh` (`feat/12-login`) e o nome vai na issue e no PR. Quem só revisa lê a worktree do trabalho; numa worktree, só a dona da tarefa escreve. Testado no Orca 1.4.241.
-- **Limite de sessões:** o mesmo de [Limites e custo](#limites-e-custo): no máximo 4 sessões (a Lead, o Designer e até duas Builders) e uma Builder por padrão. Uma sessão própria do Product, do Architect ou da Auditoria entra no lugar de uma Builder.
+- **Limite de sessões:** o mesmo de [Limites e custo](#limites-e-custo): sem número fixo, uma Builder por issue pronta que não colide, até o primeiro aviso de cota.
 - **Arquivos comuns têm dono:** a Lead escreve, com os guias do Product e do Architect, o `SPEC.md`, o contrato da API, o `processo/seguranca.md`, o `tasks/` e o `CONSTRAINTS.md`, que a pessoa aprova. Uma Builder de CI e publicação põe as metas no CI. A Lead fica também com as dependências da raiz e a memória do projeto. As outras sessões mandam as notas da memória e das referências à Lead (`orca orchestration send --type status`), e ela grava.
 - **Integração:** só a Lead integra, fala com a pessoa e resolve portões. Padrão e Profundo têm revisão independente. O Básico tem verificação focada.
 
-**O que observar no primeiro projeto:** quantas sessões a cota aguentou; se a Lead virou gargalo aplicando os guias do Product e do Architect na própria sessão; se duas Builders cruzaram arquivos; se o `security-auditor` e a auditoria da Cloudflare acharam o que a Lead não acharia; se o MCP do Penpot ficou estável; se cada agente leu e seguiu o harness; o consumo por tarefa.
+**O que observar no primeiro projeto:** quantas sessões a cota aguentou; se a Lead virou gargalo aplicando os guias do Product e do Architect na própria sessão; se Builders em paralelo cruzaram arquivos; se o `security-auditor` e a auditoria da Cloudflare acharam o que a Lead não acharia; se o MCP do Penpot ficou estável; se cada agente leu e seguiu o harness; o consumo por tarefa.
 
 ## Como iniciar
 

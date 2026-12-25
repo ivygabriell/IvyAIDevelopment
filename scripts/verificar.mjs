@@ -697,6 +697,9 @@ checar('023: VERSION é 11.0.0 ou maior', Number(versao.split('.')[0]) >= 11, ve
 const comCodex = vivos.flatMap(([n, t]) => t.split('\n').map((l, i) => (/codex|gpt-6|Ferramenta por papel|--agente\b|revisão cruzada|AGENTS-projeto/i.test(l.replace(/decisoes\/\d{3}-[a-z0-9-]+\.md/g, '')) ? `${n}:${i + 1}` : null)).filter(Boolean));
 checar('024: nada de Codex, ferramenta por papel, --agente ou revisão cruzada fora do histórico', comCodex.length === 0, comCodex.slice(0, 6).join(', '));
 checar('024: sai o modelo de AGENTS.md do projeto', !existsSync(join(RAIZ, 'modelos/AGENTS-projeto.md')));
+// Revisão do ponto 1 (2026-12-25): a regra "o método é só leitura" sai do CLAUDE.md do projeto (repetia a metodo:consultar e pesava no contexto de toda sessão)
+checar('CLAUDE.md do projeto: sem a regra "o método é só leitura"', !/O método é só leitura/i.test(ler('modelos/CLAUDE-projeto.md')));
+checar('metodo:consultar: a cópia instalada continua só de leitura', ler('skills/consultar/SKILL.md').includes('nunca altere esses arquivos'));
 // Revisão do ponto 1 (2026-12-25): os arquivos ativos só citam o Claude Code, nem por link para as decisões da época do Codex (007, 010, 013)
 const linkCodex = vivos.flatMap(([n, t]) => t.split('\n').map((l, i) => (/decisoes\/0(07|10|13)-|decisão 0(07|10|13)\b/i.test(l) ? `${n}:${i + 1}` : null)).filter(Boolean));
 checar('024: nenhum arquivo ativo cita as decisões do Codex (007, 010, 013)', linkCodex.length === 0, linkCodex.slice(0, 6).join(', '));

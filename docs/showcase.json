@@ -203,7 +203,7 @@
         "modelos/claude-settings.json"
       ],
       "seen": {
-        "modelos/CLAUDE-projeto.md": "bd056231f7e9",
+        "modelos/CLAUDE-projeto.md": "f9d6c8e29f92",
         "modelos/ci-node.yml": "d7876c2e5bbe",
         "modelos/ci-politica.yml": "3fcf6dcdf8f1",
         "modelos/claude-settings.json": "861cbc0fc905",
@@ -219,7 +219,7 @@
         "scripts/novo-projeto.sh": "d255ab565e5a"
       },
       "text": "40017e4466a5",
-      "note": "os arquivos gerados são os mesmos; só mudou o texto do modelo dentro deles"
+      "note": "o gerador cria os mesmos arquivos; só saiu uma linha do CLAUDE.md"
     },
     {
       "doc": "imagens/src/identity.json",

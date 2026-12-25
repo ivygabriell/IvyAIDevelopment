@@ -2,6 +2,14 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 24.0.2 (2026-12-25)
+
+Sai do `CLAUDE.md` do projeto a regra "O método é só leitura", como a pessoa pediu na revisão do método (ponto 1): ela pesava no contexto de toda sessão.
+
+- A regra repetia a `metodo:consultar`, que já diz que a cópia instalada não se altera e só entra quando uma sessão precisa do método.
+- A memória do projeto e a Fase 9 continuam no `CLAUDE.md` e no núcleo 01.
+- **Verificador:** recusa a regra de volta e confere que a `metodo:consultar` mantém o aviso.
+
 ## 24.0.1 (2026-12-25)
 
 Os arquivos ativos passam a citar só o Claude Code, como a pessoa pediu na revisão do método (ponto 1).

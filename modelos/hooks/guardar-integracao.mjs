@@ -2,12 +2,17 @@
 // Hook PreToolUse do Claude Code (decisão 027 do método).
 // Bloqueia merge e push fora da política de integração. Código 2 bloqueia a ação e devolve o motivo à sessão.
 // Decisão 033: o merge também exige o registro das skills e das personas que a política pede.
-import { NOME_REGISTRO, NOME_SKILLS, avaliarPr, conferirSkills, lerEntrada, lerRegistro } from './registro.mjs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { NOME_REGISTRO, NOME_SKILLS, avaliarPr, conferirSkills, lerEntrada, lerRegistro, projetoComPolitica } from './registro.mjs';
+
+const RELATORIO = join(dirname(fileURLToPath(import.meta.url)), '..', 'skills-carregadas.mjs');
 
 const entrada = lerEntrada();
 const ferramenta = String(entrada.tool_name || '');
 const dados = entrada.tool_input || {};
 const raiz = process.env.CLAUDE_PROJECT_DIR || entrada.cwd || process.cwd();
+if (!projetoComPolitica(raiz)) process.exit(0);
 
 function bloquear(motivo) {
   process.stderr.write(`Política de integração: ${motivo}\n`);
@@ -24,7 +29,7 @@ if (ferramenta !== 'Bash') process.exit(0);
 
 const cmd = String(dados.command || '');
 if (cmd.includes(NOME_REGISTRO)) bloquear('o registro de aprovações só é escrito pelo hook, a partir da mensagem da pessoa.');
-if (cmd.includes(NOME_SKILLS)) bloquear('o registro de skills só é escrito pelo hook. Para ler, use node processo/scripts/skills-carregadas.mjs.');
+if (cmd.includes(NOME_SKILLS)) bloquear(`o registro de skills só é escrito pelo hook. Para ler, use node "${RELATORIO}".`);
 if (/\baprovo\s+#\d+/i.test(cmd)) bloquear('só a pessoa escreve "aprovo #N". Nenhuma sessão passa essa frase adiante.');
 
 for (const trecho of cmd.split(/&&|\|\||;|\n|\|/)) {
@@ -62,7 +67,7 @@ if (faltando.length) {
   const lista = faltando.map((f) => `- ${f.skill} (${f.origem})`).join('\n');
   bloquear(`o registro não mostra o que o PR #${pr} exige:\n${lista}\n`
     + `Cada skill é carregada pela ferramenta Skill, com o nome completo, na sessão que fez o trabalho (branch ${r.branch || '?'}); as da Lead, na sua sessão. `
-    + `Cada persona é chamada com #${pr} no pedido. Confira com: node processo/scripts/skills-carregadas.mjs --pr ${pr}`);
+    + `Cada persona é chamada com #${pr} no pedido. Confira com: node "${RELATORIO}" --pr ${pr}`);
 }
 if (r.requer_aprovacao) {
   const aprovado = lerRegistro(raiz).some((a) => a.pr === Number(pr) && a.sha === r.sha);

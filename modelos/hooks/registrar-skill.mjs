@@ -4,10 +4,11 @@
 // e cada comando /agent-skills:<nome> que a pessoa digita, com a branch e a sessão.
 // Quem escreve é o Claude Code, não o agente; o guarda impede que uma sessão escreva no registro.
 // Nunca bloqueia: sai sempre com código 0.
-import { branchAtual, gravarSkill, lerEntrada } from './registro.mjs';
+import { branchAtual, gravarSkill, lerEntrada, projetoComPolitica } from './registro.mjs';
 
 const entrada = lerEntrada();
 const raiz = entrada.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd();
+if (!projetoComPolitica(raiz)) process.exit(0);
 const ferramenta = String(entrada.tool_name || '');
 const dados = entrada.tool_input || {};
 let registro = null;

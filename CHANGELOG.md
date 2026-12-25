@@ -2,6 +2,19 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 27.0.0 (2026-12-25)
+
+O repositório do projeto passa a guardar só o código, o CI e o conhecimento do projeto. O que é do método vem da cópia instalada pelo plugin ([decisão 040](decisoes/040-repo-limpo.md)).
+
+- **Saem do projeto:** `processo/agentes/`, `processo/referencias/`, `processo/hooks/`, `processo/scripts/` e o `.claude/settings.json`. Cerca de 20 arquivos iguais aos do plugin.
+- **Hooks no plugin:** os três hooks da política ficam em `modelos/hooks/hooks.json`, registrados no `plugin.json`, e só agem num projeto com `processo/aprovacoes.json`.
+- **Política em `.github/scripts/`:** o CI roda o script de lá, e o `papeis.json` exportado dos harnesses traz os papéis e o mapa de cenários.
+- **Harnesses na cópia do método:** a Lead passa o caminho completo no `--spec`. A `/metodo:lead` lê o harness pelo `${CLAUDE_PLUGIN_ROOT}`.
+- **Migração:** a `/metodo:atualizar-projeto` tira as cópias antigas e move a política, no mesmo PR.
+- **README:** a gravação foi refeita com o caminho novo.
+- **Decisões 027 e 029:** ganham o aviso de substituição.
+- **Versão maior:** muda a estrutura do que o projeto recebe.
+
 ## 26.0.0 (2026-12-25)
 
 Acaba o limite fixo de sessões. A Lead abre uma Builder para cada issue pronta que não colide com outra tarefa aberta, até o primeiro aviso de cota ([decisão 039](decisoes/039-sessoes-em-paralelo.md)).

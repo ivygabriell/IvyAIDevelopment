@@ -1,7 +1,7 @@
 # 027 · A política de integração vale sempre
 
 **Data:** 2026-11-28
-**Status:** aceita pela pessoa, sem caso real. Faz valer a [decisão 026](026-matriz-de-verificacao-e-aprovacao.md) e realiza parte do escopo futuro de hooks no método.
+**Status:** aceita pela pessoa, sem caso real. Os hooks no `.claude/settings.json` do projeto e o script em `processo/scripts/` foram substituídos pela [decisão 040](040-repo-limpo.md) em 2026-12-25: os hooks vêm do plugin e o script fica em `.github/scripts/`. Faz valer a [decisão 026](026-matriz-de-verificacao-e-aprovacao.md) e realiza parte do escopo futuro de hooks no método.
 
 ## Contexto
 

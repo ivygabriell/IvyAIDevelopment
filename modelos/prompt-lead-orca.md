@@ -4,8 +4,8 @@ Como usar: no [Orca](https://github.com/stablyai/orca), abra um agente do Claude
 
 ```text
 Você é a Lead deste projeto no Orca.
-Leia processo/agentes/lead.md e siga esse harness: ele é a fonte de regras do seu papel,
+Leia <cópia do método>/modelos/agentes/lead.md e siga esse harness: ele é a fonte de regras do seu papel,
 inclusive para abrir as sessões (worker-start), os portões (gate-create) e a integração.
-Os guias processo/agentes/product.md e processo/agentes/architect.md você aplica na própria sessão.
+Os guias modelos/agentes/product.md e modelos/agentes/architect.md da cópia você aplica na própria sessão.
 Responda em português.
 ```

@@ -260,7 +260,7 @@ function checarHarness(nome) {
   checar(`agentes/${nome}: seções de persona em ordem`, partesEmOrdem(texto));
   checar(`agentes/${nome}: frontmatter com nome, descrição e gatilho`, new RegExp(`^---\\nname: ${nome}\\ndescription: [^\\n]+\\n---\\n`).test(texto));
   checar(`agentes/${nome}: sem selo de rascunho (decisão 011)`, !texto.includes('**Maturidade:**'));
-  for (const termo of ['## Regras', '## Composição', `processo/referencias/${nome}.md`])
+  for (const termo of ['## Regras', '## Composição', `modelos/referencias/${nome}.md`])
     checar(`agentes/${nome}: ${termo}`, texto.includes(termo));
   const cabecalho = texto.split('\n## ')[0];
   checar(`agentes/${nome}: sem Codex e sem cabeçalho de ferramenta (modelo e esforço ficam no adaptador da Lead)`, !/codex|gpt-6/i.test(texto) && !texto.includes('**Ferramenta:**') && !texto.includes('**Esforço:**'));
@@ -296,12 +296,12 @@ function checarHarness(nome) {
 for (const nome of HARNESSES) checarHarness(nome);
 // Decisões 013 e 023: a Lead abre cada Builder com papel, issue, resumo e ferramenta no nome; a worktree fica curta
 const comandosLead = lead.split('\n').filter((l) => l.includes('worker-start --'));
-checar('agentes/lead: abre a Builder com --name builder-<N>-<slug> e --display-name "Builder #<N> · <resumo>"', comandosLead.some((l) => l.includes('--name builder-<N>-<slug>') && l.includes('--display-name "Builder #<N> · <resumo>"') && l.includes('processo/agentes/builder.md')));
-checar('agentes/lead: usa worktree filha e nome do papel ao iniciar especialista', comandosLead.some((l) => ['--worktree new-child', '--display-name <Papel>', 'processo/agentes/<papel>.md'].every((termo) => l.includes(termo))));
+checar('agentes/lead: abre a Builder com --name builder-<N>-<slug> e --display-name "Builder #<N> · <resumo>"', comandosLead.some((l) => l.includes('--name builder-<N>-<slug>') && l.includes('--display-name "Builder #<N> · <resumo>"') && l.includes('modelos/agentes/builder.md')));
+checar('agentes/lead: usa worktree filha e nome do papel ao iniciar especialista', comandosLead.some((l) => ['--worktree new-child', '--display-name <Papel>', 'modelos/agentes/<papel>.md'].every((termo) => l.includes(termo))));
 checar('agentes/lead: nenhum comando pendura sessão em outra (sem --parent)', comandosLead.length >= 2 && comandosLead.every((l) => !l.includes('--parent')));
 checar('sessões: nome da Builder (Builder #<issue> · <resumo>) e a issue como identidade única', sessoes.includes('Builder #<issue> · <resumo>`') && sessoes.includes('identidade única') && sessoes.includes('`builder-12-login`, branch `builder/12-login`'));
 const subsecaoEsp = (sessoes.split('### Sessões e harnesses')[1] || '').split('\n## ')[0];
-for (const termo of ['processo/agentes/', 'Nested worker depth = 1', 'um nível', 'guia que a Lead aplica', 'Limite de sessões', 'filha da worktree principal'])
+for (const termo of ['modelos/agentes/', 'Nested worker depth = 1', 'um nível', 'guia que a Lead aplica', 'Limite de sessões', 'filha da worktree principal'])
   checar(`sessões: com agentes especialistas (${termo})`, subsecaoEsp.includes(termo));
 checar('fluxo: a Fase 3 diz que toda sessão segue o seu harness', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('harness'));
 for (const termo of ['modelos/agentes/', 'Nested worker depth'])
@@ -518,13 +518,14 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
     checar('novo-projeto.sh recusa argumento posicional antigo antes de criar arquivos', extra.status !== 0 && extra.stderr.includes('Uso:') && readdirSync(alvo).length === 0, extra.stderr);
     const ok = rodar(alvo);
     checar('novo-projeto.sh conclui com apenas a pasta do projeto', ok.status === 0, ok.stderr);
-    for (const arq of ['CLAUDE.md', '.github/ISSUE_TEMPLATE/tarefa.yml', '.github/ISSUE_TEMPLATE/bug.yml', '.github/pull_request_template.md', '.github/workflows/ci.yml', 'processo/scripts/nova-tarefa.sh', 'processo/scripts/remover-tarefa.sh', 'processo/memoria-do-projeto.md'])
+    for (const arq of ['CLAUDE.md', '.github/ISSUE_TEMPLATE/tarefa.yml', '.github/ISSUE_TEMPLATE/bug.yml', '.github/pull_request_template.md', '.github/workflows/ci.yml', '.github/scripts/politica-de-integracao.mjs', 'processo/memoria-do-projeto.md'])
       checar(`novo-projeto.sh cria ${arq}`, existsSync(join(alvo, arq)));
     checar('038: o gerador não cria mais o processo/DESENVOLVIMENTO.md', !existsSync(join(alvo, 'processo/DESENVOLVIMENTO.md')));
     const configIssues = join(alvo, '.github/ISSUE_TEMPLATE/config.yml');
     checar('novo-projeto.sh cria o config.yml que desliga a issue em branco', existsSync(configIssues) && /^blank_issues_enabled: false$/m.test(readFileSync(configIssues, 'utf8')));
     // Decisão 016: o processo mora em processo/; a raiz do projeto é do código
-    checar('016: a raiz do projeto novo só tem .claude, .github, CLAUDE.md e processo', JSON.stringify(readdirSync(alvo).sort()) === JSON.stringify(['.claude', '.github', 'CLAUDE.md', 'processo']), readdirSync(alvo).join(','));
+    checar('016/040: a raiz do projeto novo só tem .github, CLAUDE.md e processo', JSON.stringify(readdirSync(alvo).sort()) === JSON.stringify(['.github', 'CLAUDE.md', 'processo']), readdirSync(alvo).join(','));
+    checar('040: processo/ só tem o conhecimento do projeto', JSON.stringify(readdirSync(join(alvo, 'processo')).sort()) === JSON.stringify(['aprovacoes.json', 'memoria-do-projeto.md', 'requisitos.md', 'telas']), readdirSync(join(alvo, 'processo')).join(','));
     const claude016 = existsSync(join(alvo, 'CLAUDE.md')) ? readFileSync(join(alvo, 'CLAUDE.md'), 'utf8') : '';
     checar('016/038: o CLAUDE.md do projeto importa só a memória e diz que a raiz é do código', !claude016.includes('DESENVOLVIMENTO') && claude016.includes('@processo/memoria-do-projeto.md') && claude016.includes('a raiz é do código'));
     const segunda = rodar(alvo);
@@ -571,32 +572,16 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
     writeFileSync(join(alvo_com_agents, 'AGENTS.md'), 'meu agents\n');
     const com_agents = rodar(alvo_com_agents);
     checar('novo-projeto.sh com AGENTS.md existente conclui e não o altera', com_agents.status === 0 && readFileSync(join(alvo_com_agents, 'AGENTS.md'), 'utf8') === 'meu agents\n' && existsSync(join(alvo_com_agents, 'CLAUDE.md')), com_agents.stderr);
-    // Decisão 029: os harnesses valem sempre; o gerador os copia em todo projeto
-    const copiados = existsSync(join(alvo, 'processo/agentes')) ? readdirSync(join(alvo, 'processo/agentes')).sort() : [];
-    checar('029: todo projeto recebe os 5 harnesses, sem o modelo', JSON.stringify(copiados) === JSON.stringify(HARNESSES.map((n) => `${n}.md`).sort()), copiados.join(', '));
-    for (const nome of HARNESSES)
-      checar(`029: processo/agentes/${nome}.md igual ao do método`, copiados.includes(`${nome}.md`) && readFileSync(join(alvo, 'processo/agentes', `${nome}.md`), 'utf8') === ler(`modelos/agentes/${nome}.md`));
-    checar('novo-projeto.sh: CLAUDE.md cita os harnesses em processo/agentes/', claudeProj.includes('processo/agentes/'));
-    // 030: a referência de cada papel vai junto do harness, que manda lê-la em processo/referencias/
-    const refsCopiadas = existsSync(join(alvo, 'processo/referencias')) ? readdirSync(join(alvo, 'processo/referencias')).sort() : [];
-    checar('030: todo projeto recebe as 5 referências dos papéis', JSON.stringify(refsCopiadas) === JSON.stringify(HARNESSES.map((n) => `${n}.md`).sort()), refsCopiadas.join(', '));
-    for (const nome of HARNESSES)
-      checar(`030: processo/referencias/${nome}.md igual à do método`, refsCopiadas.includes(`${nome}.md`) && readFileSync(join(alvo, 'processo/referencias', `${nome}.md`), 'utf8') === ler(`modelos/referencias/${nome}.md`));
+    // Decisão 040: os harnesses e as referências vêm da cópia do método instalada pelo plugin; o projeto não os copia
+    checar('040: o projeto não recebe harnesses nem referências', !existsSync(join(alvo, 'processo/agentes')) && !existsSync(join(alvo, 'processo/referencias')));
+    checar('040: o CLAUDE.md manda ler o harness na cópia do método (modelos/agentes/)', claudeProj.includes('modelos/agentes/') && claudeProj.includes('metodo:consultar') && !claudeProj.includes('processo/agentes'));
+    const papeisJson = existsSync(join(alvo, '.github/scripts/papeis.json')) ? JSON.parse(readFileSync(join(alvo, '.github/scripts/papeis.json'), 'utf8')) : {};
+    checar('040: .github/scripts/papeis.json traz os papéis, as skills de cada um e o mapa de cenários da Builder', HARNESSES.every((n) => papeisJson.papeis?.[n]) && (papeisJson.papeis?.builder?.skills || []).includes('agent-skills:test-driven-development') && (papeisJson.cenarios || []).length >= 14);
     checar('novo-projeto.sh: memória anota o consumo por tarefa', memProj.includes('consumo'));
     const alvo_esp = join(base, 'projeto-opcao-velha');
     mkdirSync(alvo_esp);
     const esp = rodar(alvo_esp, '--especialistas');
     checar('029: o gerador recusa a antiga opção --especialistas sem criar nada', esp.status !== 0 && esp.stderr.includes('Uso:') && readdirSync(alvo_esp).length === 0, esp.stderr);
-    const alvo_com_agentes = join(base, 'projeto-com-docs-agentes');
-    mkdirSync(join(alvo_com_agentes, 'processo/agentes'), { recursive: true });
-    const conf = rodar(alvo_com_agentes);
-    checar('novo-projeto.sh com processo/agentes/ existente recusa sem alterar nada', conf.status !== 0 && conf.stderr.includes('processo/agentes') && !existsSync(join(alvo_com_agentes, 'CLAUDE.md')), conf.stderr);
-    try {
-      accessSync(join(alvo, 'processo/scripts/nova-tarefa.sh'), constants.X_OK);
-      checar('novo-projeto.sh mantém os scripts executáveis', true);
-    } catch {
-      checar('novo-projeto.sh mantém os scripts executáveis', false);
-    }
     const antes = existsSync(join(alvo, 'processo/memoria-do-projeto.md')) ? readFileSync(join(alvo, 'processo/memoria-do-projeto.md'), 'utf8') : '';
     writeFileSync(join(alvo, 'processo/memoria-do-projeto.md'), `${antes}\nminha edição\n`);
     const alvo_telas = join(base, 'projeto-com-telas');
@@ -707,6 +692,11 @@ checar('023: VERSION é 11.0.0 ou maior', Number(versao.split('.')[0]) >= 11, ve
 const comCodex = vivos.flatMap(([n, t]) => t.split('\n').map((l, i) => (/codex|gpt-6|Ferramenta por papel|--agente\b|revisão cruzada|AGENTS-projeto/i.test(l.replace(/decisoes\/\d{3}-[a-z0-9-]+\.md/g, '')) ? `${n}:${i + 1}` : null)).filter(Boolean));
 checar('024: nada de Codex, ferramenta por papel, --agente ou revisão cruzada fora do histórico', comCodex.length === 0, comCodex.slice(0, 6).join(', '));
 checar('024: sai o modelo de AGENTS.md do projeto', !existsSync(join(RAIZ, 'modelos/AGENTS-projeto.md')));
+// Decisão 040: o projeto só guarda o código, o CI e o conhecimento; as cópias do método vêm do plugin
+const copiaVelha = ARQUIVOS_VIVOS.filter((f) => !f.endsWith('skills/atualizar-projeto/SKILL.md') && /processo\/(agentes|referencias|hooks|scripts)\b|(?<!~\/)\.claude\/settings\.json|claude-settings\.json/.test(readFileSync(f, 'utf8'))).map((f) => f.slice(RAIZ.length + 1));
+checar('040: nenhum arquivo ativo cita as cópias antigas (processo/agentes, referencias, hooks, scripts, .claude/settings.json), salvo a migração', copiaVelha.length === 0, copiaVelha.join(', '));
+checar('040: /metodo:atualizar-projeto tira as cópias antigas do projeto', ['processo/agentes', 'processo/hooks', '.claude/settings.json', '.github/scripts/'].every((x) => ler('skills/atualizar-projeto/SKILL.md').includes(x)));
+checar('040: os hooks do método só agem em projeto com processo/aprovacoes.json', ler('modelos/hooks/registro.mjs').includes('export function projetoComPolitica') && ['guardar-integracao.mjs', 'registrar-aprovacao.mjs', 'registrar-skill.mjs'].every((h) => ler(`modelos/hooks/${h}`).includes('projetoComPolitica(')));
 // Decisão 038: o DESENVOLVIMENTO.md sai; só a atualizar-projeto o cita, para migrar projetos antigos
 const citaDev = ARQUIVOS_VIVOS.filter((f) => !f.endsWith('skills/atualizar-projeto/SKILL.md') && readFileSync(f, 'utf8').includes('DESENVOLVIMENTO.md')).map((f) => f.slice(RAIZ.length + 1));
 checar('038: nenhum arquivo ativo cita o DESENVOLVIMENTO.md, salvo a migração', citaDev.length === 0, citaDev.join(', '));
@@ -780,13 +770,16 @@ checar('026: VERSION é 14.0.0 ou maior', Number(versao.split('.')[0]) >= 14, ve
     execFileSync('git', ['init', '-q', proj]);
     const gerado = spawnSync('bash', [join(RAIZ, 'scripts/novo-projeto.sh'), proj], { encoding: 'utf8' });
     checar('027: o gerador conclui com a política', gerado.status === 0, gerado.stderr);
-    for (const arq of ['processo/aprovacoes.json', 'processo/scripts/politica-de-integracao.mjs', 'processo/hooks/registro.mjs', 'processo/hooks/registrar-aprovacao.mjs', 'processo/hooks/guardar-integracao.mjs', '.claude/settings.json', '.github/workflows/politica.yml'])
-      checar(`027: o gerador cria ${arq}`, existsSync(join(proj, arq)));
-    const cfg = existsSync(join(proj, '.claude/settings.json')) ? JSON.parse(readFileSync(join(proj, '.claude/settings.json'), 'utf8')) : {};
-    checar('027: .claude/settings.json liga os dois hooks', JSON.stringify(cfg.hooks?.UserPromptSubmit || '').includes('registrar-aprovacao.mjs') && JSON.stringify(cfg.hooks?.PreToolUse || '').includes('guardar-integracao.mjs') && (cfg.hooks?.PreToolUse || []).some((h) => /Bash/.test(h.matcher) && /Write/.test(h.matcher)));
+    for (const arq of ['processo/aprovacoes.json', '.github/scripts/politica-de-integracao.mjs', '.github/scripts/papeis.json', '.github/workflows/politica.yml'])
+      checar(`027/040: o gerador cria ${arq}`, existsSync(join(proj, arq)));
+    for (const arq of ['processo/hooks', 'processo/scripts', 'processo/agentes', 'processo/referencias', '.claude/settings.json'])
+      checar(`040: o gerador não copia ${arq} (vem do plugin)`, !existsSync(join(proj, arq)));
+    const cfg = JSON.parse(ler('modelos/hooks/hooks.json') || '{}');
+    checar('027/040: os hooks do plugin ligam o registro da aprovação e a guarda', JSON.stringify(cfg.hooks?.UserPromptSubmit || '').includes('registrar-aprovacao.mjs') && JSON.stringify(cfg.hooks?.PreToolUse || '').includes('guardar-integracao.mjs') && (cfg.hooks?.PreToolUse || []).some((h) => /Bash/.test(h.matcher) && /Write/.test(h.matcher)));
+    checar('040: o plugin registra os hooks do método ao lado dos da documentação', JSON.stringify(JSON.parse(ler('.claude-plugin/plugin.json')).hooks || '').includes('./modelos/hooks/hooks.json') && JSON.stringify(cfg).includes('${CLAUDE_PLUGIN_ROOT}/modelos/hooks/'));
     const wf = existsSync(join(proj, '.github/workflows/politica.yml')) ? readFileSync(join(proj, '.github/workflows/politica.yml'), 'utf8') : '';
-    checar('027: o CI roda a política da base do PR, com permissão só de leitura', wf.includes('ref: ${{ github.event.pull_request.base.sha }}') && wf.includes('pull-requests: read') && wf.includes('name: Política de integração') && !/write/.test(wf));
-    const pol = (...a) => spawnSync(process.execPath, [join(proj, 'processo/scripts/politica-de-integracao.mjs'), ...a], { encoding: 'utf8' });
+    checar('027: o CI roda a política da base do PR, com permissão só de leitura', wf.includes('ref: ${{ github.event.pull_request.base.sha }}') && wf.includes('pull-requests: read') && wf.includes('name: Política de integração') && wf.includes('.github/scripts/politica-de-integracao.mjs') && !/write/.test(wf));
+    const pol = (...a) => spawnSync(process.execPath, [join(proj, '.github/scripts/politica-de-integracao.mjs'), ...a], { encoding: 'utf8' });
     const json = (r) => { try { return JSON.parse(r.stdout); } catch { return {}; } };
     let r = pol('--arquivos', 'docs/guia.md', '--trilha', 'Básico');
     checar('027: documentação no Básico passa sem aprovação', r.status === 0 && json(r).requer_aprovacao === false, r.stdout + r.stderr);
@@ -805,7 +798,7 @@ checar('026: VERSION é 14.0.0 ou maior', Number(versao.split('.')[0]) >= 14, ve
     chmodSync(fakeGh, 0o755);
     const prProfundo = JSON.stringify({ number: 12, headRefOid: 'abc1234def5678', headRefName: 'builder/12-migracao', body: '**Sua aprovação:** precisa (migração)\n\nImpacto e motivo: <!-- x --> Profundo, migração\n\n**Papel:** builder\n\n**Cenários:** Migração de dados', files: [{ path: 'db/migrations/001.sql' }], labels: [{ name: 'precisa-da-sua-aprovacao' }] });
     const prBasico = JSON.stringify({ number: 13, headRefOid: 'fff0000aaa1111', headRefName: 'docs/guia', body: '**Sua aprovação:** não precisa (documentação)\n\nImpacto e motivo: Básico\n\n**Papel:** lead\n\n**Cenários:** Documentação', files: [{ path: 'docs/guia.md' }], labels: [{ name: 'lead-integra' }] });
-    const hook = (nome, entrada, fake) => spawnSync(process.execPath, [join(proj, 'processo/hooks', nome)], { input: JSON.stringify({ cwd: proj, session_id: 's027', ...entrada }), encoding: 'utf8', env: { ...process.env, POLITICA_GH: fakeGh, FAKE_PR: fake, CLAUDE_PROJECT_DIR: proj } });
+    const hook = (nome, entrada, fake) => spawnSync(process.execPath, [join(RAIZ, 'modelos/hooks', nome)], { input: JSON.stringify({ cwd: proj, session_id: 's027', ...entrada }), encoding: 'utf8', env: { ...process.env, POLITICA_GH: fakeGh, FAKE_PR: fake, CLAUDE_PROJECT_DIR: proj } });
     // Decisão 033: as skills e as personas que esses PRs exigem, já registradas, para o teste tratar só da aprovação
     const carregar027 = (skill, sessao) => hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', session_id: sessao, tool_name: 'Skill', tool_input: { skill: `agent-skills:${skill}` } });
     execFileSync('git', ['-C', proj, 'symbolic-ref', 'HEAD', 'refs/heads/builder/12-migracao']);
@@ -998,7 +991,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   for (const [prompt, papel] of [['modelos/prompt-lead.md', 'lead'], ['modelos/prompt-lead-orca.md', 'lead'], ['modelos/prompt-builder.md', 'builder']]) {
     const t = ler(prompt);
     const bloco = (t.match(/```text\n([\s\S]*?)\n```/) || [, ''])[1];
-    checar(`029: ${prompt} só aponta para o harness (sem repetir regras)`, bloco.includes(`processo/agentes/${papel}.md`) && bloco.split('\n').length <= 12, `${bloco.split('\n').length} linhas`);
+    checar(`029: ${prompt} só aponta para o harness (sem repetir regras)`, bloco.includes(`modelos/agentes/${papel}.md`) && bloco.split('\n').length <= 12, `${bloco.split('\n').length} linhas`);
   }
   checar('029: a Lead pula a segunda opinião de outro modelo', lead.includes('outro modelo'));
   checar('029: o README não fala mais em --especialistas', !readme.includes('--especialistas'));
@@ -1070,7 +1063,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   for (const n of ['novo-projeto', 'lead', 'atualizar-projeto']) checar(`030: /metodo:${n} só roda quando a pessoa chama`, /\ndisable-model-invocation: true\n/.test(skill(n)));
   checar('030: consultar pode ser usada pelas sessões', !/disable-model-invocation: true/.test(skill('consultar')) && skill('consultar').includes('${CLAUDE_PLUGIN_ROOT}'));
   for (const n of ['novo-projeto', 'atualizar-projeto']) checar(`030: /metodo:${n} roda o gerador do plugin`, skill(n).includes('"${CLAUDE_PLUGIN_ROOT}/scripts/novo-projeto.sh"'));
-  checar('030: /metodo:lead aponta para o harness da Lead', skill('lead').includes('processo/agentes/lead.md') && skill('lead').includes('/metodo:novo-projeto'));
+  checar('030: /metodo:lead aponta para o harness da Lead', skill('lead').includes('modelos/agentes/lead.md') && skill('lead').includes('/metodo:novo-projeto'));
   checar('030: /metodo:atualizar-projeto compara versões e não sobrescreve sem aprovação', ['Versão do método', 'CHANGELOG.md', 'branch'].every((t) => skill('atualizar-projeto').includes(t)));
   checar('030: o CLAUDE.md do projeto manda consultar o método pela skill metodo:consultar', ler('modelos/CLAUDE-projeto.md').includes('metodo:consultar'));
   checar('030: o prompt da Lead cita /metodo:lead', ler('modelos/prompt-lead.md').includes('/metodo:lead'));
@@ -1124,7 +1117,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('030: sem restos de especialistas, cópia local, Frontend e "única fonte de regras"', comRestos.length === 0, comRestos.join(', '));
   // Política: as fontes de regra do projeto passam pela pessoa
   const regras = (JSON.parse(t('modelos/aprovacoes.json') || '{}').areas_sensiveis || {}).regras || [];
-  for (const c of ['CLAUDE.md', 'processo/referencias/**']) checar(`030: a política protege ${c}`, regras.includes(c));
+  for (const c of ['CLAUDE.md', 'processo/aprovacoes.json', '.github/scripts/**', '.github/workflows/politica.yml']) checar(`030/040: a política protege ${c}`, regras.includes(c));
   checar('038: a política não cita mais o DESENVOLVIMENTO.md', !regras.includes('DESENVOLVIMENTO'));
   // Atualização e caminho sem plugin
   checar('030: o README manda atualizar o plugin instalado', readme.includes('/plugin update metodo@metodo-de-desenvolvimento'));
@@ -1221,7 +1214,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('033: o núcleo 01 lista o registro de skills entre as garantias', (fluxo.split('### Como a regra é garantida')[1] || '').split('\n### ')[0].includes('registrar-skill.mjs'));
   checar('033: o CLAUDE.md do projeto manda carregar pela ferramenta Skill', t('modelos/CLAUDE-projeto.md').includes('ferramenta Skill') && t('modelos/CLAUDE-projeto.md').includes('`agent-skills:<nome>`'));
   const gen = t('scripts/novo-projeto.sh');
-  checar('033: o gerador copia o hook e o script do registro', gen.includes('modelos/hooks/registrar-skill.mjs|processo/hooks/registrar-skill.mjs') && gen.includes('modelos/skills-carregadas.mjs|processo/scripts/skills-carregadas.mjs'));
+  checar('033/040: o gerador não copia o hook nem o script do registro (rodam do plugin)', !gen.includes('modelos/hooks/registrar-skill.mjs|') && !gen.includes('modelos/skills-carregadas.mjs|'));
   checar('033: o CLAUDE.md do projeto explica o registro das skills', t('modelos/CLAUDE-projeto.md').includes('skills-carregadas.mjs --pr'));
   const usadas = (readme.split('### Como saber que as skills foram usadas')[1] || '').split('\n## ')[0];
   checar('033: o README explica como saber que as skills foram usadas', usadas.includes('skills-carregadas.mjs --pr') && usadas.includes('ferramenta Skill'));
@@ -1238,11 +1231,9 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
     ramo('main');
     const gerado = spawnSync('bash', [join(RAIZ, 'scripts/novo-projeto.sh'), proj], { encoding: 'utf8' });
     checar('033: o gerador conclui', gerado.status === 0, gerado.stderr);
-    for (const arq of ['processo/hooks/registrar-skill.mjs', 'processo/scripts/skills-carregadas.mjs'])
-      checar(`033: o gerador cria ${arq}`, existsSync(join(proj, arq)));
-    const cfg = existsSync(join(proj, '.claude/settings.json')) ? JSON.parse(readFileSync(join(proj, '.claude/settings.json'), 'utf8')) : {};
-    checar('033: o settings liga o registro no PostToolUse (Skill e Agent) e no UserPromptSubmit', (cfg.hooks?.PostToolUse || []).some((h) => /Skill/.test(h.matcher) && /Agent/.test(h.matcher) && JSON.stringify(h).includes('registrar-skill.mjs')) && JSON.stringify(cfg.hooks?.UserPromptSubmit || '').includes('registrar-skill.mjs'));
-    if (existsSync(join(proj, 'processo/hooks/registrar-skill.mjs'))) {
+    const cfg = JSON.parse(ler('modelos/hooks/hooks.json') || '{}');
+    checar('033/040: os hooks do plugin ligam o registro no PostToolUse (Skill e Agent) e no UserPromptSubmit', (cfg.hooks?.PostToolUse || []).some((h) => /Skill/.test(h.matcher) && /Agent/.test(h.matcher) && JSON.stringify(h).includes('registrar-skill.mjs')) && JSON.stringify(cfg.hooks?.UserPromptSubmit || '').includes('registrar-skill.mjs'));
+    if (existsSync(join(proj, 'processo/aprovacoes.json'))) {
       const fakeGh = join(base, 'gh-falso.mjs');
       writeFileSync(fakeGh, "#!/usr/bin/env node\nprocess.stdout.write(process.env.FAKE_PR || '{}');\n");
       chmodSync(fakeGh, 0o755);
@@ -1252,7 +1243,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
         const corpo = `${aprovacao === null ? '' : `**Sua aprovação:** ${aprovacao}\n\n`}Impacto e motivo: ${trilha}\n\n${papel === null ? '' : `**Papel:** ${papel}\n\n`}${cenarios === null ? '' : `**Cenários:** ${cenarios}\n`}`;
         return JSON.stringify({ number: n, headRefOid: 'abc1234def5678', headRefName: branch, body: corpo, files: arquivos.map((path) => ({ path })), additions: linhas, deletions: 0, labels: etiqueta ? [{ name: etiqueta }] : [] });
       };
-      const pol = (fake, ...a) => spawnSync(process.execPath, [join(proj, 'processo/scripts/politica-de-integracao.mjs'), '--pr', '20', ...a], { encoding: 'utf8', env: env(fake) });
+      const pol = (fake, ...a) => spawnSync(process.execPath, [join(proj, '.github/scripts/politica-de-integracao.mjs'), '--pr', '20', ...a], { encoding: 'utf8', env: env(fake) });
       const json = (r) => { try { return JSON.parse(r.stdout); } catch { return {}; } };
       const nomes = (lista) => (lista || []).map((x) => x.skill);
       let r = pol(pr(20, { papel: null }));
@@ -1278,7 +1269,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
       r = pol(pr(20), '--resumo');
       checar('033: o resumo do CI mostra papel, cenários e skills exigidas', ['Papel: builder', 'Cenários: Tela ou componente', 'Skills exigidas', 'Personas exigidas'].every((x) => r.stdout.includes(x)), r.stdout);
 
-      const hook = (nome, entrada, fake = pr(20)) => spawnSync(process.execPath, [join(proj, 'processo/hooks', nome)], { input: JSON.stringify({ cwd: proj, ...entrada }), encoding: 'utf8', env: env(fake) });
+      const hook = (nome, entrada, fake = pr(20)) => spawnSync(process.execPath, [join(RAIZ, 'modelos/hooks', nome)], { input: JSON.stringify({ cwd: proj, ...entrada }), encoding: 'utf8', env: env(fake) });
       const carregar = (skill, sessao) => hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', session_id: sessao, tool_name: 'Skill', tool_input: { skill } });
       const persona = (tipo, prompt) => hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', session_id: 's-lead', tool_name: 'Agent', tool_input: { subagent_type: `agent-skills:${tipo}`, description: 'Revisão', prompt } });
       const merge = (n, sessao, fake) => hook('guardar-integracao.mjs', { hook_event_name: 'PreToolUse', session_id: sessao, tool_name: 'Bash', tool_input: { command: `gh pr merge ${n} --merge --match-head-commit abc1234def5678` } }, fake);
@@ -1296,7 +1287,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
 
       ramo('main');
       r = merge(20, 's-lead');
-      checar('033: o merge sem as skills exigidas é bloqueado e lista o que falta', r.status === 2 && r.stderr.includes('agent-skills:browser-testing-with-devtools') && r.stderr.includes('agent-skills:code-reviewer') && !r.stderr.includes('- agent-skills:test-driven-development ') && r.stderr.includes('skills-carregadas.mjs --pr 20'), r.stderr);
+      checar('033: o merge sem as skills exigidas é bloqueado e lista o que falta', r.status === 2 && r.stderr.includes('agent-skills:browser-testing-with-devtools') && r.stderr.includes('agent-skills:code-reviewer') && !r.stderr.includes('- agent-skills:test-driven-development ') && /skills-carregadas\.mjs"? --pr 20/.test(r.stderr), r.stderr);
       ramo('builder/20-login');
       for (const s of ['context-engineering', 'incremental-implementation', 'code-review-and-quality', 'browser-testing-with-devtools']) carregar(`agent-skills:${s}`, 's-builder');
       carregar('accessibility-engineering', 's-builder');
@@ -1323,7 +1314,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
       r = merge(22, 's-lead', docLead);
       checar('033: o Básico da Lead com as skills carregadas passa sem persona', r.status === 0, r.stderr);
 
-      const rel = (n, fake) => spawnSync(process.execPath, [join(proj, 'processo/scripts/skills-carregadas.mjs'), '--pr', String(n)], { encoding: 'utf8', env: env(fake), cwd: proj });
+      const rel = (n, fake) => spawnSync(process.execPath, [join(RAIZ, 'modelos/skills-carregadas.mjs'), '--pr', String(n)], { encoding: 'utf8', env: env(fake), cwd: proj });
       r = rel(20, pr(20));
       checar('033: skills-carregadas.mjs --pr mostra cada exigida como carregada', r.status === 0 && r.stdout.includes('## Skills usadas') && r.stdout.includes('agent-skills:frontend-ui-engineering') && r.stdout.includes('agent-skills:code-reviewer') && !r.stdout.includes('| não |'), r.stdout + r.stderr);
       r = rel(20, builderOutra);
@@ -1333,7 +1324,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
       checar('033: o guarda bloqueia o Write no registro de skills', r.status === 2, r.stderr);
       r = hook('guardar-integracao.mjs', { tool_name: 'Bash', tool_input: { command: `echo '{}' >> ${registro}` } });
       checar('033: o guarda bloqueia a escrita no registro de skills pelo shell', r.status === 2, r.stderr);
-      r = hook('guardar-integracao.mjs', { tool_name: 'Bash', tool_input: { command: 'node processo/scripts/skills-carregadas.mjs --pr 20' } });
+      r = hook('guardar-integracao.mjs', { tool_name: 'Bash', tool_input: { command: `node ${join(RAIZ, 'modelos/skills-carregadas.mjs')} --pr 20` } });
       checar('033: o guarda deixa rodar o relatório', r.status === 0, r.stderr);
     }
   } finally {
@@ -1384,9 +1375,9 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
       const corpo = `${aprovacao === null ? '' : `**Sua aprovação:** ${aprovacao}\n\n`}Impacto e motivo: ${trilha}\n\n**Papel:** builder\n\n**Cenários:** Correção de bug`;
       return JSON.stringify({ number: 40, headRefOid: 'abc1234def5678', headRefName: 'builder/40-x', body: corpo, files: arquivos.map((path) => ({ path })), additions: 10, deletions: 0, labels: etiquetas.map((name) => ({ name })) });
     };
-    const pol = (fake) => spawnSync(process.execPath, [join(proj, 'processo/scripts/politica-de-integracao.mjs'), '--pr', '40'], { encoding: 'utf8', env: env(fake) });
+    const pol = (fake) => spawnSync(process.execPath, [join(proj, '.github/scripts/politica-de-integracao.mjs'), '--pr', '40'], { encoding: 'utf8', env: env(fake) });
     const json = (r) => { try { return JSON.parse(r.stdout); } catch { return {}; } };
-    const arq = (lista, trilha) => spawnSync(process.execPath, [join(proj, 'processo/scripts/politica-de-integracao.mjs'), '--arquivos', lista, '--trilha', trilha], { encoding: 'utf8' });
+    const arq = (lista, trilha) => spawnSync(process.execPath, [join(proj, '.github/scripts/politica-de-integracao.mjs'), '--arquivos', lista, '--trilha', trilha], { encoding: 'utf8' });
     let r = arq('.github/workflows/ci.yml', 'Profundo');
     checar('034: workflow do CI leva ao Profundo, mas não pede a pessoa', r.status === 0 && json(r).areas?.some((a) => a.area === 'infraestrutura') && json(r).requer_aprovacao === false, r.stdout + r.stderr);
     r = arq('src/app.js', 'Profundo');
@@ -1416,7 +1407,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
     checar('034: com merge_publica, todo PR pede a pessoa', r.status === 1 && json(r).requer_aprovacao === true && json(r).motivos.includes('o merge publica'), r.stdout);
     writeFileSync(apProj, original);
     // O guarda: Profundo de CI com a etiqueta lead-integra integra sem o aprovo, com as skills registradas
-    const hook = (nome, entrada, fake) => spawnSync(process.execPath, [join(proj, 'processo/hooks', nome)], { input: JSON.stringify({ cwd: proj, session_id: 's-lead', ...entrada }), encoding: 'utf8', env: env(fake) });
+    const hook = (nome, entrada, fake) => spawnSync(process.execPath, [join(RAIZ, 'modelos/hooks', nome)], { input: JSON.stringify({ cwd: proj, session_id: 's-lead', ...entrada }), encoding: 'utf8', env: env(fake) });
     const carregar = (skill, sessao) => hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', session_id: sessao, tool_name: 'Skill', tool_input: { skill: `agent-skills:${skill}` } });
     execFileSync('git', ['-C', proj, 'symbolic-ref', 'HEAD', 'refs/heads/builder/40-x']);
     for (const sk of ['context-engineering', 'incremental-implementation', 'test-driven-development', 'code-review-and-quality', 'debugging-and-error-recovery']) carregar(sk, 's-builder');
@@ -1447,7 +1438,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
 
   let plugin = {}; let cfg = {};
   try { plugin = JSON.parse(t('.claude-plugin/plugin.json')); cfg = JSON.parse(t(`${base}/hooks.json`)); } catch { /* as checagens abaixo acusam */ }
-  checar('035: o plugin declara os hooks da documentação', plugin.hooks === `./${base}/hooks.json`, String(plugin.hooks));
+  checar('035: o plugin declara os hooks da documentação', [].concat(plugin.hooks || []).includes(`./${base}/hooks.json`), String(plugin.hooks));
   const comando = (ev) => cfg.hooks?.[ev]?.[0]?.hooks?.[0]?.command || '';
   checar('035: só SessionStart e PreToolUse no Bash', Object.keys(cfg.hooks || {}).sort().join(',') === 'PreToolUse,SessionStart' && cfg.hooks.PreToolUse[0].matcher === 'Bash');
   for (const ev of ['SessionStart', 'PreToolUse']) checar(`035: o hook ${ev} usa a cópia do plugin`, comando(ev).includes('"${CLAUDE_PLUGIN_ROOT}/skills/project-showcase/scripts/drift.mjs"'), comando(ev));

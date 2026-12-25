@@ -19,8 +19,8 @@ Uma skill só vale quando é carregada. Citar o nome no harness não basta: o ag
 
 **Como o registro é feito e conferido:**
 
-- **Registro.** O hook `processo/hooks/registrar-skill.mjs` anota cada carga da ferramenta Skill, cada persona chamada e cada comando `/agent-skills:<nome>` que a pessoa digita. Cada anotação leva a branch e a sessão e vai para `registro-de-skills.jsonl`, no diretório comum do Git. Quem escreve é o Claude Code, não o agente, e o guarda impede que uma sessão escreva nesse arquivo.
-- **Relatório.** A seção "Skills usadas" do PR é a saída de `node processo/scripts/skills-carregadas.mjs --pr N`, não a lista de memória da sessão.
+- **Registro.** O hook `registrar-skill.mjs`, do plugin `metodo`, anota cada carga da ferramenta Skill, cada persona chamada e cada comando `/agent-skills:<nome>` que a pessoa digita. Cada anotação leva a branch e a sessão e vai para `registro-de-skills.jsonl`, no diretório comum do Git. Quem escreve é o Claude Code, não o agente, e o guarda impede que uma sessão escreva nesse arquivo.
+- **Relatório.** A seção "Skills usadas" do PR é a saída de `node <cópia do método>/modelos/skills-carregadas.mjs --pr N`, não a lista de memória da sessão.
 - **Bloqueio.** No `gh pr merge`, o `guardar-integracao.mjs` compara o que o PR exige com o registro e bloqueia o merge, com a lista do que falta.
 
 **O limite:** o registro prova que a skill foi carregada, não que foi seguida. Quem julga se ela foi seguida são as personas e os testes.

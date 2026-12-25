@@ -59,7 +59,7 @@ O tamanho da mudança não reduz a trilha. Uma linha no login continua no Profun
 
 ![A Lead fala com você e abre as sessões: Designer, Builder e Auditoria, e chama as personas de revisão. Nenhuma sessão abre outra.](imagens/equipe.svg)
 
-Cada papel segue um **harness**, o documento que diz o que ele faz, em que ordem e onde para. Os modelos ficam em [`modelos/agentes/`](modelos/agentes/).
+Cada papel segue um **harness**, o documento que diz o que ele faz, em que ordem e onde para. Eles ficam em [`modelos/agentes/`](modelos/agentes/), e as sessões os leem na cópia instalada pelo plugin, sem copiar nada para o projeto.
 
 | Papel | Quando existe | Harness |
 |---|---|---|
@@ -74,7 +74,7 @@ Não há número fixo de sessões. A Lead abre ao mesmo tempo uma Builder para c
 
 Uma **skill** é um guia de trabalho que o agente carrega na hora, como o de escrever o teste antes do código. O método usa as do [Agent Skills](https://github.com/addyosmani/agent-skills), do Addy Osmani, e a [`security-audit`](https://github.com/cloudflare/security-audit-skill), da Cloudflare ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)).
 
-Os harnesses citavam as skills sem mandar carregá-las, e a lista de skills usadas era escrita pela própria sessão. Uma contagem em 165 conversas não achou nenhuma skill do Agent Skills carregada ([decisão 033](decisoes/033-skills-carregadas-de-fato.md)). Hoje a sessão carrega cada uma pela ferramenta Skill, um hook anota a carga, e o PR mostra o registro com `node processo/scripts/skills-carregadas.mjs --pr N`. Sem ele, o merge não passa. [Todas as skills e personas](docs/reference.md#skills)
+Os harnesses citavam as skills sem mandar carregá-las, e a lista de skills usadas era escrita pela própria sessão. Uma contagem em 165 conversas não achou nenhuma skill do Agent Skills carregada ([decisão 033](decisoes/033-skills-carregadas-de-fato.md)). Hoje a sessão carrega cada uma pela ferramenta Skill, um hook anota a carga, e o PR mostra o registro com `skills-carregadas.mjs --pr N`, um script do plugin. Sem ele, o merge não passa. [Todas as skills e personas](docs/reference.md#skills)
 
 ### Como a documentação acompanha o código
 
@@ -94,7 +94,7 @@ Com o plugin instalado, a conversa inteira acontece na sessão da Lead.
 
 | O que você faz | O que a Lead faz |
 |---|---|
-| Roda `/metodo:novo-projeto .` uma vez, no repositório do produto | Nada ainda: o comando cria as regras, os harnesses e os hooks |
+| Roda `/metodo:novo-projeto .` uma vez, no repositório do produto | Nada ainda: o comando cria o `CLAUDE.md`, a política e o CI. Os harnesses e os hooks vêm do plugin |
 | Roda `/metodo:lead quero um site de agendamento para a minha barbearia, com login dos clientes` | Pergunta até fechar os requisitos |
 | Manda referências e aprova as telas | Abre o Designer |
 | Responde "aprovo o plano" | Cria uma issue por tarefa e abre a primeira Builder |
@@ -117,7 +117,7 @@ A instalação traz três plugins. As duas fontes externas vêm numa versão fix
 
 | Plugin | Repositório | Versão fixada | O que traz |
 |---|---|---|---|
-| `metodo` | [ivygabriell/IvyAIDevelopment](https://github.com/ivygabriell/IvyAIDevelopment) | a do [VERSION](VERSION) | As skills do método e a cópia do núcleo, dos modelos e do gerador |
+| `metodo` | [ivygabriell/IvyAIDevelopment](https://github.com/ivygabriell/IvyAIDevelopment) | a do [VERSION](VERSION) | As skills do método, os hooks da política e a cópia do núcleo, dos modelos e do gerador |
 | `agent-skills` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `57d90c8` (0.6.19) | 26 skills, 5 personas e os comandos `/agent-skills:*` |
 | `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `15939b9` | A skill `security-audit`, da auditoria completa de segurança |
 
@@ -138,7 +138,7 @@ O `update` não instala dependências novas, e sem elas o `metodo` não carrega.
 
 ### Sem o plugin
 
-Clone este repositório para desenvolver ou testar o método. Um projeto preparado assim não tem os comandos do plugin, e as sessões dele não acham o método (`metodo:consultar` e `/metodo:lead` vêm do plugin).
+Clone este repositório para desenvolver ou testar o método. Um projeto preparado assim não tem os comandos do plugin, os harnesses nem os hooks da política. As sessões dele não acham o método, porque `metodo:consultar` e `/metodo:lead` vêm do plugin.
 
 ```bash
 git clone https://github.com/ivygabriell/IvyAIDevelopment.git
@@ -164,9 +164,9 @@ O método roda só no Claude Code ([decisão 024](decisoes/024-so-claude-code.md
 
 | Onde | O que tem |
 |---|---|
-| [`.claude-plugin/`](.claude-plugin/) e [`skills/`](skills/) | O plugin `metodo`, o marketplace, as cinco skills e os hooks da documentação |
+| [`.claude-plugin/`](.claude-plugin/) e [`skills/`](skills/) | O plugin `metodo`, o marketplace, as cinco skills e os hooks da documentação (os da política ficam em `modelos/hooks/`) |
 | [`nucleo/`](nucleo/) | [Fluxo](nucleo/01-fluxo-de-ponta-a-ponta.md), [sessões](nucleo/02-sessoes-e-papeis.md), [testes](nucleo/03-skills-e-testes.md), [referências](nucleo/04-referencias-e-engenharia-reversa.md) e [Git e CI](nucleo/05-git-github-e-ci.md) |
-| [`modelos/`](modelos/) | Harnesses, referências, formulários, hooks e arquivos que vão para o projeto |
+| [`modelos/`](modelos/) | Os harnesses, as referências e os hooks, que as sessões usam da cópia do método, e os arquivos que o gerador copia para o projeto |
 | [`decisoes/`](decisoes/) | Por que cada regra mudou |
 | [`planos/`](planos/), [`scripts/`](scripts/) e [`imagens/`](imagens/) | Planos de mudança, gerador, verificador e atualizador das fontes, figuras deste README |
 | [`docs/`](docs/) | As [tabelas de consulta](docs/reference.md) e o mapa que liga este README ao código |

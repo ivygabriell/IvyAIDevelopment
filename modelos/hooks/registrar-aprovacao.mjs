@@ -2,7 +2,7 @@
 // Hook UserPromptSubmit do Claude Code (decisão 027 do método).
 // Quando a pessoa escreve "aprovo #N" na sessão, registra a aprovação do PR N no commit atual dele.
 // Só a mensagem da pessoa passa por aqui; o outro hook impede que uma sessão escreva essa frase.
-import { avaliarPr, lerEntrada, lerRegistro, gravarRegistro } from './registro.mjs';
+import { avaliarPr, lerEntrada, lerRegistro, gravarRegistro, projetoComPolitica } from './registro.mjs';
 
 const entrada = lerEntrada();
 const texto = String(entrada.prompt || '');
@@ -10,6 +10,7 @@ const pedidos = [...new Set([...texto.matchAll(/\baprovo\s+#(\d+)\b/gi)].map((m)
 if (!pedidos.length) process.exit(0);
 
 const raiz = process.env.CLAUDE_PROJECT_DIR || entrada.cwd || process.cwd();
+if (!projetoComPolitica(raiz)) process.exit(0);
 const registro = lerRegistro(raiz);
 const avisos = [];
 for (const pr of pedidos) {

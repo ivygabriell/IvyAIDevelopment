@@ -21,3 +21,4 @@ disable-model-invocation: true
    - `.claude/settings.json`: tire as entradas que chamam `processo/hooks/`. Se não sobrar nada, apague o arquivo;
    - a política vai para `.github/scripts/politica-de-integracao.mjs`, com o `.github/scripts/papeis.json` gerado, e o `.github/workflows/politica.yml` passa a rodá-la de lá;
    - em `processo/aprovacoes.json`, a área `regras` passa a listar `.github/scripts/**` no lugar dos caminhos antigos.
+7. Se o `processo/aprovacoes.json` ainda é da versão 2 (anterior ao 28.0.0, decisão 041), leve-o à versão 3 no mesmo PR e explique à pessoa a aprovação pelo plano: o PR que segue sem desvio uma issue aprovada passa a ser integrado pela Lead. Dê ao workflow `politica.yml` a permissão `issues: read` e traga o campo "O merge publica ou faz algo sem volta?" do formulário de tarefa.

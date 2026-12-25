@@ -36,6 +36,12 @@ export function avaliarPr(raiz, numero) {
   try { return JSON.parse(r.stdout); } catch { return { falha: r.stdout.trim() }; }
 }
 
+// Decisão 041: a assinatura da issue, pela mesma política que o CI roda
+export function lerIssue(raiz, numero) {
+  const r = spawnSync(process.execPath, [join(raiz, '.github', 'scripts', 'politica-de-integracao.mjs'), '--issue', String(numero)], { encoding: 'utf8', env: process.env });
+  try { return JSON.parse(r.stdout); } catch { return { issue: Number(numero), falha: (r.stderr || r.stdout || 'sem resposta').trim() }; }
+}
+
 export function lerEntrada() {
   try { return JSON.parse(readFileSync(0, 'utf8') || '{}'); } catch { return {}; }
 }

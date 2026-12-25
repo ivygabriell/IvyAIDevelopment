@@ -42,7 +42,7 @@ Um **pull request** (PR) é uma mudança proposta, que pode ser lida e testada a
 1. **A Builder abre o PR** e declara a trilha, o nível de cuidado que a tarefa pede.
 2. **O CI confere a política.** CI é o conjunto de verificações que o GitHub roda a cada PR. Uma delas compara os arquivos tocados com [`processo/aprovacoes.json`](modelos/aprovacoes.json), a lista de caminhos sensíveis do projeto. O login em `src/auth/` está nela, e declarar uma trilha mais leve deixa a verificação vermelha.
 3. **As personas revisam.** O filtro passa por código e testes. O login passa também por segurança.
-4. **Os caminhos se separam.** A Lead integra o #10. O #12 espera até você escrever `aprovo #12` na sessão dela. A aprovação vale para aquele commit, e uma alteração posterior pede outra.
+4. **Os caminhos se separam.** A Lead integra o #10. O #12 espera até você escrever `aprovo #12` na sessão dela. A aprovação vale para aquele commit, e uma alteração posterior pede outra. Se o #12 fechar uma issue que você já aprovou no plano e só tocar os arquivos dela, segue direto.
 5. **O hook confere e o merge acontece.** Um **hook** é um comando que o próprio Claude Code executa num momento fixo, aqui antes do merge. O [`guardar-integracao.mjs`](modelos/hooks/guardar-integracao.mjs) compara o commit, as skills usadas, as revisões e a aprovação. Faltando qualquer um, ele recusa o merge e diz o motivo.
 
 Um comentário no GitHub não serve como aprovação. Os agentes usam a conta da pessoa, e o texto deles ficaria igual ao dela ([decisão 027](decisoes/027-politica-de-integracao.md)).
@@ -86,7 +86,9 @@ O README do produto nasce com a `metodo:project-showcase`, depois da primeira en
 
 Esperam o seu `aprovo #N` os PRs de segurança, pagamentos, dados, contrato da API (o que outros sistemas esperam dele), publicação em produção, o que não volta com `git revert` e as regras do método. As regras ficam na lista para que um agente não afrouxe o guarda que o vigia.
 
-O resto a Lead integra depois da revisão da trilha, inclusive CI e infraestrutura, e lista no resumo por marco. Você pode reverter qualquer item. Na lista de PRs do GitHub, a etiqueta `precisa-da-sua-aprovacao` mostra quais esperam por você, e `lead-integra` marca os outros. [Portões de aprovação](nucleo/01-fluxo-de-ponta-a-ponta.md#portões-de-aprovação)
+O resto a Lead integra depois da revisão da trilha, inclusive CI e infraestrutura, e lista no resumo por marco. Você pode reverter qualquer item. Na lista de PRs do GitHub, a etiqueta `precisa-da-sua-aprovacao` mostra quais esperam por você, e `lead-integra` marca os outros.
+
+O que segue o escopo aprovado é automático. Você escreve `aprovo o plano` uma vez, e a Lead integra em loop todo PR que segue uma issue aprovada, até nas áreas da lista. O guarda confere que o PR só toca os arquivos que a issue permite. Ela só chama você quando o plano muda, quando falta descoberta ou para aprovar as telas ([decisão 041](decisoes/041-aprovacao-pelo-plano.md)). [Portões de aprovação](nucleo/01-fluxo-de-ponta-a-ponta.md#portões-de-aprovação)
 
 ## Como usar
 

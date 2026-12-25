@@ -1,7 +1,7 @@
 # 034 · O aprovo #N só no que é maior, e o PR diz se espera a pessoa
 
 **Data:** 2026-12-07
-**Status:** aceita por pedido explícito da pessoa, que escolheu a lista nas perguntas da sessão. Sem caso real ainda. Amplia a [decisão 032](032-lead-integra-sem-impacto.md).
+**Status:** aceita por pedido explícito da pessoa, que escolheu a lista nas perguntas da sessão. Sem caso real ainda. Amplia a [decisão 032](032-lead-integra-sem-impacto.md). A [decisão 041](041-aprovacao-pelo-plano.md) acrescentou o modo pelo plano em 2026-12-25: a lista vale no modo por PR, e no modo pelo plano a issue aprovada a cobre.
 
 ## Contexto
 

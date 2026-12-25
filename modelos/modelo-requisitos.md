@@ -35,6 +35,15 @@ Gabarito para `processo/requisitos.md` (Fase 2, antes da identidade, das telas e
 - **Premissas:** o que estamos apostando sem ter confirmado, e como confirmar cada uma.
 - **Prioridade proposta:** a posição e o motivo (valor alto com esforço pequeno vem primeiro; risco alto cedo, para aprender antes de construir o resto).
 - **Fora do escopo:** o que este requisito não cobre.
+
+## Requisitos não funcionais
+
+- **Carga:** pessoas e pedidos por segundo, hoje e em 12 meses.
+- **Latência:** o tempo aceitável nas ações principais (por exemplo, p95 abaixo de 300 ms).
+- **Disponibilidade:** a meta de SLO (por exemplo, 99,5% no mês) e o que acontece fora dela.
+- **Consistência:** forte ou eventual, por operação.
+- **Dados:** volume e crescimento, retenção e dados pessoais.
+- **Custo:** o máximo por mês.
 ```
 
 Cada issue cita os requisitos que atende (campo "Requisitos"); cada PR diz quais atendeu. Requisito novo ou mudado no meio do projeto passa pela pessoa (gatilho "muda o que será construído").

@@ -61,6 +61,26 @@
       "por": "OpenTelemetry, citado em observability-and-instrumentation"
     },
     {
+      "prefixo": "https://learn.microsoft.com/en-us/azure/architecture",
+      "por": "estilos de arquitetura e padrões de nuvem do Azure Architecture Center (decisão 047)"
+    },
+    {
+      "prefixo": "https://docs.aws.amazon.com/wellarchitected",
+      "por": "AWS Well-Architected Framework, pilares de qualidade (decisão 047)"
+    },
+    {
+      "prefixo": "https://sre.google/sre-book",
+      "por": "SLO e falhas em cascata, do livro de SRE do Google (decisão 047)"
+    },
+    {
+      "prefixo": "https://alistair.cockburn.us",
+      "por": "arquitetura hexagonal, de Alistair Cockburn (decisão 047)"
+    },
+    {
+      "prefixo": "https://12factor.net",
+      "por": "configuração da aplicação, The Twelve-Factor App (decisão 047)"
+    },
+    {
       "prefixo": "https://blog.cleancoder.com",
       "por": "SOLID, de Robert C. Martin, nos princípios de código da Builder (decisão 046)"
     },

@@ -2,6 +2,21 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 31.2.0 (2026-12-25)
+
+System design, estilos de arquitetura e escolha da stack ([decisão 047](decisoes/047-system-design-e-stack.md)).
+
+- **System design no Architect:**
+  - requisitos não funcionais em números (carga, latência, SLO, consistência, dados, custo) e a estimativa de capacidade;
+  - a escolha do banco, o caminho do pedido (cache, fila, tempo limite, idempotência), falha e sobrecarga;
+  - os padrões de nuvem quando o problema tem a forma deles.
+- **Estilos de arquitetura:** monolito modular, camadas, hexagonal, microsserviços, orientado a eventos, CQRS e web, fila e worker, cada um com quando usar e quando evitar.
+- **Stack:** escolhida por critérios (requisitos, suporte de longo prazo, ecossistema, documentação oficial, custo, o que a pessoa domina) e registrada na nova linha `Stack:` da seção Este projeto.
+- **Cada projeto decide** o estilo e a stack, comparando duas ou três opções num ADR, com quando revisitar.
+- **O modelo de requisitos** ganha a seção "Requisitos não funcionais", e a Fase 2 do núcleo 01 ganha o system design.
+- **Fontes:** Azure Architecture Center, AWS Well-Architected, o livro de SRE do Google, Alistair Cockburn, Martin Fowler, *Designing Data-Intensive Applications* e The Twelve-Factor App.
+- **Versão menor:** conteúdo novo no harness do Architect, nos modelos e na Fase 2.
+
 ## 31.1.0 (2026-12-25)
 
 Os princípios de escrita de código da Builder ([decisão 046](decisoes/046-principios-de-codigo.md)).

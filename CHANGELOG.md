@@ -2,6 +2,15 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 30.1.0 (2026-12-25)
+
+O Jira como espelho opcional do plano ([decisão 044](decisoes/044-jira-como-espelho.md)).
+
+- **No começo do projeto**, a Lead pergunta se a pessoa quer acompanhar pelo Jira e grava a chave na nova linha Jira da seção Este projeto.
+- **Pelo MCP oficial da Atlassian**, a Lead cria um ticket por issue do plano, cria e inicia a sprint quando o plano é aprovado, move cada ticket conforme a tarefa anda e fecha a sprint quando o plano fecha. A chave vai no título da issue, fora da assinatura do plano.
+- **O Jira nunca é portão nem fonte:** as issues, os PRs e a assinatura do plano continuam no GitHub. Uma falha no Jira não para o loop, e nada escrito nele vale como aprovação.
+- **Versão menor:** conteúdo novo e opcional, sem mudar regra existente.
+
 ## 30.0.0 (2026-12-25)
 
 Fases enxutas: as Fases 4 a 6 seguem o roteiro, e a publicação entra no plano ([decisão 043](decisoes/043-fases-enxutas.md)).

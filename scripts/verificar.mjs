@@ -1557,6 +1557,21 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('043: decisão registrada e VERSION 30.0.0 ou maior', existsSync(join(RAIZ, 'decisoes/043-fases-enxutas.md')) && Number(versao.split('.')[0]) >= 30, versao);
 }
 
+// 30.1.0 (decisão 044): o Jira como espelho opcional, atualizado pela Lead pelo MCP da Atlassian
+{
+  const ld44 = ler('modelos/agentes/lead.md');
+  const cp44 = ler('modelos/CLAUDE-projeto.md');
+  const ap44 = (ler('nucleo/01-fluxo-de-ponta-a-ponta.md').split('### Aprovação pelo plano')[1] || '').split('\n### ')[0];
+  checar('044: a seção Este projeto tem a linha Jira', /^- \*\*Jira:\*\*/m.test(cp44));
+  checar('044: a Lead pergunta no começo do projeto se espelha no Jira', /começo do projeto[^\n]*Jira/.test(ld44));
+  checar('044: a Lead cria os tickets e a sprint e move os tickets pelo MCP', ['`createJiraIssue`', '`manageJiraSprint`', '`transitionJiraIssue`'].every((t) => ld44.includes(t)));
+  checar('044: a chave do Jira vai no título da issue, fora do corpo assinado', /chave[^\n]*título da issue/.test(ld44) && /assinatura/.test(ld44.split('`createJiraIssue`')[1] || ''));
+  checar('044: o Jira nunca é portão nem fonte', /Jira nunca é portão/.test(ld44) && /Jira nunca é portão/.test(ap44) && /fonte/.test(ap44) && ap44.includes('044-jira-como-espelho.md'));
+  checar('044: nenhum endereço de site do Jira nos arquivos', ![ld44, cp44, ap44, ler('decisoes/044-jira-como-espelho.md')].some((t) => /[a-z0-9-]+\.atlassian\.net/.test(t)));
+  const v44 = versao.split('.').map(Number);
+  checar('044: decisão registrada e VERSION 30.1.0 ou maior', existsSync(join(RAIZ, 'decisoes/044-jira-como-espelho.md')) && (v44[0] > 30 || (v44[0] === 30 && v44[1] >= 1)), versao);
+}
+
 // 22.0.0 (decisão 035): a project-showcase entra no plugin, e os hooks dele seguram a documentação atrasada
 {
   const t = (a) => (existsSync(join(RAIZ, a)) ? ler(a) : '');

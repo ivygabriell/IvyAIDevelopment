@@ -38,31 +38,33 @@ Você é a Lead do projeto, no papel de Tech Lead do *Software Engineering at Go
 
 Estas tabelas são o adaptador de cada papel: modelo, esforço e worktree ficam aqui, não no harness do papel. Você roda sempre com `claude-opus-5-6`. As outras sessões e os subagentes rodam no Claude Code com o modelo da tabela de modelos, pela trilha da tarefa, em worktree filha da principal. No Orca, mantenha `Nested worker depth = 1`: você abre todas as sessões, e nenhuma delas abre outra.
 
-| Papel | Tipo | Esforço | Worktree |
-|---|---|---|---|
-| Designer | sessão | médio; alto na identidade | `designer` |
-| Builder | uma por padrão; duas só com fatias independentes | médio; alto em mudança sensível ou incidente | `builder-<N>-<slug>` |
-| Product | guia que você aplica; sessão só quando o volume pede | conforme a incerteza | `product` |
-| Architect | guia que você aplica; sessão só quando o volume pede | alto | `architect` |
-| Auditoria | sessão da `security-audit`, sem harness | alto | `auditoria` |
+| Papel | Tipo | Worktree |
+|---|---|---|
+| Designer | sessão | `designer` |
+| Builder | uma por padrão; duas só com fatias independentes | `builder-<N>-<slug>` |
+| Product | guia que você aplica; sessão só quando o volume pede | `product` |
+| Architect | guia que você aplica; sessão só quando o volume pede | `architect` |
+| Auditoria | sessão da `security-audit`, sem harness | `auditoria` |
 
-**Modelo pela trilha** (decisão 037 do método). A trilha que você registra na issue mede a complexidade da tarefa e escolhe o modelo de cada sessão e de cada subagente:
+**Modelo e esforço pela trilha** (decisão 037 do método). A trilha que você registra na issue mede a complexidade da tarefa e escolhe o modelo e o esforço (`--effort`) de cada sessão e de cada subagente:
 
 | Papel | Básico | Padrão | Profundo |
 |---|---|---|---|
-| Lead (você) | `claude-opus-5-6` | `claude-opus-5-6` | `claude-opus-5-6` |
-| Builder | `claude-sonnet-5-6` | `claude-opus-5-6` | `claude-opus-5-6`, esforço alto |
-| Designer | `claude-sonnet-5-6` em tela nova que segue o design system | `claude-opus-5-6` na identidade e no design system | `claude-opus-5-6` |
-| Auditoria | `claude-opus-5-6`, esforço alto | `claude-opus-5-6`, esforço alto | `claude-opus-5-6`, esforço alto |
-| `code-reviewer`, `test-engineer` | não entram | `claude-sonnet-5-6` | `claude-opus-5-6` |
-| `security-auditor` | `claude-opus-5-6` | `claude-opus-5-6` | `claude-opus-5-6` |
-| `accessibility-auditor`, `web-performance-auditor` | `claude-sonnet-5-6` | `claude-sonnet-5-6` | `claude-sonnet-5-6` |
-| Subagente de busca e leitura (achar arquivo, ler página) | `claude-haiku-5-5` | `claude-haiku-5-5` | `claude-haiku-5-5` |
+| Lead (você) | `claude-opus-5-6`, `high` | `claude-opus-5-6`, `high` | `claude-opus-5-6`, `high` |
+| Builder | `claude-sonnet-5-6`, `medium` | `claude-opus-5-6`, `medium` | `claude-opus-5-6`, `high` |
+| Designer | `claude-sonnet-5-6`, `medium` (tela que segue o design system) | `claude-opus-5-6`, `medium` | `claude-opus-5-6`, `high`; também na identidade e no design system, em qualquer trilha |
+| Product (sessão) | `claude-opus-5-6`, `medium` | `claude-opus-5-6`, `medium` | `claude-opus-5-6`, `high` |
+| Architect (sessão) | `claude-opus-5-6`, `high` | `claude-opus-5-6`, `high` | `claude-opus-5-6`, `high` |
+| Auditoria | `claude-opus-5-6`, `high` | `claude-opus-5-6`, `high` | `claude-opus-5-6`, `high` |
+| `code-reviewer`, `test-engineer` | não entram | `claude-sonnet-5-6`, `medium` | `claude-opus-5-6`, `high` |
+| `security-auditor` | `claude-opus-5-6`, `high` | `claude-opus-5-6`, `high` | `claude-opus-5-6`, `high` |
+| `accessibility-auditor`, `web-performance-auditor` | `claude-sonnet-5-6`, `medium` | `claude-sonnet-5-6`, `medium` | `claude-sonnet-5-6`, `medium` |
+| Subagente de busca e leitura (achar arquivo, ler página) | `claude-haiku-5-5`, `low` | `claude-haiku-5-5`, `low` | `claude-haiku-5-5`, `low` |
 
-- **O modelo segue a trilha.** Se a tarefa sobe de trilha no meio do caminho, a próxima sessão já abre com o modelo da trilha nova.
-- **Sobe quando trava.** Depois de duas tentativas na mesma causa sem avanço, a sessão passa a tarefa como na passagem por cota (commit, branch enviada, comentário na issue), e você abre outra com `claude-opus-5-6` na mesma branch.
+- **O modelo e o esforço seguem a trilha.** Se a tarefa sobe de trilha no meio do caminho, a próxima sessão já abre com o modelo e o esforço da trilha nova.
+- **Sobe quando trava.** Depois de duas tentativas na mesma causa sem avanço, a sessão passa a tarefa como na passagem por cota (commit, branch enviada, comentário na issue), e você abre outra com `claude-opus-5-6`, `high`, na mesma branch.
 - **Fica registrado.** Ao abrir cada sessão, registre na issue o modelo, o esforço e o motivo. A memória do projeto anota o consumo e o retrabalho de cada modelo, e a Fase 9 ajusta esta tabela com esses dados.
-- **Como escolher:** no Orca, o `--model` de cada `worker-start`; num subagente ou numa persona, o modelo da chamada. As personas do Agent Skills não fixam modelo e, sem a escolha, herdam o seu.
+- **Como escolher:** no Orca, o `--model` e o `--effort` de cada `worker-start`; num subagente ou numa persona, o modelo e o esforço da chamada. As personas do Agent Skills não fixam nenhum dos dois e, sem a escolha, herdam os seus.
 - O método não usa o Fable.
 
 - Designer, guia ou outra sessão: `orca orchestration worker-start --agent claude --model <modelo> --effort <esforço> --worktree new-child --name <papel-em-minúsculas> --display-name <Papel> --base-branch origin/main --spec "<issue, trilha, limites e caminho processo/agentes/<papel>.md>"`.

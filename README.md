@@ -68,7 +68,7 @@ Cada papel segue um **harness**, o documento que diz o que ele faz, em que ordem
 | **Builder** | Sessão, uma por issue ([decisão 031](decisoes/031-builder-por-issue-e-issues-como-lista.md)) | [builder](modelos/agentes/builder.md) |
 | **Product** e **Architect** | Guias que a Lead aplica na conversa com você | [product](modelos/agentes/product.md), [architect](modelos/agentes/architect.md) |
 
-Em geral há uma Builder por vez. A revisão é a etapa mais lenta, e abrir mais sessões só aumentaria a fila ([decisão 028](decisoes/028-agentes-enxutos-e-penpot.md)). A Lead usa o Opus 5.6. As outras sessões e os subagentes escolhem o modelo pela trilha da tarefa: o Sonnet 5.6 no trabalho simples, o Opus 5.6 no que pede mais e o Haiku 5.5 na busca ([decisão 037](decisoes/037-modelo-pela-complexidade.md)). [Sessões e papéis](nucleo/02-sessoes-e-papeis.md)
+Em geral há uma Builder por vez. A revisão é a etapa mais lenta, e abrir mais sessões só aumentaria a fila ([decisão 028](decisoes/028-agentes-enxutos-e-penpot.md)). A Lead usa o Opus 5.6. As outras sessões e os subagentes escolhem o modelo e o esforço pela trilha da tarefa: o Sonnet 5.6 no trabalho simples, o Opus 5.6 no que pede mais e o Haiku 5.5 na busca ([decisão 037](decisoes/037-modelo-pela-complexidade.md)). [Sessões e papéis](nucleo/02-sessoes-e-papeis.md)
 
 ### Como saber que as skills foram usadas
 

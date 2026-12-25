@@ -19,6 +19,10 @@ O método já mede a complexidade antes de abrir uma sessão: a Lead registra a 
 6. **Um lugar só.** A tabela vive no harness da Lead. O núcleo, o `CLAUDE-projeto.md` e o gerador apontam para ela.
 7. **O método não usa o Fable.**
 
+## Complemento (2026-12-25)
+
+Na revisão do ponto 1, a pessoa tinha pedido que o **esforço** também dependesse da complexidade. A tabela passa a dar, em cada célula, o modelo e o esforço: `low` na busca, `medium` no trabalho comum e `high` no Profundo, na Auditoria, no `security-auditor`, no Architect e na identidade do Designer. A Lead fica em `high`. A tabela de sessões deixa de ter a coluna de esforço.
+
 ## Consequências
 
 - A próxima troca de modelo muda uma tabela, não sete arquivos.

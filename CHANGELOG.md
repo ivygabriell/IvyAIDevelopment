@@ -2,6 +2,19 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 28.0.0 (2026-12-25)
+
+O modo "pelo plano": a pessoa aprova o plano uma vez, e a Lead integra em loop todo PR que segue uma issue aprovada, inclusive nas áreas sensíveis ([decisão 041](decisoes/041-aprovacao-pelo-plano.md)).
+
+- **Perfil e modo:** `processo/aprovacoes.json` vai à versão 3, com `"perfil"` (pago, interno ou pessoal) e `"modo"` (`pr` ou `plano`). A Lead pergunta os dois na Fase 0. O projeto pago passa por todas as fases, sem Básico, com a auditoria antes da primeira publicação.
+- **`aprovo o plano` e `aprovo a issue #N`:** o hook guarda cada issue de `tasks/plan.md` com a assinatura do texto dela. Uma issue editada depois perde a aprovação.
+- **Política:** no modo pelo plano, o PR que fecha a issue (`Closes #N`) e só toca os "Arquivos que a tarefa PODE tocar" fica coberto. Se o merge publica, a issue precisa declarar a publicação. O modo `--issue N` dá a assinatura. O CI ganha `issues: read`.
+- **Guarda:** aceita o PR coberto quando a issue foi aprovada com o mesmo texto. Bloqueia a sessão que escreve `aprovo o plano` ou `aprovo a issue #N`.
+- **O loop para só** no desvio do plano, na descoberta e nas telas. O desvio volta a pedir o `aprovo #N`.
+- **Duas listas, não três:** as áreas sensíveis dizem quanto verificar, e os gatilhos dizem o que espera a pessoa. A lista do aprovo é a forma que os gatilhos tomam num PR.
+- **Formulário de tarefa:** os arquivos permitidos passam a ser globs, um por linha, e entra o campo "O merge publica ou faz algo sem volta?".
+- **Migração:** a `/metodo:atualizar-projeto` leva o `aprovacoes.json` à versão 3, no modo por PR até a pessoa escolher.
+
 ## 27.0.0 (2026-12-25)
 
 O repositório do projeto passa a guardar só o código, o CI e o conhecimento do projeto. O que é do método vem da cópia instalada pelo plugin ([decisão 040](decisoes/040-repo-limpo.md)).

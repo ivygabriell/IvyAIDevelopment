@@ -6,17 +6,21 @@
 // o PR diz isso na linha "Sua aprovação:" e na etiqueta (precisa-da-sua-aprovacao ou lead-integra).
 // Decisão 040: mora em .github/scripts/ e lê os papéis e o mapa de cenários de papeis.json, ao lado,
 // que o gerador exporta dos harnesses do método (os harnesses não são copiados para o projeto).
+// Decisão 041: no modo "plano" de aprovacoes.json, o PR que fecha uma issue (Closes #N) e só toca os arquivos
+// permitidos dela fica coberto pelo plano: o guarda confere que a pessoa aprovou a issue com essa mesma assinatura.
 //
 // Uso:
 //   node .github/scripts/politica-de-integracao.mjs --pr <N> [--resumo]
 //   node .github/scripts/politica-de-integracao.mjs --arquivos a,b --trilha Padrão [--papel builder] [--cenarios "A, B"] [--linhas N] [--resumo]
 //   node politica-de-integracao.mjs --exportar-papeis <pasta-dos-harnesses>   escreve o papeis.json na saída
+//   node .github/scripts/politica-de-integracao.mjs --issue <N>   a assinatura, os arquivos permitidos e o efeito da issue (decisão 041)
 //
 // Saída: JSON (ou markdown com --resumo). Código 0: classificação coerente.
 // Código 1: o PR não segue a política. Código 2: uso errado ou falha ao ler o PR.
 // O CI roda este arquivo a partir da base do PR, para que um PR não afrouxe a própria checagem.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -147,7 +151,35 @@ function exigencias({ papel, cenarios, trilha, arquivos, linhas, exigirPapel = t
   return { papel: papel || null, cenarios: validos, skills_exigidas: skills, personas_exigidas: personas, skills_da_lead: lead, erros };
 }
 
-function avaliar({ arquivos, trilha, papel, cenarios, linhas = null, exigirPapel = true, aprovacao = null, etiquetas = null }, politica) {
+// Decisão 041: a issue que o PR fecha, a assinatura do texto dela, os arquivos permitidos e se ela declara publicação
+function issueDoCorpo(corpo) {
+  const m = String(corpo || '').replace(/<!--[\s\S]*?-->/g, '').match(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)\b/i);
+  return m ? Number(m[1]) : null;
+}
+
+function secaoDaIssue(corpo, titulo) {
+  const partes = String(corpo || '').replace(/\r\n/g, '\n').split(/^###\s+/m);
+  const achada = partes.find((p) => semAcento(p.split('\n')[0]).startsWith(semAcento(titulo)));
+  return achada ? achada.slice(achada.indexOf('\n') + 1).trim() : '';
+}
+
+const assinatura = (corpo) => createHash('sha256').update(String(corpo || '').replace(/\r\n/g, '\n').trim()).digest('hex').slice(0, 16);
+
+function lerIssue(numero) {
+  const gh = process.env.POLITICA_GH || 'gh';
+  const r = spawnSync(gh, ['issue', 'view', String(numero), '--json', 'number,body,state'], { encoding: 'utf8' });
+  if (r.status !== 0) return { issue: Number(numero), falha: (r.stderr || 'sem resposta').trim() };
+  let dados;
+  try { dados = JSON.parse(r.stdout); } catch { return { issue: Number(numero), falha: 'resposta inválida do gh' }; }
+  const vazio = (l) => !l || /^_no response_$/i.test(l);
+  const arquivos = secaoDaIssue(dados.body, 'Arquivos que a tarefa PODE tocar').split('\n')
+    .map((l) => l.replace(/^\s*[-*]\s*/, '').replace(/`/g, '').trim()).filter((l) => !vazio(l))
+    .map((l) => (l.endsWith('/') ? `${l}**` : l));
+  const efeito = secaoDaIssue(dados.body, 'O merge publica ou faz algo sem volta').split('\n')[0].trim();
+  return { issue: Number(numero), hash: assinatura(dados.body), arquivos, efeito, publica: !vazio(efeito) && !/^n[ãa]o\b/i.test(efeito) };
+}
+
+function avaliar({ arquivos, trilha, papel, cenarios, linhas = null, exigirPapel = true, aprovacao = null, etiquetas = null, fecha = null, issue = null }, politica) {
   const areas = [];
   for (const [area, globs] of Object.entries(politica.areas_sensiveis || {})) {
     const padroes = globs.map(globParaRegex);
@@ -164,6 +196,23 @@ function avaliar({ arquivos, trilha, papel, cenarios, linhas = null, exigirPapel
   const motivos = [];
   if (daPessoa.length) motivos.push(`área que pede a pessoa (${daPessoa.join(', ')})`);
   if (politica.merge_publica === true) motivos.push('o merge publica');
+  // Decisão 041: no modo pelo plano, a issue aprovada cobre o que os arquivos pediriam, se o PR ficar dentro dela
+  const modo = politica.modo === 'plano' ? 'plano' : 'pr';
+  let plano = null;
+  if (modo === 'plano' && motivos.length) {
+    const desvios = [];
+    if (!fecha) desvios.push('sem "Closes #N", o PR não está coberto pelo plano');
+    else if (!issue || issue.falha) desvios.push(`não consegui ler a issue #${fecha}${issue?.falha ? `: ${issue.falha}` : ''}`);
+    else {
+      const padroes = issue.arquivos.map(globParaRegex);
+      const fora = arquivos.filter((a) => !padroes.some((p) => p.test(a)));
+      if (!issue.arquivos.length) desvios.push(`a issue #${fecha} não lista os arquivos que a tarefa pode tocar`);
+      else if (fora.length) desvios.push(`arquivos fora da issue #${fecha} (desvio do plano): ${fora.join(', ')}`);
+      if (politica.merge_publica === true && !issue.publica) desvios.push(`o merge publica e a issue #${fecha} não declara a publicação`);
+    }
+    if (desvios.length) motivos.push(...desvios);
+    else { plano = { issue: fecha, hash: issue.hash }; motivos.length = 0; }
+  }
   const pelosArquivos = [...motivos];
   if (aprovacao === true) motivos.push('a Lead declara no PR que precisa');
   const requer = motivos.length > 0;
@@ -179,7 +228,7 @@ function avaliar({ arquivos, trilha, papel, cenarios, linhas = null, exigirPapel
   }
   const ex = exigencias({ papel, cenarios, trilha, arquivos, linhas, exigirPapel });
   erros.push(...ex.erros);
-  return { trilha, areas, requer_aprovacao: requer, motivos, aprovacao_declarada: aprovacao, etiquetas, ...ex, erros };
+  return { trilha, areas, modo, plano, requer_aprovacao: requer, motivos, aprovacao_declarada: aprovacao, etiquetas, ...ex, erros };
 }
 
 function lerPr(numero) {
@@ -191,13 +240,18 @@ function lerPr(numero) {
   return {
     pr: dados.number, sha: dados.headRefOid, branch: dados.headRefName || null, trilha: trilhaDoCorpo(dados.body),
     papel: (campoDoCorpo(dados.body, 'Papel') || '').toLowerCase() || null, cenarios: campoDoCorpo(dados.body, 'Cen[áa]rios'),
-    arquivos: (dados.files || []).map((f) => f.path), linhas,
+    arquivos: (dados.files || []).map((f) => f.path), linhas, fecha: issueDoCorpo(dados.body),
     aprovacao: aprovacaoDoCorpo(dados.body), etiquetas: (dados.labels || []).map((l) => l.name),
   };
 }
 
 const args = process.argv.slice(2);
 const valor = (nome) => { const i = args.indexOf(nome); return i >= 0 ? args[i + 1] : undefined; };
+if (valor('--issue')) {
+  const i = lerIssue(valor('--issue'));
+  process.stdout.write(`${JSON.stringify(i)}\n`);
+  process.exit(i.falha ? 2 : 0);
+}
 if (valor('--exportar-papeis')) {
   process.stdout.write(`${JSON.stringify(exportarPapeis(valor('--exportar-papeis')), null, 2)}\n`);
   process.exit(0);
@@ -209,7 +263,10 @@ try {
   sair(2, `Não consegui ler processo/aprovacoes.json: ${e.message}`);
 }
 let entrada;
-if (valor('--pr')) entrada = lerPr(valor('--pr'));
+if (valor('--pr')) {
+  entrada = lerPr(valor('--pr'));
+  if (politica.modo === 'plano' && entrada.fecha) entrada.issue = lerIssue(entrada.fecha);
+}
 else if (valor('--arquivos') !== undefined)
   entrada = {
     pr: null, sha: null, branch: null, trilha: normalizarTrilha(valor('--trilha')), arquivos: valor('--arquivos').split(',').filter(Boolean),
@@ -224,6 +281,7 @@ if (args.includes('--resumo')) {
   const linhas = [`## Política de integração${resultado.pr ? ` · PR #${resultado.pr}` : ''}`, '', `- Trilha: ${resultado.trilha || 'não declarada'}`];
   linhas.push(`- Áreas sensíveis: ${resultado.areas.length ? resultado.areas.map((a) => `${a.area} (${a.arquivos.join(', ')})`).join('; ') : 'nenhuma'}`);
   linhas.push(`- Sua aprovação: ${resultado.requer_aprovacao ? `**PRECISA** (${resultado.motivos.join(', ')})` : 'não precisa: a Lead integra'}`);
+  if (resultado.modo === 'plano') linhas.push(`- Modo: pelo plano${resultado.plano ? ` (coberto pela issue #${resultado.plano.issue}, se a pessoa a aprovou)` : ''}`);
   linhas.push(`- Papel: ${resultado.papel || 'não declarado'}`);
   linhas.push(`- Cenários: ${resultado.cenarios.length ? resultado.cenarios.join(', ') : 'nenhum'}`);
   linhas.push(`- Skills exigidas: ${resultado.skills_exigidas.map((x) => x.skill).join(', ') || 'nenhuma'}`);

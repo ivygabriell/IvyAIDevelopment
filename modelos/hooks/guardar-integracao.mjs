@@ -31,6 +31,7 @@ const cmd = String(dados.command || '');
 if (cmd.includes(NOME_REGISTRO)) bloquear('o registro de aprovações só é escrito pelo hook, a partir da mensagem da pessoa.');
 if (cmd.includes(NOME_SKILLS)) bloquear(`o registro de skills só é escrito pelo hook. Para ler, use node "${RELATORIO}".`);
 if (/\baprovo\s+#\d+/i.test(cmd)) bloquear('só a pessoa escreve "aprovo #N". Nenhuma sessão passa essa frase adiante.');
+if (/\baprovo\s+(o\s+plano|as?\s+issues?\s+#\d+)/i.test(cmd)) bloquear('só a pessoa aprova o plano ou uma issue. Nenhuma sessão passa essa frase adiante.');
 
 for (const trecho of cmd.split(/&&|\|\||;|\n|\|/)) {
   if (!/\bgit\s+push\b/.test(trecho)) continue;
@@ -73,5 +74,14 @@ if (r.requer_aprovacao) {
   const aprovado = lerRegistro(raiz).some((a) => a.pr === Number(pr) && a.sha === r.sha);
   if (!aprovado)
     bloquear(`o PR #${pr} precisa da aprovação da pessoa (${r.motivos.join(', ')}) para o commit ${r.sha.slice(0, 7)}. Mostre a ela o impacto e a evidência e peça que escreva, nesta sessão: aprovo #${pr}`);
+} else if (r.plano) {
+  // Decisão 041: o PR está coberto pela issue; vale se a pessoa aprovou essa issue com o mesmo texto (ou aprovou o PR)
+  const registro = lerRegistro(raiz);
+  const daIssue = registro.filter((a) => a.tipo === 'plano' && a.issue === r.plano.issue);
+  const ok = daIssue.some((a) => a.hash === r.plano.hash) || registro.some((a) => a.pr === Number(pr) && a.sha === r.sha);
+  if (!ok && daIssue.length)
+    bloquear(`a issue #${r.plano.issue} mudou depois que a pessoa a aprovou, e o PR #${pr} toca área que pede aprovação. Mostre a ela o que mudou e peça: aprovo a issue #${r.plano.issue} (ou aprovo #${pr})`);
+  if (!ok)
+    bloquear(`o PR #${pr} segue a issue #${r.plano.issue}, mas ela não está num plano aprovado pela pessoa. Mostre o plano e peça: aprovo o plano (ou aprovo a issue #${r.plano.issue})`);
 }
 process.exit(0);

@@ -23,11 +23,11 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "86ab336d31fc",
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "12af47adaaae",
         "nucleo/03-skills-e-testes.md": "3b958db4869d"
       },
       "text": "41c941a5b5ab",
-      "note": "o núcleo só trocou onde ficam o harness, a política e os hooks; a seção não cita esses caminhos"
+      "note": "o fluxo de oito passos não mudou; o modo pelo plano está explicado em Quem aprova o quê"
     },
     {
       "doc": "README.md#o-caminho-de-um-pr",
@@ -44,16 +44,15 @@
         "imagens/src/demonstracao.json"
       ],
       "seen": {
-        "modelos/aprovacoes.json": "fed3288e7f66",
-        "modelos/ci-politica.yml": "d5403735e67a",
-        "modelos/hooks/guardar-integracao.mjs": "7ba85987e5b7",
-        "modelos/hooks/registrar-aprovacao.mjs": "c3a50d15bca0",
-        "modelos/hooks/registro.mjs": "ec50f72db332",
-        "modelos/politica-de-integracao.mjs": "79ca23cd573d",
+        "modelos/aprovacoes.json": "2e314cca7864",
+        "modelos/ci-politica.yml": "8e36d9bd06d2",
+        "modelos/hooks/guardar-integracao.mjs": "c0b7ca7f4a98",
+        "modelos/hooks/registrar-aprovacao.mjs": "da0f8166d1b5",
+        "modelos/hooks/registro.mjs": "a09169874a36",
+        "modelos/politica-de-integracao.mjs": "bd9d95ab50f7",
         "nucleo/05-git-github-e-ci.md": "56a429e877f8"
       },
-      "text": "6de6667b6347",
-      "note": "a política e os hooks mudaram de lugar, não de comportamento; a gravação foi refeita com o caminho novo"
+      "text": "3d6783c153af"
     },
     {
       "doc": "README.md#quanto-cuidado-cada-tarefa-recebe",
@@ -64,10 +63,9 @@
         "imagens/trilhas.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "86ab336d31fc"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "12af47adaaae"
       },
-      "text": "cb368c6af73b",
-      "note": "o núcleo só trocou caminhos; as trilhas não mudaram"
+      "text": "cbbe89fe5cfd"
     },
     {
       "doc": "README.md#quem-faz-o-quê",
@@ -82,11 +80,12 @@
         "modelos/agentes/architect.md": "ba62521e3b7a",
         "modelos/agentes/builder.md": "50a43744eb46",
         "modelos/agentes/designer.md": "110ca4447b41",
-        "modelos/agentes/lead.md": "86b9d6912dc7",
+        "modelos/agentes/lead.md": "28ab82d3d093",
         "modelos/agentes/product.md": "1aa819fa93eb",
         "nucleo/02-sessoes-e-papeis.md": "8a222f246825"
       },
-      "text": "07d9a3beb19a"
+      "text": "07d9a3beb19a",
+      "note": "os papéis não mudaram; a Lead só ganhou o loop do modo pelo plano"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",
@@ -122,11 +121,10 @@
         "imagens/aprovacao.svg"
       ],
       "seen": {
-        "modelos/aprovacoes.json": "fed3288e7f66",
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "86ab336d31fc"
+        "modelos/aprovacoes.json": "2e314cca7864",
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "12af47adaaae"
       },
-      "text": "ce42939fc7bf",
-      "note": "a área regras trocou os caminhos antigos por .github/scripts/**; quem aprova o quê não mudou"
+      "text": "58ccbcf3f9f7"
     },
     {
       "doc": "README.md#como-usar",
@@ -159,11 +157,12 @@
         "fontes.json": "558906a312ca",
         "scripts/atualizar-fontes.mjs": "37563d07743e",
         "scripts/novo-projeto.sh": "5eb08129c8f3",
-        "skills/atualizar-projeto/SKILL.md": "3e9b7239aeb8",
+        "skills/atualizar-projeto/SKILL.md": "9bb11da2f50a",
         "skills/consultar/SKILL.md": "8575694867a9",
         "skills/novo-projeto/SKILL.md": "a45445aa629a"
       },
-      "text": "75b0a2f609ce"
+      "text": "75b0a2f609ce",
+      "note": "a atualização segue os mesmos comandos; a migração da versão 3 fica dentro da /metodo:atualizar-projeto"
     },
     {
       "doc": "README.md#como-este-repositório-cresce",
@@ -203,22 +202,23 @@
         "modelos/hooks/hooks.json"
       ],
       "seen": {
-        "modelos/CLAUDE-projeto.md": "0bc5e4d05967",
+        "modelos/CLAUDE-projeto.md": "827f14796755",
         "modelos/ci-node.yml": "d7876c2e5bbe",
-        "modelos/ci-politica.yml": "d5403735e67a",
+        "modelos/ci-politica.yml": "8e36d9bd06d2",
         "modelos/hooks/hooks.json": "44a3aefd268e",
         "modelos/issue-bug.yml": "f03229b963fa",
         "modelos/issue-config.yml": "190ceaeeb200",
-        "modelos/issue-tarefa.yml": "57ba4db7da01",
+        "modelos/issue-tarefa.yml": "11791b7b7da6",
         "modelos/memoria-do-projeto.md": "1df69937e159",
         "modelos/modelo-criterios-de-aceite.md": "9c3925f47a27",
         "modelos/modelo-requisitos.md": "2c6a0fff3d98",
         "modelos/nova-tarefa.sh": "8f99503ce71e",
-        "modelos/pull_request_template.md": "ab004b67e541",
+        "modelos/pull_request_template.md": "a97fb9f39068",
         "modelos/remover-tarefa.sh": "8197d00832e2",
         "scripts/novo-projeto.sh": "5eb08129c8f3"
       },
-      "text": "4cb8d5337ba3"
+      "text": "4cb8d5337ba3",
+      "note": "o gerador cria os mesmos arquivos; mudou só o conteúdo do formulário, do CI e do CLAUDE.md"
     },
     {
       "doc": "imagens/src/identity.json",

@@ -1424,6 +1424,111 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   }
 }
 
+// 28.0.0 (decisão 041): o modo "pelo plano". A pessoa aprova o plano uma vez, e a Lead integra em loop o PR que segue uma issue aprovada
+{
+  const t = (a) => (existsSync(join(RAIZ, a)) ? ler(a) : '');
+  const ap = existsSync(join(RAIZ, 'modelos/aprovacoes.json')) ? JSON.parse(ler('modelos/aprovacoes.json')) : {};
+  checar('041: aprovacoes.json traz o modo (por PR até a Lead perguntar) e o perfil', ap.versao === 3 && ap.modo === 'pr' && 'perfil' in ap, JSON.stringify({ versao: ap.versao, modo: ap.modo, perfil: ap.perfil }));
+  const form = t('modelos/issue-tarefa.yml');
+  checar('041: a issue diz se o merge publica ou faz algo sem volta', /id: efeito/.test(form) && form.includes('Publica em produção') && form.includes('sem volta'));
+  checar('041: a issue pede os arquivos permitidos em globs, um por linha', /id: arquivos_permitidos[\s\S]*?description:[^\n]*glob/i.test(form));
+  checar('041: o CI da política lê a issue (issues: read)', /issues: read/.test(t('modelos/ci-politica.yml')));
+  const fl = t('nucleo/01-fluxo-de-ponta-a-ponta.md');
+  const modo = (fl.split('### Modo de aprovação do projeto')[1] || '').split('\n### ')[0];
+  checar('041: o núcleo 01 explica os dois modos', ['**Por PR**', '**Pelo plano**', 'aprovo o plano', 'aprovo a issue #N', 'Arquivos que a tarefa PODE tocar', 'desvio', 'descoberta', 'telas', 'decisão 041'].every((x) => modo.includes(x)), modo.slice(0, 200));
+  const perfil = (fl.split('### Perfil do projeto')[1] || '').split('\n### ')[0];
+  checar('041: o perfil pago passa por todas as fases, sem Básico, com a auditoria antes da primeira publicação', ['**Pago:**', 'todas as fases', 'Básico', 'auditoria completa', 'primeira publicação'].every((x) => perfil.includes(x)), perfil.slice(0, 200));
+  checar('041: uma lista só diz o que espera a pessoa (os gatilhos), e o aprovo por PR sai dela', /### O que pede o aprovo da pessoa[\s\S]*gatilho/.test(fl) && fl.includes('Duas listas, não três'));
+  const lead = t('modelos/agentes/lead.md');
+  checar('041: a Lead pergunta o perfil e o modo na Fase 0 e grava em aprovacoes.json', /perfil/i.test(lead) && lead.includes('"modo"') && lead.includes('"perfil"') && lead.includes('Fase 0'));
+  checar('041: a Lead roda o loop no modo pelo plano e para só no desvio, na descoberta e nas telas', lead.includes('pelo plano') && /desvio/.test(lead) && /descoberta/.test(lead));
+  const cp = t('modelos/CLAUDE-projeto.md');
+  checar('041: o CLAUDE.md do projeto tem as linhas Perfil e Modo de aprovação', cp.includes('- **Perfil:**') && cp.includes('- **Modo de aprovação:**'));
+  checar('041: /metodo:atualizar-projeto leva o aprovacoes.json à versão 3', t('skills/atualizar-projeto/SKILL.md').includes('"modo"'));
+  checar('041: decisão registrada', existsSync(join(RAIZ, 'decisoes/041-aprovacao-pelo-plano.md')));
+  checar('041: VERSION é 28.0.0 ou maior', Number(versao.split('.')[0]) >= 28, versao);
+
+  const base = mkdtempSync(join(tmpdir(), 'metodo-plano-'));
+  try {
+    const proj = join(base, 'projeto');
+    mkdirSync(proj);
+    execFileSync('git', ['init', '-q', proj]);
+    execFileSync('git', ['-C', proj, 'symbolic-ref', 'HEAD', 'refs/heads/main']);
+    const gerado = spawnSync('bash', [join(RAIZ, 'scripts/novo-projeto.sh'), proj], { encoding: 'utf8' });
+    checar('041: o gerador conclui', gerado.status === 0, gerado.stderr);
+    // gh falso: "pr view" devolve FAKE_PR; "issue view N" devolve FAKE_ISSUE
+    const fakeGh = join(base, 'gh-falso.mjs');
+    writeFileSync(fakeGh, "#!/usr/bin/env node\nconst a = process.argv.slice(2);\nprocess.stdout.write((a[0] === 'issue' ? process.env.FAKE_ISSUE : process.env.FAKE_PR) || '{}');\n");
+    chmodSync(fakeGh, 0o755);
+    const issue = (o = {}) => {
+      const { arquivos = '- src/auth/**\n- `test/auth/`', efeito = 'Não' } = o;
+      return JSON.stringify({ number: 7, state: 'OPEN', body: `### Objetivo\n\nLogin com e-mail.\n\n### Arquivos que a tarefa PODE tocar\n\n${arquivos}\n\n### Arquivos que a tarefa NÃO pode tocar\n\n- src/pagamentos/**\n\n### O merge publica ou faz algo sem volta?\n\n${efeito}\n` });
+    };
+    const pr = (o = {}) => {
+      const { arquivos = ['src/auth/login.js', 'test/auth/login.test.js'], fecha = 'Closes #7', aprovacao = 'não precisa (segue a issue #7 do plano aprovado)', etiquetas = ['lead-integra'] } = o;
+      const corpo = `**Sua aprovação:** ${aprovacao}\n\n${fecha}\n\nImpacto e motivo: Profundo\n\n**Papel:** builder\n\n**Cenários:** Correção de bug`;
+      return JSON.stringify({ number: 41, headRefOid: 'abc1234def5678', headRefName: 'builder/41-login', body: corpo, files: arquivos.map((path) => ({ path })), additions: 10, deletions: 0, labels: etiquetas.map((name) => ({ name })) });
+    };
+    const env = (fp, fi = issue()) => ({ ...process.env, POLITICA_GH: fakeGh, FAKE_PR: fp, FAKE_ISSUE: fi, CLAUDE_PROJECT_DIR: proj });
+    const pol = (fp, fi) => spawnSync(process.execPath, [join(proj, '.github/scripts/politica-de-integracao.mjs'), '--pr', '41'], { encoding: 'utf8', env: env(fp, fi) });
+    const json = (r) => { try { return JSON.parse(r.stdout); } catch { return {}; } };
+    const precisa = { aprovacao: 'precisa (autenticação)', etiquetas: ['precisa-da-sua-aprovacao'] };
+    let r = pol(pr(precisa));
+    checar('041: no modo por PR, a autenticação segue pedindo o aprovo, mesmo com a issue', r.status === 0 && json(r).requer_aprovacao === true && !json(r).plano, r.stdout);
+    const apProj = join(proj, 'processo/aprovacoes.json');
+    const original = readFileSync(apProj, 'utf8');
+    writeFileSync(apProj, original.replace('"modo": "pr"', '"modo": "plano"'));
+    r = pol(pr());
+    checar('041: no modo pelo plano, o PR dentro dos arquivos da issue não pede a pessoa e cita a issue', r.status === 0 && json(r).requer_aprovacao === false && json(r).plano?.issue === 7 && /^[0-9a-f]{16}$/.test(json(r).plano?.hash || ''), r.stdout + r.stderr);
+    r = pol(pr({ arquivos: ['src/auth/login.js', 'src/pagamentos/pix.js'], ...precisa }));
+    checar('041: arquivo fora da issue é desvio do plano e pede a pessoa', r.status === 0 && json(r).requer_aprovacao === true && json(r).motivos.some((m) => m.includes('fora da issue #7') && m.includes('src/pagamentos/pix.js')), r.stdout);
+    r = pol(pr({ fecha: '', ...precisa }));
+    checar('041: PR sem "Closes #N" na área sensível pede a pessoa', r.status === 0 && json(r).requer_aprovacao === true && json(r).motivos.some((m) => /Closes #N/.test(m)), r.stdout);
+    r = pol(pr({ arquivos: ['src/app.js'], fecha: '' }));
+    checar('041: fora da área sensível, o modo pelo plano não exige issue', r.status === 0 && json(r).requer_aprovacao === false && !json(r).plano, r.stdout);
+    writeFileSync(apProj, original.replace('"modo": "pr"', '"modo": "plano"').replace('"merge_publica": false', '"merge_publica": true'));
+    r = pol(pr(precisa));
+    checar('041: com merge_publica, a issue que diz "Não" não cobre a publicação', r.status === 0 && json(r).requer_aprovacao === true && json(r).motivos.some((m) => /publica/.test(m)), r.stdout);
+    r = pol(pr(), issue({ efeito: 'Publica em produção' }));
+    checar('041: a issue que declara a publicação a cobre', r.status === 0 && json(r).requer_aprovacao === false && json(r).plano?.issue === 7, r.stdout);
+    writeFileSync(apProj, original.replace('"modo": "pr"', '"modo": "plano"'));
+    const so = spawnSync(process.execPath, [join(proj, '.github/scripts/politica-de-integracao.mjs'), '--issue', '7'], { encoding: 'utf8', env: env(pr()) });
+    checar('041: --issue dá a assinatura que a política usa', so.status === 0 && json(so).hash === json(pol(pr())).plano?.hash, so.stdout + so.stderr);
+
+    // Os hooks: "aprovo o plano" registra as issues de tasks/plan.md; o guarda confere a assinatura
+    const hook = (nome, entrada, fp = pr(), fi = issue()) => spawnSync(process.execPath, [join(RAIZ, 'modelos/hooks', nome)], { input: JSON.stringify({ cwd: proj, session_id: 's-lead', ...entrada }), encoding: 'utf8', env: env(fp, fi) });
+    const carregar = (skill, sessao) => hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', session_id: sessao, tool_name: 'Skill', tool_input: { skill: `agent-skills:${skill}` } });
+    execFileSync('git', ['-C', proj, 'symbolic-ref', 'HEAD', 'refs/heads/builder/41-login']);
+    for (const sk of ['context-engineering', 'incremental-implementation', 'test-driven-development', 'code-review-and-quality', 'debugging-and-error-recovery']) carregar(sk, 's-builder');
+    execFileSync('git', ['-C', proj, 'symbolic-ref', 'HEAD', 'refs/heads/main']);
+    for (const sk of ['code-review-and-quality', 'git-workflow-and-versioning']) carregar(sk, 's-lead');
+    for (const p of ['code-reviewer', 'test-engineer', 'security-auditor']) hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', tool_name: 'Agent', tool_input: { subagent_type: `agent-skills:${p}`, prompt: 'Revise o PR #41.' } });
+    const merge = (fp, fi) => hook('guardar-integracao.mjs', { tool_name: 'Bash', tool_input: { command: 'gh pr merge 41 --merge --match-head-commit abc1234def5678' } }, fp, fi);
+    r = merge(pr());
+    checar('041: sem o plano aprovado, o guarda segura e pede "aprovo o plano"', r.status === 2 && r.stderr.includes('aprovo o plano') && r.stderr.includes('#7'), r.stderr);
+    r = hook('registrar-aprovacao.mjs', { prompt: 'aprovo o plano' });
+    checar('041: "aprovo o plano" sem tasks/plan.md avisa como aprovar uma issue só', r.status === 0 && r.stdout.includes('aprovo a issue #N'), r.stdout);
+    mkdirSync(join(proj, 'tasks'), { recursive: true });
+    writeFileSync(join(proj, 'tasks/plan.md'), '# Plano\n\nSource spec: SPEC.md\n\n1. Login (#7)\n');
+    r = hook('registrar-aprovacao.mjs', { prompt: 'Li tudo. aprovo o plano' });
+    const regAp = () => { try { return JSON.parse(readFileSync(join(proj, '.git/aprovacoes-registradas.json'), 'utf8')); } catch { return []; } };
+    checar('041: "aprovo o plano" registra cada issue do plano com a assinatura', r.status === 0 && regAp().some((a) => a.tipo === 'plano' && a.issue === 7 && a.hash === json(pol(pr())).plano?.hash), r.stdout + JSON.stringify(regAp()));
+    r = merge(pr());
+    checar('041: com o plano aprovado, a Lead integra a autenticação sem o aprovo #N', r.status === 0, r.stderr);
+    r = merge(pr(), issue({ arquivos: '- src/**\n- test/**' }));
+    checar('041: a issue editada depois da aprovação perde a cobertura', r.status === 2 && r.stderr.includes('mudou'), r.stderr);
+    hook('registrar-aprovacao.mjs', { prompt: 'aprovo a issue #7' }, pr(), issue({ arquivos: '- src/**\n- test/**' }));
+    r = merge(pr(), issue({ arquivos: '- src/**\n- test/**' }));
+    checar('041: "aprovo a issue #N" cobre a issue nova', r.status === 0, r.stderr);
+    r = hook('guardar-integracao.mjs', { tool_name: 'Bash', tool_input: { command: 'echo "aprovo o plano"' } });
+    checar('041: nenhuma sessão escreve "aprovo o plano"', r.status === 2, r.stderr);
+    r = hook('guardar-integracao.mjs', { tool_name: 'Bash', tool_input: { command: 'echo "aprovo a issue #7"' } });
+    checar('041: nenhuma sessão escreve "aprovo a issue #N"', r.status === 2, r.stderr);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+}
+
 // 22.0.0 (decisão 035): a project-showcase entra no plugin, e os hooks dele seguram a documentação atrasada
 {
   const t = (a) => (existsSync(join(RAIZ, a)) ? ler(a) : '');

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="titulo descricao">
 <title id="titulo">Do pedido ao produto no ar</title>
-<desc id="descricao">Oito passos em duas linhas. Você pede; a Lead entende; o Designer desenha as telas no Penpot e o guia do Architect fecha o contrato; a Lead monta o plano; a Builder constrói uma tarefa por vez, com teste primeiro; as personas revisam; a Lead integra; o produto é publicado. Selos amarelos marcam onde a pessoa aprova: no desenho e no plano, que já traz a publicação. Na integração, só o PR que sai do plano espera o aprovo #N.</desc>
+<desc id="descricao">Oito passos em duas linhas. Você pede; a Lead entende; o Designer desenha as telas no FigCraft e o guia do Architect fecha o contrato; a Lead monta o plano; a Builder constrói uma tarefa por vez, com teste primeiro; as personas revisam; a Lead integra; o produto é publicado. Selos amarelos marcam onde a pessoa aprova: no desenho e no plano, que já traz a publicação. Na integração, só o PR que sai do plano espera o aprovo #N.</desc>
 <style>
 .bg{fill:#FFFFFF}.frame{fill:none;stroke:#D0D7DE}
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#1F2328}
@@ -41,7 +41,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <circle class="dot" cx="526" cy="130" r="14"/>
 <text class="n" x="526" y="135" text-anchor="middle">3</text>
 <text class="b" x="550" y="136">Desenho</text>
-<text class="s m" x="516" y="166">Telas no Penpot</text>
+<text class="s m" x="516" y="166">Telas no FigCraft</text>
 <text class="s m" x="516" y="185">(Designer) e contrato</text>
 <text class="s m" x="516" y="204">da API (Architect).</text>
 <rect class="gate" x="514" y="214" width="167" height="24" rx="12" stroke-width="1.5"/>

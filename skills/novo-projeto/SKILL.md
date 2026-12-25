@@ -18,6 +18,6 @@ Pasta pedida: $ARGUMENTS (se vier vazia, use a pasta atual).
 3. Mostre à pessoa o que foi criado e o que o gerador avisou.
 4. Diga os próximos passos:
    - ajustar os caminhos das áreas sensíveis em `processo/aprovacoes.json` à stack do projeto;
-   - com interface, anotar o arquivo do Penpot na linha `Telas:` da seção Este projeto do `CLAUDE.md`;
+   - com interface, anotar o arquivo `.figcraft` do FigCraft na linha `Telas:` da seção Este projeto do `CLAUDE.md`;
    - fazer o primeiro commit e o push só com a autorização dela;
    - abrir a Lead com `/metodo:lead`.

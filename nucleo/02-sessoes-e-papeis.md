@@ -150,7 +150,7 @@ Cada papel tem um harness, e o harness é a fonte de regras do papel: os prompts
 | Agente | Tema | Como entra | Presença |
 |---|---|---|---|
 | Lead | coordenação, descoberta, spec, plano, validação final (QA) e integração | a pessoa abre | sempre |
-| Designer | UI e UX: identidade, design system e todas as telas no Penpot (Fase 2, antes do código), registro em `processo/telas/`; não escreve código do produto | sessão que a Lead abre | com interface (Fases 1 e 2, tela nova) |
+| Designer | UI e UX: identidade, design system e todas as telas no FigCraft (Fase 2, antes do código), registro em `processo/telas/`; não escreve código do produto | sessão que a Lead abre | com interface (Fases 1 e 2, tela nova) |
 | Builder | constrói uma issue: API e dados, interface ou CI e publicação | sessão que a Lead abre, uma sessão por issue; várias ao mesmo tempo quando as issues não colidem | em tarefa de construção |
 | Product | necessidade, requisitos R-xx com o peso, riscos e aceite | guia que a Lead aplica na própria sessão; sessão própria só quando o volume pede | Fases 0 a 2 e requisito novo |
 | Architect | estrutura, contrato da API, decisões técnicas e mapa de riscos de segurança | guia que a Lead aplica na própria sessão; sessão própria só quando o volume pede | decisão técnica, contrato, desenho inicial, mudança de exposição |
@@ -165,7 +165,7 @@ Cada papel tem um harness, e o harness é a fonte de regras do papel: os prompts
 - **Arquivos comuns têm dono:** a Lead escreve, com os guias do Product e do Architect, o `SPEC.md`, o contrato da API, o `processo/seguranca.md`, o `tasks/` e o `CONSTRAINTS.md`, que a pessoa aprova. Uma Builder de CI e publicação põe as metas no CI. A Lead fica também com as dependências da raiz e a memória do projeto. As outras sessões mandam as notas da memória e das referências à Lead (`orca orchestration send --type status`), e ela grava.
 - **Integração:** só a Lead integra, fala com a pessoa e resolve portões. Padrão e Profundo têm revisão independente. O Básico tem verificação focada.
 
-**O que observar no primeiro projeto:** quantas sessões a cota aguentou; se a Lead virou gargalo aplicando os guias do Product e do Architect na própria sessão; se Builders em paralelo cruzaram arquivos; se o `security-auditor` e a auditoria da Cloudflare acharam o que a Lead não acharia; se o MCP do Penpot ficou estável; se cada agente leu e seguiu o harness; o consumo por tarefa.
+**O que observar no primeiro projeto:** quantas sessões a cota aguentou; se a Lead virou gargalo aplicando os guias do Product e do Architect na própria sessão; se Builders em paralelo cruzaram arquivos; se o `security-auditor` e a auditoria da Cloudflare acharam o que a Lead não acharia; se o MCP do FigCraft ficou estável; se cada agente leu e seguiu o harness; o consumo por tarefa.
 
 ## Como iniciar
 

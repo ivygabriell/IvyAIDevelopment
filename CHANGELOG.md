@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 31.0.0 (2026-12-25)
+
+O Designer desenha no FigCraft, no lugar do Penpot ([decisão 045](decisoes/045-figcraft-no-designer.md)).
+
+- **FigCraft pelo MCP:** o Designer lê o arquivo com `inspect_document` e `design_documents`, cria e ajusta com os comandos de `list_commands` e confere com `design.audit` antes de levar à aprovação. Os comentários do arquivo são lidos, respondidos e resolvidos.
+- **Registro mais completo:** além das capturas e do catálogo, `processo/telas/` guarda o `tokens.json` em DTCG, o `tokens.css` que a Builder usa direto e o `prototipo.html`, o protótipo navegável que a pessoa abre no celular antes de aprovar.
+- **Projeto antigo:** o FigCraft abre arquivos `.penpot`, então o desenho existente vem junto.
+- **Sem link:** o FigCraft é instalado localmente; o método o cita pelo nome e pelo servidor MCP.
+- **Versão maior:** muda a ferramenta de uma sessão do núcleo.
+
 ## 30.1.0 (2026-12-25)
 
 O Jira como espelho opcional do plano ([decisão 044](decisoes/044-jira-como-espelho.md)).

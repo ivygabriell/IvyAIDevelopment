@@ -61,12 +61,8 @@
       "por": "OpenTelemetry, citado em observability-and-instrumentation"
     },
     {
-      "prefixo": "https://help.penpot.app",
-      "por": "ferramenta do Designer (decisão 028)"
-    },
-    {
-      "prefixo": "https://penpot.app",
-      "por": "ferramenta do Designer (decisão 028)"
+      "prefixo": "https://www.designtokens.org",
+      "por": "formato DTCG dos tokens do Designer (decisão 045)"
     }
   ]
 }

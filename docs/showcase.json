@@ -23,11 +23,10 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "d3d15da8dedc",
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "8c0974b36109",
         "nucleo/03-skills-e-testes.md": "6a9ee7a22c93"
       },
-      "text": "891d09b19677",
-      "note": "o Jira é opcional e fica na seção de instalação, ao lado do Penpot"
+      "text": "bd76d9476889"
     },
     {
       "doc": "README.md#o-caminho-de-um-pr",
@@ -63,10 +62,10 @@
         "imagens/trilhas.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "d3d15da8dedc"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "8c0974b36109"
       },
       "text": "8f285f0e6cab",
-      "note": "as trilhas não mudaram"
+      "note": "as trilhas não mudaram; só a ferramenta do Designer"
     },
     {
       "doc": "README.md#quem-faz-o-quê",
@@ -80,13 +79,13 @@
       "seen": {
         "modelos/agentes/architect.md": "ba62521e3b7a",
         "modelos/agentes/builder.md": "fc0536b583f4",
-        "modelos/agentes/designer.md": "110ca4447b41",
+        "modelos/agentes/designer.md": "8816af81b3c6",
         "modelos/agentes/lead.md": "cc4c37422a29",
         "modelos/agentes/product.md": "1aa819fa93eb",
-        "nucleo/02-sessoes-e-papeis.md": "8a222f246825"
+        "nucleo/02-sessoes-e-papeis.md": "8906099ac802"
       },
       "text": "07d9a3beb19a",
-      "note": "os papéis não mudaram; a Lead só espelha o plano no Jira quando a pessoa pede"
+      "note": "o texto continua certo; a figura equipe.svg já diz FigCraft"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",
@@ -123,10 +122,10 @@
       ],
       "seen": {
         "modelos/aprovacoes.json": "ea5ae9af3fc2",
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "d3d15da8dedc"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "8c0974b36109"
       },
       "text": "6197e9f4b50b",
-      "note": "o Jira não aprova nada; a aprovação continua na sessão da Lead"
+      "note": "a aprovação não mudou"
     },
     {
       "doc": "README.md#como-usar",
@@ -141,9 +140,10 @@
         "modelos/prompt-lead.md": "20e0762c21fd",
         "modelos/prompt-sessao-do-metodo.md": "798012d23e00",
         "skills/lead/SKILL.md": "60ec8fd0fca8",
-        "skills/novo-projeto/SKILL.md": "a45445aa629a"
+        "skills/novo-projeto/SKILL.md": "3f51c1e66c25"
       },
-      "text": "d759baba440e"
+      "text": "821de102c75e",
+      "note": "o uso não mudou; o gerador só anota o arquivo .figcraft"
     },
     {
       "doc": "README.md#adotar-em-um-projeto-novo",
@@ -156,15 +156,14 @@
       ],
       "seen": {
         ".claude-plugin/marketplace.json": "f6fa95d6b672",
-        "fontes.json": "558906a312ca",
+        "fontes.json": "3c896271feda",
         "scripts/atualizar-fontes.mjs": "37563d07743e",
         "scripts/novo-projeto.sh": "5eb08129c8f3",
         "skills/atualizar-projeto/SKILL.md": "bd751ead9d37",
         "skills/consultar/SKILL.md": "8575694867a9",
-        "skills/novo-projeto/SKILL.md": "a45445aa629a"
+        "skills/novo-projeto/SKILL.md": "3f51c1e66c25"
       },
-      "text": "75b0a2f609ce",
-      "note": "a atualização segue os mesmos comandos; a migração da versão 3 fica dentro da /metodo:atualizar-projeto"
+      "text": "f6d5902879dc"
     },
     {
       "doc": "README.md#como-este-repositório-cresce",
@@ -185,15 +184,15 @@
         "fontes.json"
       ],
       "seen": {
-        "fontes.json": "558906a312ca",
+        "fontes.json": "3c896271feda",
         "modelos/referencias/architect.md": "2d1750b52b99",
         "modelos/referencias/builder.md": "24a077ff995f",
-        "modelos/referencias/designer.md": "3c9def4560f4",
+        "modelos/referencias/designer.md": "6be4bcb7266a",
         "modelos/referencias/lead.md": "23d3db399005",
         "modelos/referencias/product.md": "ba3b687df5d4"
       },
       "text": "fdcd22312e3a",
-      "note": "a security-audit continua na mesma fase e com o mesmo dono; só o SHA e a triagem mudaram"
+      "note": "as skills do Designer não mudaram; só a ferramenta e a fonte dos tokens"
     },
     {
       "doc": "docs/reference.md#o-que-o-gerador-cria",
@@ -204,7 +203,7 @@
         "modelos/hooks/hooks.json"
       ],
       "seen": {
-        "modelos/CLAUDE-projeto.md": "6b4b06e137f6",
+        "modelos/CLAUDE-projeto.md": "03a0054a32cb",
         "modelos/ci-node.yml": "d7876c2e5bbe",
         "modelos/ci-politica.yml": "8e36d9bd06d2",
         "modelos/hooks/hooks.json": "44a3aefd268e",
@@ -219,7 +218,8 @@
         "modelos/remover-tarefa.sh": "8197d00832e2",
         "scripts/novo-projeto.sh": "5eb08129c8f3"
       },
-      "text": "df68f14a94f0"
+      "text": "df68f14a94f0",
+      "note": "o gerador cria os mesmos arquivos; só a linha Telas fala do .figcraft"
     },
     {
       "doc": "imagens/src/identity.json",
@@ -227,10 +227,10 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "imagens/fluxo.svg": "71004adfc254"
+        "imagens/fluxo.svg": "3f7501fe0aee"
       },
       "text": "4b12da7130c9",
-      "note": "a figura só trocou textos dos selos; cores e classes da identidade são as mesmas"
+      "note": "as figuras só trocaram o nome da ferramenta; a identidade é a mesma"
     }
   ]
 }

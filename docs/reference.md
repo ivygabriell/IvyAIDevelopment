@@ -50,7 +50,7 @@ A Lead chama cada persona com contexto limpo ([detalhes](https://github.com/addy
 | **Lead** | Sessão principal | [harness](../modelos/agentes/lead.md) · [referência](../modelos/referencias/lead.md) | *Software Engineering at Google* (cap. 2, 5, 6 e 24), eng-practices do Google, DORA |
 | **Product** | Guia que a Lead aplica | [harness](../modelos/agentes/product.md) · [referência](../modelos/referencias/product.md) | `interview-me`, `idea-refine`, `spec-driven-development`, cap. 4 e 7 do livro |
 | **Architect** | Guia que a Lead aplica | [harness](../modelos/agentes/architect.md) · [referência](../modelos/referencias/architect.md) | Lei de Hyrum, regra da versão única, ADR da `documentation-and-adrs`, STRIDE |
-| **Designer** | Sessão | [harness](../modelos/agentes/designer.md) · [referência](../modelos/referencias/designer.md) | WCAG 2.2 AA, padrões ARIA (APG) do W3C, tokens e componentes do Penpot |
+| **Designer** | Sessão | [harness](../modelos/agentes/designer.md) · [referência](../modelos/referencias/designer.md) | WCAG 2.2 AA, padrões ARIA (APG) do W3C, tokens em DTCG e componentes do FigCraft |
 | **Builder** | Sessão, uma por issue, aberta pela Lead; várias ao mesmo tempo quando as issues não colidem ([decisões 031](../decisoes/031-builder-por-issue-e-issues-como-lista.md) e [039](../decisoes/039-sessoes-em-paralelo.md)) | [harness](../modelos/agentes/builder.md) · [referência](../modelos/referencias/builder.md) | Cap. 9, 11, 12, 13 e 23 do livro: testes, dublês, CI e revisão |
 | **Auditoria** | Sessão, antes de publicar | [núcleo 03](../nucleo/03-skills-e-testes.md#revisão-de-segurança) | `security-audit` da Cloudflare |
 

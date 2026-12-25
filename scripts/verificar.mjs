@@ -1585,6 +1585,24 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('045: decisão registrada, a 028 aponta para ela e VERSION 31.0.0 ou maior', existsSync(join(RAIZ, 'decisoes/045-figcraft-no-designer.md')) && ler('decisoes/028-agentes-enxutos-e-penpot.md').includes('045-figcraft-no-designer.md') && Number(versao.split('.')[0]) >= 31, versao);
 }
 
+// 31.1.0 (decisão 046): os princípios de escrita de código da Builder (Clean Code, SOLID, POO e padrões conforme o cenário)
+{
+  const b46 = ler('modelos/agentes/builder.md');
+  const r46 = ler('modelos/referencias/builder.md');
+  const sec46 = (b46.split('### 4. Escreva pelos princípios')[1] || '').split('\n### ')[0];
+  checar('046: a Builder tem a seção dos princípios de escrita', sec46.length > 0);
+  checar('046: Clean Code vale em todo código', /\*\*Clean Code/.test(sec46) && ['nomes', 'uma coisa', 'comentário', 'código morto'].every((t) => sec46.includes(t)));
+  checar('046: os cinco princípios do SOLID, um por linha', ['Responsabilidade única', 'Aberto para extensão', 'Substituição de Liskov', 'Segregação de interfaces', 'Inversão de dependência'].every((t) => sec46.includes(t)));
+  checar('046: POO e padrões entram conforme o cenário, com composição antes de herança e YAGNI', /conforme o cenário/i.test(sec46) && sec46.includes('composição') && sec46.includes('YAGNI') && ['Strategy', 'Adapter', 'Factory', 'Observer'].every((t) => sec46.includes(t)));
+  checar('046: SOLID não pede abstração antecipada', /interface com uma implementação só/.test(sec46));
+  checar('046: o relatório e as desculpas cobrem os princípios', /Princípios:/.test(b46.split('## Formato da resposta')[1] || '') && /YAGNI/.test(b46.split('## Desculpas comuns')[1] || ''));
+  checar('046: a Lead pede ao code-reviewer que confira os princípios', /`code-reviewer`[^\n]*princípios de escrita/.test(ler('modelos/agentes/lead.md')));
+  for (const url of ['https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html', 'https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html', 'https://martinfowler.com/bliki/Yagni.html', 'https://martinfowler.com/bliki/BeckDesignRules.html', 'https://refactoring.com/catalog/'])
+    checar(`046: a referência da Builder cita ${url}`, r46.includes(url));
+  checar('046: a referência cita os livros Clean Code e Design Patterns', r46.includes('*Clean Code*') && r46.includes('*Design Patterns*'));
+  { const v = versao.split('.').map(Number); checar('046: decisão registrada e VERSION 31.1.0 ou maior', existsSync(join(RAIZ, 'decisoes/046-principios-de-codigo.md')) && (v[0] > 31 || (v[0] === 31 && v[1] >= 1)), versao); }
+}
+
 // 22.0.0 (decisão 035): a project-showcase entra no plugin, e os hooks dele seguram a documentação atrasada
 {
   const t = (a) => (existsSync(join(RAIZ, a)) ? ler(a) : '');

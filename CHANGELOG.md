@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 31.1.0 (2026-12-25)
+
+Os princípios de escrita de código da Builder ([decisão 046](decisoes/046-principios-de-codigo.md)).
+
+- **Sempre:** Clean Code (nomes, funções pequenas, sem efeito escondido, comentário do porquê, erro explícito, sem código morto) e os cinco princípios do SOLID. SOLID não pede abstração antecipada.
+- **Conforme o cenário:** POO, com composição antes de herança, ou funções puras quando o trecho é transformação de dados; design patterns (Strategy, Factory, Builder, Adapter, Observer) quando o problema já tem a forma deles, com YAGNI.
+- **Na revisão:** a Builder confere o próprio diff pelos princípios e diz no relatório o que aplicou, e a Lead pede ao `code-reviewer` que os confira.
+- **Fontes:** Robert C. Martin (SOLID e *Clean Code*), *Design Patterns* e Martin Fowler (YAGNI, regras de Beck e o catálogo de refatorações).
+- **Versão menor:** conteúdo novo no harness da Builder.
+
 ## 31.0.0 (2026-12-25)
 
 O Designer desenha no FigCraft, no lugar do Penpot ([decisão 045](decisoes/045-figcraft-no-designer.md)).

@@ -23,10 +23,11 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "153eb9262380",
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "d3d15da8dedc",
         "nucleo/03-skills-e-testes.md": "6a9ee7a22c93"
       },
-      "text": "891d09b19677"
+      "text": "891d09b19677",
+      "note": "o Jira é opcional e fica na seção de instalação, ao lado do Penpot"
     },
     {
       "doc": "README.md#o-caminho-de-um-pr",
@@ -62,10 +63,10 @@
         "imagens/trilhas.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "153eb9262380"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "d3d15da8dedc"
       },
       "text": "8f285f0e6cab",
-      "note": "as trilhas e o roteiro não mudaram; só as fases 4 a 6 passaram a apontar para ele"
+      "note": "as trilhas não mudaram"
     },
     {
       "doc": "README.md#quem-faz-o-quê",
@@ -80,12 +81,12 @@
         "modelos/agentes/architect.md": "ba62521e3b7a",
         "modelos/agentes/builder.md": "fc0536b583f4",
         "modelos/agentes/designer.md": "110ca4447b41",
-        "modelos/agentes/lead.md": "a62f940ca952",
+        "modelos/agentes/lead.md": "cc4c37422a29",
         "modelos/agentes/product.md": "1aa819fa93eb",
         "nucleo/02-sessoes-e-papeis.md": "8a222f246825"
       },
       "text": "07d9a3beb19a",
-      "note": "os papéis não mudaram; a Lead só põe a auditoria e a publicação no plano"
+      "note": "os papéis não mudaram; a Lead só espelha o plano no Jira quando a pessoa pede"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",
@@ -122,10 +123,10 @@
       ],
       "seen": {
         "modelos/aprovacoes.json": "ea5ae9af3fc2",
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "153eb9262380"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "d3d15da8dedc"
       },
       "text": "6197e9f4b50b",
-      "note": "a lista do que espera a pessoa e a aprovação pelo plano continuam como estão escritas"
+      "note": "o Jira não aprova nada; a aprovação continua na sessão da Lead"
     },
     {
       "doc": "README.md#como-usar",
@@ -203,7 +204,7 @@
         "modelos/hooks/hooks.json"
       ],
       "seen": {
-        "modelos/CLAUDE-projeto.md": "fb3687957f6a",
+        "modelos/CLAUDE-projeto.md": "6b4b06e137f6",
         "modelos/ci-node.yml": "d7876c2e5bbe",
         "modelos/ci-politica.yml": "8e36d9bd06d2",
         "modelos/hooks/hooks.json": "44a3aefd268e",
@@ -218,8 +219,7 @@
         "modelos/remover-tarefa.sh": "8197d00832e2",
         "scripts/novo-projeto.sh": "5eb08129c8f3"
       },
-      "text": "4cb8d5337ba3",
-      "note": "o gerador cria os mesmos arquivos; o CLAUDE.md ganhou só a linha Publicação"
+      "text": "df68f14a94f0"
     },
     {
       "doc": "imagens/src/identity.json",

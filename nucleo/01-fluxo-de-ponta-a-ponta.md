@@ -188,6 +188,8 @@ A pessoa aprova o escopo uma vez, no plano, e o que segue esse escopo anda sozin
 
 No desvio, aquele PR espera o `aprovo #N`, e a Lead mostra à pessoa o que mudou. O resumo por marco lista tudo o que a Lead integrou.
 
+**Espelho no Jira (opcional).** Se a linha Jira da seção Este projeto traz a chave de um projeto, a Lead espelha o plano numa sprint, com um ticket por issue, e move cada ticket conforme a tarefa anda, pelo servidor MCP oficial da Atlassian ([decisão 044](../decisoes/044-jira-como-espelho.md)). A fonte continua no GitHub: as issues, os PRs e a assinatura do plano. O Jira nunca é portão: uma falha nele não para o loop, e nada escrito nele vale como aprovação.
+
 ### Resultado da verificação
 
 - **Bloqueada:** falta critério técnico, o PR mudou ou há achado bloqueante. Corrija e reavalie.

@@ -123,7 +123,7 @@ A instalação traz três plugins. As duas fontes externas vêm numa versão fix
 | `agent-skills` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `57d90c8` (0.6.19) | 26 skills, 5 personas e os comandos `/agent-skills:*` |
 | `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `15939b9` | A skill `security-audit`, da auditoria completa de segurança |
 
-Depois do `/metodo:novo-projeto`, preencha a seção Este projeto do `CLAUDE.md` (telas e comandos) e ajuste os caminhos sensíveis em `processo/aprovacoes.json` à sua stack. Se houver tela, conecte o Penpot pelo [servidor MCP oficial](https://help.penpot.app/mcp/). No [Orca](https://github.com/stablyai/orca), mantenha **Nested worker depth = 1**, porque só a Lead abre sessões. [O que o gerador cria](docs/reference.md#o-que-o-gerador-cria)
+Depois do `/metodo:novo-projeto`, preencha a seção Este projeto do `CLAUDE.md` (telas e comandos) e ajuste os caminhos sensíveis em `processo/aprovacoes.json` à sua stack. Se houver tela, conecte o Penpot pelo [servidor MCP oficial](https://help.penpot.app/mcp/). Para acompanhar as tarefas e as sprints no Jira, conecte o [servidor MCP oficial da Atlassian](https://github.com/atlassian/atlassian-mcp-server) e informe a chave do projeto quando a Lead perguntar. No [Orca](https://github.com/stablyai/orca), mantenha **Nested worker depth = 1**, porque só a Lead abre sessões. [O que o gerador cria](docs/reference.md#o-que-o-gerador-cria)
 
 ### Atualizar um projeto que já usa o método
 

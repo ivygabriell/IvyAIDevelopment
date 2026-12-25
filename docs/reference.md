@@ -62,7 +62,7 @@ O `/metodo:novo-projeto` roda o [`scripts/novo-projeto.sh`](../scripts/novo-proj
 
 | Arquivo | Para quê |
 |---|---|
-| `CLAUDE.md` | A seção Este projeto (telas, comandos e ajustes de aprovação), as regras das sessões, a ordem de precedência e a tabela "Quando uma skill do Addy diz outra coisa" ([decisão 038](../decisoes/038-um-claude-md-por-projeto.md)) |
+| `CLAUDE.md` | A seção Este projeto (publicação, Jira, telas, comandos e ajustes de aprovação), as regras das sessões, a ordem de precedência e a tabela "Quando uma skill do Addy diz outra coisa" ([decisão 038](../decisoes/038-um-claude-md-por-projeto.md)) |
 | `processo/memoria-do-projeto.md`, `processo/requisitos.md`, `processo/telas/` | Memória, requisitos e o registro das telas |
 | `processo/aprovacoes.json`, `.github/scripts/politica-de-integracao.mjs`, `.github/scripts/papeis.json` | A política de integração, que o CI e os hooks do plugin fazem valer ([decisão 027](../decisoes/027-politica-de-integracao.md)) |
 | `.github/workflows/ci.yml`, `.github/workflows/politica.yml`, `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | CI, o check "Política de integração", os formulários de tarefa e de bug e o modelo de PR |

@@ -23,11 +23,10 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "5760431c3da1",
-        "nucleo/03-skills-e-testes.md": "4b6a9d410c3b"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "153eb9262380",
+        "nucleo/03-skills-e-testes.md": "6a9ee7a22c93"
       },
-      "text": "41c941a5b5ab",
-      "note": "os oito passos do exemplo continuam certos; o roteiro da tarefa está em Quanto cuidado cada tarefa recebe"
+      "text": "891d09b19677"
     },
     {
       "doc": "README.md#o-caminho-de-um-pr",
@@ -63,9 +62,10 @@
         "imagens/trilhas.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "5760431c3da1"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "153eb9262380"
       },
-      "text": "8f285f0e6cab"
+      "text": "8f285f0e6cab",
+      "note": "as trilhas e o roteiro não mudaram; só as fases 4 a 6 passaram a apontar para ele"
     },
     {
       "doc": "README.md#quem-faz-o-quê",
@@ -80,12 +80,12 @@
         "modelos/agentes/architect.md": "ba62521e3b7a",
         "modelos/agentes/builder.md": "fc0536b583f4",
         "modelos/agentes/designer.md": "110ca4447b41",
-        "modelos/agentes/lead.md": "745962f20b31",
+        "modelos/agentes/lead.md": "a62f940ca952",
         "modelos/agentes/product.md": "1aa819fa93eb",
         "nucleo/02-sessoes-e-papeis.md": "8a222f246825"
       },
       "text": "07d9a3beb19a",
-      "note": "os papéis não mudaram; os harnesses só passaram a citar os passos do roteiro"
+      "note": "os papéis não mudaram; a Lead só põe a auditoria e a publicação no plano"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",
@@ -122,10 +122,10 @@
       ],
       "seen": {
         "modelos/aprovacoes.json": "ea5ae9af3fc2",
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "5760431c3da1"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "153eb9262380"
       },
       "text": "6197e9f4b50b",
-      "note": "quem aprova não mudou; o núcleo trocou a tabela Quanto verificar pelo roteiro"
+      "note": "a lista do que espera a pessoa e a aprovação pelo plano continuam como estão escritas"
     },
     {
       "doc": "README.md#como-usar",
@@ -227,9 +227,10 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "imagens/fluxo.svg": "4129347e7f4d"
+        "imagens/fluxo.svg": "71004adfc254"
       },
-      "text": "4b12da7130c9"
+      "text": "4b12da7130c9",
+      "note": "a figura só trocou textos dos selos; cores e classes da identidade são as mesmas"
     }
   ]
 }

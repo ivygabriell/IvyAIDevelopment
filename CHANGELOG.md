@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 30.0.0 (2026-12-25)
+
+Fases enxutas: as Fases 4 a 6 seguem o roteiro, e a publicação entra no plano ([decisão 043](decisoes/043-fases-enxutas.md)).
+
+- **Fases 4 a 6 · Executar cada tarefa:** uma seção só, que aponta para os passos 3 a 6 do roteiro. O ciclo do Agent Skills junta as três numa linha. As Fases 2 e 3 dimensionam pelo roteiro.
+- **Publicação e auditoria pelo plano:** as duas são issues do plano, e a auditoria traz o escopo, a estimativa e as perguntas do `advise.cjs`. Aprovar o plano autoriza as duas, e o que estiver fora do plano espera a pessoa. Mudaram junto a Fase 7, "Trilha e autorização", a integração direta, a tabela dos portões, o núcleo 03 e o passo 7 da Lead.
+- **Fase 8 e Fase 9:** a Fase 8 não repete a retrospectiva, que fica na Fase 9.
+- **Fase 2:** o detalhe do Designer fica no harness dele.
+- **Versão maior:** muda a estrutura das fases do núcleo.
+
 ## 29.0.0 (2026-12-25)
 
 Um roteiro de 8 passos para toda tarefa, e a trilha muda só a profundidade ([decisão 042](decisoes/042-roteiro-da-tarefa.md)).

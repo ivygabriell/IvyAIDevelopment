@@ -20,7 +20,7 @@ Depois, pedir a aprovação da pessoa para mudanças demais criou uma fila. Uma 
 
 O dono de uma barbearia pede um site de agendamento com login dos clientes. O pedido percorre oito passos, e os selos amarelos marcam onde ele decide.
 
-![Oito passos: você pede, a Lead entende, o desenho sai no Penpot, a Lead monta o plano, a Builder constrói, as personas revisam, a Lead integra e o produto é publicado. Você aprova o desenho, o plano, a publicação e toda integração sensível.](imagens/fluxo.svg)
+![Oito passos: você pede, a Lead entende, o desenho sai no Penpot, a Lead monta o plano, a Builder constrói, as personas revisam, a Lead integra e o produto é publicado. Você aprova o desenho e o plano, que já traz a publicação. Só o PR que sai do plano espera o seu aprovo #N.](imagens/fluxo.svg)
 
 1. **Você pede.** O pedido é escrito na **Lead**, a sessão principal do Claude Code. Uma sessão é uma conversa com o agente, com memória própria. A Lead é a única que fala com você.
 2. **A Lead entende.** Ela faz uma pergunta por vez, por exemplo se o cliente pode remarcar, e escreve os requisitos com os **critérios de aceite**, as condições que dizem quando cada um está pronto.
@@ -29,7 +29,7 @@ O dono de uma barbearia pede um site de agendamento com login dos clientes. O pe
 5. **Builder constrói.** Cada issue ganha uma sessão nova, a **Builder**. Ela trabalha numa **worktree**, uma pasta separada do mesmo repositório, para não pisar nos arquivos de outra sessão. O teste vem primeiro e precisa falhar antes do código, porque um teste que já passava não mostra que o código novo funciona.
 6. **Revisão.** Quem revisa são as **personas**, especialistas em código, testes ou segurança que começam sem ter visto a conversa de quem construiu.
 7. **Integra.** A Lead junta os pareceres e leva a mudança para a `main`, a versão oficial do projeto.
-8. **Publica.** O site vai ao ar quando você autoriza. Antes da primeira publicação, a Lead propõe uma auditoria completa de segurança, feita com a `security-audit` da Cloudflare, e mostra a estimativa de custo. Um achado de gravidade `critical` ou `high` segura a publicação.
+8. **Publica.** O site vai ao ar pela issue de publicação que estava no plano que você aprovou. Antes da primeira publicação, o plano traz também uma auditoria completa de segurança, feita com a `security-audit` da Cloudflare, com a estimativa de custo. Um achado de gravidade `critical` ou `high` segura a publicação.
 
 Se a tarefa revela algo que o plano não cobre, a Builder para e pergunta à Lead. [Fases e portões](nucleo/01-fluxo-de-ponta-a-ponta.md)
 
@@ -99,9 +99,9 @@ Com o plugin instalado, a conversa inteira acontece na sessão da Lead.
 | Roda `/metodo:novo-projeto .` uma vez, no repositório do produto | Nada ainda: o comando cria o `CLAUDE.md`, a política e o CI. Os harnesses e os hooks vêm do plugin |
 | Roda `/metodo:lead quero um site de agendamento para a minha barbearia, com login dos clientes` | Pergunta até fechar os requisitos |
 | Manda referências e aprova as telas | Abre o Designer |
-| Responde "aprovo o plano" | Cria uma issue por tarefa e abre a primeira Builder |
-| Escreve `aprovo #N` nos PRs que esperam por você | Integra os outros e envia o resumo por marco |
-| Autoriza a publicação | Confere o site no ar |
+| Responde "aprovo o plano", que já traz a publicação e a auditoria | Cria uma issue por tarefa, abre as Builders e integra o que segue o plano |
+| Escreve `aprovo #N` só nos PRs que saíram do plano | Integra os outros e envia o resumo por marco |
+| Acompanha pelo resumo por marco | Publica quando chega a issue de publicação e confere o site no ar |
 
 Com o [Orca](https://github.com/stablyai/orca), um gerenciador de sessões, a Lead abre as outras sozinha. Sem ele, ela pede que você abra a sessão e cole o [prompt da Builder](modelos/prompt-builder.md).
 

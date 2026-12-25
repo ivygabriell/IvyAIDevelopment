@@ -217,6 +217,8 @@ checar('modelo antigo fora do histórico (decisão 037)', modeloAntigo.length ==
 const leadH = ler('modelos/agentes/lead.md');
 const tabelaModelos = (leadH.split('### 4. Abra as sessões')[1] || '').split('\n### ')[0];
 checar('Lead: tabela de modelos pela trilha (Básico, Padrão, Profundo) com Opus 5.6, Sonnet 5.6 e Haiku 5.5', ['| Papel | Básico | Padrão | Profundo |', 'claude-opus-5-6', 'claude-sonnet-5-6', 'claude-haiku-5-5'].every((t) => tabelaModelos.includes(t)));
+checar('Lead: cada célula da tabela de modelos traz modelo e esforço (low, medium ou high)', tabelaModelos.split('\n').filter((l) => /^\| (?!Papel|---)/.test(l) && l.split('|').length === 6).every((l) => l.split('|').slice(2, 5).every((c) => /não entram/.test(c) || /`claude-[a-z0-9-]+`, `(low|medium|high)`/.test(c))));
+checar('Lead: a tabela de sessões não repete o esforço (fica na tabela de modelos)', !tabelaModelos.includes('| Papel | Tipo | Esforço | Worktree |'));
 checar('Lead: a Auditoria e o security-auditor ficam sempre no Opus 5.6', /\| Auditoria \|[^\n]*claude-opus-5-6[^\n]*\|[^\n]*claude-opus-5-6[^\n]*\|[^\n]*claude-opus-5-6/.test(tabelaModelos) && /\| `security-auditor` \|[^\n]*claude-opus-5-6/.test(tabelaModelos));
 checar('Lead: o modelo segue a trilha, sobe quando trava e fica registrado na issue', ['sobe de trilha', 'duas tentativas', 'registre na issue o modelo'].every((t) => tabelaModelos.includes(t)));
 checar('Builder: duas tentativas sem avanço param e voltam à Lead (decisão 037)', ler('modelos/agentes/builder.md').includes('Duas tentativas na mesma causa sem avanço'));
@@ -278,7 +280,8 @@ function checarHarness(nome) {
   if (nome !== 'lead') {
     checar(`agentes/${nome}: nunca integra segundo as regras`, /nunca integra/i.test(regras));
 
-    checar(`agentes/${nome}: a tabela de sessões da Lead dá o esforço e a worktree do papel`, new RegExp(`^\\| ${nome[0].toUpperCase() + nome.slice(1)} \\| [^|]+ \\| [^|]+ \\| \`${nome}(-<N>-<slug>)?\` \\|$`, 'm').test(lead));
+    checar(`agentes/${nome}: a tabela de sessões da Lead dá o tipo e a worktree do papel`, new RegExp(`^\\| ${nome[0].toUpperCase() + nome.slice(1)} \\| [^|]+ \\| \`${nome}(-<N>-<slug>)?\` \\|$`, 'm').test(lead));
+    checar(`agentes/${nome}: a tabela de modelos da Lead dá modelo e esforço do papel nas três trilhas (decisão 037)`, new RegExp(`^\\| ${nome[0].toUpperCase() + nome.slice(1)}[^|]* \\|( [^|]*\`claude-[a-z0-9-]+\`, \`(low|medium|high)\`[^|]* \\|){3}$`, 'm').test(lead));
     checar(`agentes/${nome}: não abre sessões (orquestração de um nível, decisão 023)`, !texto.includes('worker-start'));
     checar(`agentes/${nome}: sobe a decisão com orca orchestration send --type escalation`, composicao.includes('--type escalation'));
     checar(`agentes/${nome}: manda memória e consumo à Lead (--type status), sem escrever na memória do projeto`, texto.includes('--type status') && !/grava o estado na memória|Anota o consumo/.test(texto));

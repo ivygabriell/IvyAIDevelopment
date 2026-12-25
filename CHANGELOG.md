@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 24.1.0 (2026-12-25)
+
+O esforço também passa a seguir a trilha da tarefa, como a pessoa pediu na revisão do método (ponto 1). Complementa a [decisão 037](decisoes/037-modelo-pela-complexidade.md).
+
+- **Tabela de modelos da Lead:** cada célula traz o modelo e o esforço. `low` na busca, `medium` no trabalho comum e `high` no Profundo, na Auditoria, no `security-auditor`, no Architect e na identidade do Designer. A Lead fica em `high`.
+- **Product e Architect:** ganham linha na tabela para quando viram sessão.
+- **Tabela de sessões:** perde a coluna de esforço, que agora fica num lugar só.
+- **Núcleo 02 e README:** dizem que modelo e esforço vêm da tabela.
+- **Verificador:** recusa célula sem esforço e papel sem linha nas três trilhas.
+
 ## 24.0.2 (2026-12-25)
 
 Sai do `CLAUDE.md` do projeto a regra "O método é só leitura", como a pessoa pediu na revisão do método (ponto 1): ela pesava no contexto de toda sessão.

@@ -78,14 +78,13 @@
       ],
       "seen": {
         "modelos/agentes/architect.md": "cda1546877a0",
-        "modelos/agentes/builder.md": "417b245084a0",
+        "modelos/agentes/builder.md": "95d07c90a71f",
         "modelos/agentes/designer.md": "df3811ec8909",
-        "modelos/agentes/lead.md": "00bed1b72a4b",
+        "modelos/agentes/lead.md": "a8b03fdd6651",
         "modelos/agentes/product.md": "90d7ae4f2bbc",
-        "nucleo/02-sessoes-e-papeis.md": "a402ea2bee7f"
+        "nucleo/02-sessoes-e-papeis.md": "f794e3eccd9f"
       },
-      "text": "08ac266cf211",
-      "note": "nos harnesses mudou só a triagem da auditoria; os papéis e as sessões continuam os mesmos"
+      "text": "68b4f747a670"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",
@@ -157,12 +156,13 @@
         ".claude-plugin/marketplace.json": "f6fa95d6b672",
         "fontes.json": "558906a312ca",
         "scripts/atualizar-fontes.mjs": "37563d07743e",
-        "scripts/novo-projeto.sh": "c60d0a533e76",
+        "scripts/novo-projeto.sh": "d255ab565e5a",
         "skills/atualizar-projeto/SKILL.md": "1460654102df",
         "skills/consultar/SKILL.md": "6e2fe1a43556",
         "skills/novo-projeto/SKILL.md": "1f6d209cd2d9"
       },
-      "text": "cf1eb12fd9fe"
+      "text": "cf1eb12fd9fe",
+      "note": "o gerador só mudou o texto do modelo; os passos de adoção continuam"
     },
     {
       "doc": "README.md#como-este-repositório-cresce",
@@ -202,7 +202,7 @@
         "modelos/claude-settings.json"
       ],
       "seen": {
-        "modelos/CLAUDE-projeto.md": "d92e3cf4a943",
+        "modelos/CLAUDE-projeto.md": "bd056231f7e9",
         "modelos/ci-node.yml": "d7876c2e5bbe",
         "modelos/ci-politica.yml": "3fcf6dcdf8f1",
         "modelos/claude-settings.json": "861cbc0fc905",
@@ -215,9 +215,10 @@
         "modelos/nova-tarefa.sh": "31f775022b46",
         "modelos/pull_request_template.md": "7c6cea4f0b67",
         "modelos/remover-tarefa.sh": "d368a413a717",
-        "scripts/novo-projeto.sh": "c60d0a533e76"
+        "scripts/novo-projeto.sh": "d255ab565e5a"
       },
-      "text": "40017e4466a5"
+      "text": "40017e4466a5",
+      "note": "os arquivos gerados são os mesmos; só mudou o texto do modelo dentro deles"
     },
     {
       "doc": "imagens/src/identity.json",

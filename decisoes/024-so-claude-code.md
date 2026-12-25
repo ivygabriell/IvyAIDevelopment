@@ -1,7 +1,7 @@
 # 024 · Só o Claude Code
 
 **Data:** 2026-11-28
-**Status:** aceita pela pessoa, sem caso real. Substitui a parte de ferramentas da [decisão 013](013-lead-e-builders-com-codex-e-claude.md): a divisão entre Claude Code e Codex, a tabela Ferramenta por papel, a opção `--agente` e a revisão cruzada entre ferramentas.
+**Status:** aceita pela pessoa, sem caso real. A parte de modelo foi substituída pela [decisão 037](037-modelo-pela-complexidade.md) em 2026-12-25: a Lead usa o `claude-opus-5-6`, e as outras sessões escolhem o modelo pela trilha. Substitui a parte de ferramentas da [decisão 013](013-lead-e-builders-com-codex-e-claude.md): a divisão entre Claude Code e Codex, a tabela Ferramenta por papel, a opção `--agente` e a revisão cruzada entre ferramentas.
 
 ## Contexto
 

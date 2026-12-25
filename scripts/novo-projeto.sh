@@ -122,7 +122,7 @@ cat > "$alvo/processo/DESENVOLVIMENTO.md" <<DOC
 # Como desenvolvemos este projeto
 
 Versão do método: $versao
-Ferramenta: Claude Code (\`claude-opus-5-6\`), em todas as sessões
+Ferramenta: Claude Code, em todas as sessões (a Lead no \`claude-opus-5-6\`; as outras pela tabela de modelos da Lead)
 Telas: (link do arquivo no Penpot; o registro em processo/telas/ é a fonte; "sem interface" se não houver)
 
 Consulte o núcleo e os modelos pela skill \`metodo:consultar\`, do plugin \`metodo\`. Este documento registra o que vale neste projeto.
@@ -138,7 +138,7 @@ Consulte o núcleo e os modelos pela skill \`metodo:consultar\`, do plugin \`met
 
 ## Sessões
 
-Todas as sessões rodam no Claude Code com \`claude-opus-5-6\`: a Lead, o Designer, as Builders e os revisores. No Orca: \`--agent claude --model claude-opus-5-6\`. Quando a cota acaba no meio de uma tarefa, a sessão faz commit, envia a branch e comenta na issue onde parou; a Lead abre outra sessão na mesma branch.
+Todas as sessões rodam no Claude Code: a Lead, o Designer, as Builders e os revisores. A Lead usa o \`claude-opus-5-6\`; as outras sessões e os subagentes usam o modelo da tabela do harness da Lead (\`processo/agentes/lead.md\`), pela trilha da tarefa. No Orca: \`--agent claude --model <modelo>\`. Quando a cota acaba no meio de uma tarefa, a sessão faz commit, envia a branch e comenta na issue onde parou; a Lead abre outra sessão na mesma branch.
 
 ## Aprovações
 

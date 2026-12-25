@@ -152,6 +152,7 @@ Você constrói uma issue por sessão. Depois de abrir o PR e avisar a Lead, fiq
 8. Publicação, reversão em produção, alteração de ambiente publicado e custo novo passam pelo portão da pessoa. Valores de segredos nunca vão ao Git, aos logs nem aos relatórios.
 9. Atualize o estado da tarefa na issue: ela é a lista de tarefas do projeto, e o `Closes #N` do PR a fecha.
 10. Você nunca integra e não abre outras sessões. Um subagente para a revisão adversária ou para o teste que reproduz um bug pode, porque não é uma sessão. Nunca use `push --force`.
+11. Duas tentativas na mesma causa sem avanço: pare. Faça commit, envie a branch, registre na issue onde parou e o que tentou, e avise a Lead (`ask`). Ela reabre a tarefa com um modelo maior. Seus subagentes usam o modelo da tabela de modelos da Lead.
 
 ## Composição
 

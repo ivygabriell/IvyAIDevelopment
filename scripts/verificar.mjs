@@ -127,7 +127,7 @@ const readme = ler('README.md');
   }
   const textoSvg = (c) => (existsSync(join(RAIZ, c)) ? ler(c).replace(/<[^>]+>/g, ' ') : '');
   const conteudo = {
-    'imagens/fluxo.svg': ['Você pede', 'Lead', 'Penpot', 'Plano', 'Builder', 'Revisão', 'Integra', 'Publica', 'Você aprova', 'aprovo #N'],
+    'imagens/fluxo.svg': ['Você pede', 'Lead', 'FigCraft', 'Plano', 'Builder', 'Revisão', 'Integra', 'Publica', 'Você aprova', 'aprovo #N'],
     'imagens/banner.svg': ['IvyAIDevelopment', 'aprovo #12', 'main'],
     'imagens/caminho-do-pr.svg': ['A Builder abre o PR', 'O CI confere a política', 'As personas revisam', 'lead-integra', 'precisa-da-sua-aprovacao', 'O hook confere', 'main'],
     'imagens/trilhas.svg': ['Básico', 'Padrão', 'Profundo', 'git revert', 'área sensível'],
@@ -245,7 +245,7 @@ const HARNESSES = ['lead', 'architect', 'designer', 'product', 'builder'];
 const HARNESS_PROPRIO = {
   architect: ['contrato da API', 'portão', 'mapa de riscos', '`security-and-hardening`', 'STRIDE', 'processo/seguranca.md', 'guia que a Lead aplica'],
   builder: ['contrato da API', 'design system', 'processo/telas/', 'accessibility-auditor', 'web-performance-auditor', 'merge_ready', 'recuperação', 'branch da tarefa', 'não abre outras sessões', 'fatos para quem mantém', 'mobile-first', '## Mapa de cenários'],
-  designer: ['processo/telas/', 'tokens.json', 'design system', 'não tem Builders', 'nunca escreve código do produto', 'do token à tela', 'processo/telas/design-system.md', 'Penpot', 'export_shape', 'W3C DTCG'],
+  designer: ['processo/telas/', 'tokens.json', 'design system', 'não tem Builders', 'nunca escreve código do produto', 'do token à tela', 'processo/telas/design-system.md', 'FigCraft', 'variable.export', 'DTCG'],
   product: ['critérios de aceite', 'entrevista', 'guia que a Lead aplica'],
   lead: ['gate-create', 'gate-resolve', 'code-reviewer', 'test-engineer', 'Básico', 'Padrão', 'Profundo'],
 };
@@ -948,8 +948,6 @@ checar('028: nenhum papel removido citado como agente fora do histórico', papel
 const espec028 = (sessoes.split('### Sessões e harnesses')[1] || '').split('\n## ')[0];
 checar('028: o núcleo 02 separa sessões (Lead, Designer, Builder) de guias que a Lead aplica (Product, Architect)', ['| Lead |', '| Designer |', '| Builder |', '| Product |', '| Architect |', 'guia que a Lead aplica'].every((t) => espec028.includes(t)));
 checar('028: a auditoria completa é uma sessão que a Lead abre com a security-audit', lead.includes('Auditoria') && lead.includes('`security-audit`') && lead.includes('--display-name Auditoria'));
-checar('028: o README ensina a ligar o Penpot pelo MCP oficial', readme.includes('https://help.penpot.app/mcp/') && readme.includes('Penpot'));
-checar('028: o núcleo 01 diz que as telas se desenham no Penpot', fluxo.includes('Penpot'));
 checar('028: VERSION é 16.0.0 ou maior', Number(versao.split('.')[0]) >= 16, versao);
 
 // Decisão 028: uma Builder por padrão, no máximo duas em paralelo, quando o plano marca fatias independentes
@@ -1027,7 +1025,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
 {
   const refDes = ler('modelos/referencias/designer.md');
   const des = ler('modelos/agentes/designer.md');
-  for (const url of ['https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/', 'https://www.w3.org/WAI/ARIA/apg/patterns/', 'https://help.penpot.app/user-guide/design-systems/design-tokens/', 'https://help.penpot.app/user-guide/design-systems/components/', 'https://help.penpot.app/user-guide/design-systems/variants/', 'https://help.penpot.app/mcp/', 'skills/frontend-ui-engineering/SKILL.md', 'skills/accessibility-engineering/SKILL.md'])
+  for (const url of ['https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/', 'https://www.w3.org/WAI/ARIA/apg/patterns/', 'https://www.designtokens.org/', 'skills/frontend-ui-engineering/SKILL.md', 'skills/accessibility-engineering/SKILL.md'])
     checar(`referências do Designer: cita ${url}`, refDes.includes(url));
   for (const termo of ['referências como evidência', 'contrato de desenho', 'estética genérica', 'escala de espaçamento', 'hierarquia', 'tokens semânticos', '4,5:1', 'só pela cor', 'WCAG 2.2 AA', '24 por 24', 'não fica escondido', 'arrastar', 'ajuda', 'não pede de novo', 'autenticação', 'APG', 'variantes', 'apelidos', 'temas', '320', '1440'])
     checar(`agentes/designer: aplica o conceito "${termo}"`, des.includes(termo));
@@ -1570,6 +1568,21 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('044: nenhum endereço de site do Jira nos arquivos', ![ld44, cp44, ap44, ler('decisoes/044-jira-como-espelho.md')].some((t) => /[a-z0-9-]+\.atlassian\.net/.test(t)));
   const v44 = versao.split('.').map(Number);
   checar('044: decisão registrada e VERSION 30.1.0 ou maior', existsSync(join(RAIZ, 'decisoes/044-jira-como-espelho.md')) && (v44[0] > 30 || (v44[0] === 30 && v44[1] >= 1)), versao);
+}
+
+// 31.0.0 (decisão 045): o Designer desenha no FigCraft, instalado localmente, no lugar do Penpot
+{
+  const des45 = ler('modelos/agentes/designer.md');
+  const ref45 = ler('modelos/referencias/designer.md');
+  const penpotVivo = vivos.filter(([n, t]) => !n.startsWith('decisoes/') && /penpot/i.test(t.replaceAll('028-agentes-enxutos-e-penpot', '')) && !/\.penpot/.test(t)).map(([n]) => n);
+  checar('045: nenhum arquivo vivo manda desenhar no Penpot', penpotVivo.length === 0, penpotVivo.join(', '));
+  checar('045: o núcleo 01 e o núcleo 02 dizem que as telas se desenham no FigCraft', fluxo.includes('FigCraft') && sessoes.includes('FigCraft') && fluxo.includes('045-figcraft-no-designer.md'));
+  checar('045: o harness do Designer usa as ferramentas do MCP do FigCraft', ['`inspect_document`', '`design_documents`', '`run_command`', '`variable.export`', '`design.audit`', '`export`', '`file.exportPrototypeHtml`', '`comment.list`'].every((t) => des45.includes(t)));
+  checar('045: os tokens saem em DTCG e também em CSS para a Builder', /`?dtcg`?/.test(des45) && /`?css`?/.test(des45) && des45.includes('tokens.json'));
+  checar('045: o registro ganha o protótipo navegável', des45.includes('prototipo.html'));
+  checar('045: a referência do Designer cita o formato DTCG e não depende de link do FigCraft', ref45.includes('https://www.designtokens.org/') && ref45.includes('FigCraft') && !/https?:\/\/[^)\s]*figcraft/i.test(ref45));
+  checar('045: o README e o gerador falam do FigCraft', readme.includes('FigCraft') && ler('skills/novo-projeto/SKILL.md').includes('FigCraft') && ler('modelos/CLAUDE-projeto.md').includes('`.figcraft`'));
+  checar('045: decisão registrada, a 028 aponta para ela e VERSION 31.0.0 ou maior', existsSync(join(RAIZ, 'decisoes/045-figcraft-no-designer.md')) && ler('decisoes/028-agentes-enxutos-e-penpot.md').includes('045-figcraft-no-designer.md') && Number(versao.split('.')[0]) >= 31, versao);
 }
 
 // 22.0.0 (decisão 035): a project-showcase entra no plugin, e os hooks dele seguram a documentação atrasada

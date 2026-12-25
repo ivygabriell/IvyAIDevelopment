@@ -20,11 +20,11 @@ Depois, pedir a aprovação da pessoa para mudanças demais criou uma fila. Uma 
 
 O dono de uma barbearia pede um site de agendamento com login dos clientes. O pedido percorre oito passos, e os selos amarelos marcam onde ele decide.
 
-![Oito passos: você pede, a Lead entende, o desenho sai no Penpot, a Lead monta o plano, a Builder constrói, as personas revisam, a Lead integra e o produto é publicado. Você aprova o desenho e o plano, que já traz a publicação. Só o PR que sai do plano espera o seu aprovo #N.](imagens/fluxo.svg)
+![Oito passos: você pede, a Lead entende, o desenho sai no FigCraft, a Lead monta o plano, a Builder constrói, as personas revisam, a Lead integra e o produto é publicado. Você aprova o desenho e o plano, que já traz a publicação. Só o PR que sai do plano espera o seu aprovo #N.](imagens/fluxo.svg)
 
 1. **Você pede.** O pedido é escrito na **Lead**, a sessão principal do Claude Code. Uma sessão é uma conversa com o agente, com memória própria. A Lead é a única que fala com você.
 2. **A Lead entende.** Ela faz uma pergunta por vez, por exemplo se o cliente pode remarcar, e escreve os requisitos com os **critérios de aceite**, as condições que dizem quando cada um está pronto.
-3. **Desenho.** O **Designer**, outra sessão, pede as suas referências e desenha as telas no [Penpot](https://penpot.app/). As telas aprovadas ficam em `processo/telas/` antes de existir código. Deixá-las crescer junto com o código tirava da pessoa a decisão sobre quase todas ([decisão 015](decisoes/015-requisitos-e-telas-antes-do-codigo.md)).
+3. **Desenho.** O **Designer**, outra sessão, pede as suas referências e desenha as telas no FigCraft, um app de desenho instalado na máquina. As telas aprovadas ficam em `processo/telas/` antes de existir código. Deixá-las crescer junto com o código tirava da pessoa a decisão sobre quase todas ([decisão 015](decisoes/015-requisitos-e-telas-antes-do-codigo.md)).
 4. **Plano.** A Lead divide o site em tarefas. Cada uma vira uma **issue**, um item na lista de tarefas do GitHub, com os arquivos permitidos e o resultado esperado.
 5. **Builder constrói.** Cada issue ganha uma sessão nova, a **Builder**. Ela trabalha numa **worktree**, uma pasta separada do mesmo repositório, para não pisar nos arquivos de outra sessão. O teste vem primeiro e precisa falhar antes do código, porque um teste que já passava não mostra que o código novo funciona.
 6. **Revisão.** Quem revisa são as **personas**, especialistas em código, testes ou segurança que começam sem ter visto a conversa de quem construiu.
@@ -123,7 +123,7 @@ A instalação traz três plugins. As duas fontes externas vêm numa versão fix
 | `agent-skills` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `57d90c8` (0.6.19) | 26 skills, 5 personas e os comandos `/agent-skills:*` |
 | `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `15939b9` | A skill `security-audit`, da auditoria completa de segurança |
 
-Depois do `/metodo:novo-projeto`, preencha a seção Este projeto do `CLAUDE.md` (telas e comandos) e ajuste os caminhos sensíveis em `processo/aprovacoes.json` à sua stack. Se houver tela, conecte o Penpot pelo [servidor MCP oficial](https://help.penpot.app/mcp/). Para acompanhar as tarefas e as sprints no Jira, conecte o [servidor MCP oficial da Atlassian](https://github.com/atlassian/atlassian-mcp-server) e informe a chave do projeto quando a Lead perguntar. No [Orca](https://github.com/stablyai/orca), mantenha **Nested worker depth = 1**, porque só a Lead abre sessões. [O que o gerador cria](docs/reference.md#o-que-o-gerador-cria)
+Depois do `/metodo:novo-projeto`, preencha a seção Este projeto do `CLAUDE.md` (telas e comandos) e ajuste os caminhos sensíveis em `processo/aprovacoes.json` à sua stack. Se houver tela, instale o FigCraft e conecte ao Claude Code o servidor MCP que vem com ele (`figcraft-cli mcp`). Para acompanhar as tarefas e as sprints no Jira, conecte o [servidor MCP oficial da Atlassian](https://github.com/atlassian/atlassian-mcp-server) e informe a chave do projeto quando a Lead perguntar. No [Orca](https://github.com/stablyai/orca), mantenha **Nested worker depth = 1**, porque só a Lead abre sessões. [O que o gerador cria](docs/reference.md#o-que-o-gerador-cria)
 
 ### Atualizar um projeto que já usa o método
 

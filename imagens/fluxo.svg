@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="titulo descricao">
 <title id="titulo">Do pedido ao produto no ar</title>
-<desc id="descricao">Oito passos em duas linhas. Você pede; a Lead entende; o Designer desenha as telas no Penpot e o guia do Architect fecha o contrato; a Lead monta o plano; a Builder constrói uma tarefa por vez, com teste primeiro; as personas revisam; a Lead integra; o produto é publicado. Selos amarelos marcam onde a pessoa aprova: no desenho, no plano, na integração que toca área sensível (aprovo #N) e na publicação.</desc>
+<desc id="descricao">Oito passos em duas linhas. Você pede; a Lead entende; o Designer desenha as telas no Penpot e o guia do Architect fecha o contrato; a Lead monta o plano; a Builder constrói uma tarefa por vez, com teste primeiro; as personas revisam; a Lead integra; o produto é publicado. Selos amarelos marcam onde a pessoa aprova: no desenho e no plano, que já traz a publicação. Na integração, só o PR que sai do plano espera o aprovo #N.</desc>
 <style>
 .bg{fill:#FFFFFF}.frame{fill:none;stroke:#D0D7DE}
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#1F2328}
@@ -81,17 +81,16 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="s m" x="516" y="376">CI verde e revisão</text>
 <text class="s m" x="516" y="395">feita: a Lead integra.</text>
 <rect class="gate" x="514" y="424" width="167" height="24" rx="12" stroke-width="1.5"/>
-<text class="s" x="597.5" y="440.5" text-anchor="middle">Sensível? aprovo #N</text>
+<text class="s" x="597.5" y="440.5" text-anchor="middle">Desvio? aprovo #N</text>
 <path class="arrow" d="M699,385.0 H731"/>
 <polygon class="ah" points="732,385.0 723,380.0 723,390.0"/>
 <rect class="card" x="735" y="310" width="195" height="150" rx="12" stroke-width="1.5"/>
 <circle class="dot" cx="761" cy="340" r="14"/>
 <text class="n" x="761" y="345" text-anchor="middle">8</text>
 <text class="b" x="785" y="346">Publica</text>
-<text class="s m" x="751" y="376">O produto no ar,</text>
-<text class="s m" x="751" y="395">conferido depois.</text>
-<rect class="gate" x="749" y="424" width="167" height="24" rx="12" stroke-width="1.5"/>
-<text class="s" x="832.5" y="440.5" text-anchor="middle">Você aprova</text>
+<text class="s m" x="751" y="376">Pela issue do plano,</text>
+<text class="s m" x="751" y="395">no ar e conferido</text>
+<text class="s m" x="751" y="414">depois.</text>
 <path class="arrow" d="M832.5,254 V280 H127.5 V306"/>
 <polygon class="ah" points="127.5,307 122.5,298 132.5,298"/>
 <text class="s m" x="30" y="485">A aprovação vale quando você escreve na sessão da Lead. Comentário ou review no GitHub não vale sozinho.</text>

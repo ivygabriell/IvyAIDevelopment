@@ -167,14 +167,15 @@ const fluxo = ler('nucleo/01-fluxo-de-ponta-a-ponta.md');
 const cicloAddy = (fluxo.split('## Ciclo do Agent Skills')[1] || '').split('\n## ')[0];
 for (const skill of ['spec-driven-development', 'planning-and-task-breakdown', 'incremental-implementation', 'test-driven-development', 'code-review-and-quality', 'git-workflow-and-versioning', 'shipping-and-launch'])
   checar(`fluxo: o ciclo do Agent Skills usa ${skill}`, cicloAddy.includes(`\`${skill}\``));
-for (let fase = 0; fase <= 9; fase += 1) checar(`fluxo: Fase ${fase}`, new RegExp(`^## Fase ${fase}\\b`, 'm').test(fluxo));
+for (const fase of [0, 1, 2, 3, 7, 8, 9]) checar(`fluxo: Fase ${fase}`, new RegExp(`^## Fase ${fase}\\b`, 'm').test(fluxo));
+checar('fluxo: Fases 4 a 6 (executar cada tarefa, decisão 043)', /^## Fases 4 a 6 · Executar cada tarefa/m.test(fluxo));
 checar('fluxo: Fase 9 é o fechamento (retrospectiva)', /^## Fase 9 · Fechamento/m.test(fluxo));
 checar('fluxo: classificação spike/delimitada/arquitetural', /spike/i.test(fluxo) && /delimitada/i.test(fluxo) && /arquitetural/i.test(fluxo));
 const impacto = (fluxo.split('## Impacto da tarefa')[1] || '').split('\n## ')[0];
 for (const trilha of ['Básico', 'Padrão', 'Profundo'])
   checar(`fluxo: trilha ${trilha} definida`, impacto.includes(`| **${trilha}** |`));
 checar('fluxo: reclassifica quando o risco ou alcance muda', impacto.includes('Reclassifique antes de avançar'));
-checar('fluxo: publicação automática tem portão antes do merge', /merge dispara a publicação automática.*autorização antes do merge/.test(impacto));
+checar('fluxo: publicação automática tem portão antes do merge', /merge dispara a publicação automática.*autorização vem antes do merge/.test(impacto));
 checar('fluxo: portões de aprovação humana', fluxo.includes('## Portões de aprovação'));
 // Decisão 013: só o que aciona um gatilho chega à pessoa; o resto a Lead decide e registra
 const GATILHOS = ['o que** será construído', 'desfazer', 'usuários reais', 'dinheiro ou muita cota', 'aceita um risco', 'regras do jogo'];
@@ -184,7 +185,7 @@ for (const termo of ['na dúvida, sobe para a pessoa', 'Fica com a pessoa', 'Pas
   checar(`fluxo: aprovações por gatilho (${termo})`, portoes.toLowerCase().includes(termo.toLowerCase()));
 const lead = ler('modelos/agentes/lead.md');
 const integracao = (fluxo.split('## Integração direta')[1] || '').split('\n## ')[0];
-for (const termo of ['Básico', 'Padrão', 'Profundo', '**Bloqueada:**', '**Aguarda aprovação:**', '**Integração direta:**', 'autorização de publicação antes do merge'])
+for (const termo of ['Básico', 'Padrão', 'Profundo', '**Bloqueada:**', '**Aguarda aprovação:**', '**Integração direta:**', 'antes do merge, a publicação declarada no plano aprovado'])
   checar(`fluxo: integração direta cobre ${termo}`, integracao.includes(termo));
 checar('agentes/lead: confere o SHA e os gatilhos antes de integrar', ['gatilhos', 'resumo por marco', '--match-head-commit'].every((termo) => lead.includes(termo)));
 checar('modelo de PR: campo "Gatilhos de aprovação"', ler('modelos/pull_request_template.md').includes('Gatilhos de aprovação:'));
@@ -203,7 +204,7 @@ checar('039: a medição anota as sessões em paralelo e as colisões', /\*\*Med
 checar('039: a faixa de portas das tarefas cobre 90 worktrees (3010 a 3099)', sessoes.includes('de 3010 a 3099') && ler('modelos/nova-tarefa.sh').includes('inicio + 90'));
 for (const termo of ['## Com o Orca', 'Lead', 'orchestration worker-start', 'gate-create', 'orchestration ask'])
   checar(`sessões: modo Orca (${termo})`, sessoes.includes(termo));
-checar('fluxo: Orca como modo de execução na Fase 3', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('Orca'));
+checar('fluxo: Orca como modo de execução na Fase 3', (fluxo.split('## Fase 3')[1] || '').split('\n## ')[0].includes('Orca'));
 checar('fluxo: Fase 9 consulta as conversas do Orca', (fluxo.split('## Fase 9')[1] || '').includes('orca search'));
 checar('git/GitHub/CI: worktrees pelo Orca', ler('nucleo/05-git-github-e-ci.md').includes('orca worktree create'));
 const promptCoord = ler('modelos/prompt-lead-orca.md');
@@ -303,7 +304,7 @@ checar('sessões: nome da Builder (Builder #<issue> · <resumo>) e a issue como 
 const subsecaoEsp = (sessoes.split('### Sessões e harnesses')[1] || '').split('\n## ')[0];
 for (const termo of ['modelos/agentes/', 'Nested worker depth = 1', 'um nível', 'guia que a Lead aplica', 'Limite de sessões', 'filha da worktree principal'])
   checar(`sessões: com agentes especialistas (${termo})`, subsecaoEsp.includes(termo));
-checar('fluxo: a Fase 3 diz que toda sessão segue o seu harness', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('harness'));
+checar('fluxo: a Fase 3 diz que toda sessão segue o seu harness', (fluxo.split('## Fase 3')[1] || '').split('\n## ')[0].includes('harness'));
 for (const termo of ['modelos/agentes/', 'Nested worker depth'])
   checar(`README: modo com agentes especialistas (${termo})`, readme.includes(termo));
 
@@ -377,7 +378,7 @@ for (const id of ['impacto'])
   checar(`issue: campo ${id} obrigatório`, issueReq.some((b) => b.includes(`id: ${id}\n`) && b.includes('required: true')));
 checar('issue: plano pode ficar em branco', issueReq.some((b) => b.includes('id: plano\n') && !b.includes('required: true')));
 checar('issue: dependências podem ser registradas', issueReq.some((b) => b.includes('id: dependencias\n')));
-checar('fluxo: a Fase 3 diz que todas as sessões rodam no Claude Code', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('Todas as sessões rodam no Claude Code'));
+checar('fluxo: a Fase 3 diz que todas as sessões rodam no Claude Code', (fluxo.split('## Fase 3')[1] || '').split('\n## ')[0].includes('Todas as sessões rodam no Claude Code'));
 checar('README: a Lead abre na ferramenta da linha Lead: do projeto', !ler('README.md').includes('num agente Claude Code: ela distribui'));
 const FRASES_RUINS = ['Architect de agentes', '### Security e dados', 'Da Security', 'a Lead ou a Lead', 'o Architect, dona', '**Contrato da API:** dona', '9. **Security:**'];
 const ruins = ARQUIVOS_VIVOS.flatMap((f) => { const t = readFileSync(f, 'utf8'); return FRASES_RUINS.filter((x) => t.includes(x)).map((x) => `${f.slice(RAIZ.length + 1)}: ${x}`); });
@@ -712,8 +713,8 @@ checar('024: o núcleo 02 diz que todas as sessões rodam no Claude Code', sesso
 checar('024: VERSION é 12.0.0 ou maior', Number(versao.split('.')[0]) >= 12, versao);
 
 // Decisão 025: os oito agentes no formato das personas do Addy, e os rótulos de achado dele
-const fase5 = (fluxo.split('## Fase 5')[1] || '').split('## Fase 6')[0];
-checar('025: a Fase 5 usa os rótulos do Addy (Critical, Required, Optional, Nit)', ['Critical', 'Required', 'Optional', 'Nit'].every((t) => fase5.includes(t)) && !/crítico, importante, menor/i.test(fase5));
+const fase5 = (fluxo.split('## Fases 4 a 6 · Executar cada tarefa')[1] || '').split('\n## ')[0];
+checar('025/043: as Fases 4 a 6 usam os rótulos do Addy (Critical, Required, Optional, Nit)', ['Critical', 'Required', 'Optional', 'Nit'].every((t) => fase5.includes(t)) && !/crítico, importante, menor/i.test(fase5));
 const rotuloVelho = vivos.filter(([, t]) => /cr[ií]ticos? (e|ou) importantes?/i.test(t)).map(([n]) => n);
 checar('025: sem o rótulo antigo "crítico ou importante" fora do histórico', rotuloVelho.length === 0, rotuloVelho.join(', '));
 checar('025: a Lead não revisa a qualidade sozinha no Padrão e no Profundo', lead.includes('você não revisa a qualidade sozinha'));
@@ -1533,6 +1534,27 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   } finally {
     rmSync(base, { recursive: true, force: true });
   }
+}
+
+// 30.0.0 (decisão 043): as fases enxutas. 4 a 6 viram "Executar cada tarefa", a Fase 7 segue o plano e o Designer sai do núcleo
+{
+  const fl = ler('nucleo/01-fluxo-de-ponta-a-ponta.md');
+  const sec = (titulo) => (fl.split(titulo)[1] || '').split('\n## ')[0];
+  const exec = sec('## Fases 4 a 6 · Executar cada tarefa');
+  checar('043: as Fases 4 a 6 viram uma seção que aponta para o roteiro', exec.includes('#roteiro-da-tarefa') && !/^## Fase [456] ·/m.test(fl) && ['passos 3 a 6', 'Pronto quando', 'decisão 043'].every((t) => exec.includes(t)), exec.slice(0, 200));
+  checar('043: a abertura do núcleo 01 separa as fases do plano, da tarefa e do fechamento', /Fases 0 a 3[^\n]*uma vez por plano/.test(fl.split('## Ciclo do Agent Skills')[0]));
+  checar('043: o ciclo do Agent Skills junta 4 a 6 numa linha', fl.includes('| 4–6 · Executar cada tarefa |') && !/^\| [456] · /m.test(fl));
+  const f2 = sec('## Fase 2 · Desenho e spec');
+  checar('043: o detalhe do Designer sai da Fase 2 (fica no harness)', !f2.includes('do token à tela, 1)') && !f2.includes('tokens (cores, tipografia') && f2.length < 3300, String(f2.length));
+  checar('043: as Fases 2 e 3 dimensionam pelo roteiro, sem repetir a profundidade', f2.includes('#roteiro-da-tarefa') && sec('## Fase 3 · Plano').includes('#roteiro-da-tarefa'));
+  const f7 = sec('## Fase 7 · Publicar');
+  checar('043: a publicação e a auditoria são issues do plano, e aprovar o plano as autoriza', f7.includes('issue') && /aprovar o plano/i.test(f7) && !f7.includes('a pessoa autoriza a publicação') && f7.includes('fora do plano'));
+  checar('043: a Fase 8 não repete a retrospectiva da Fase 9', !/retrospectiva/i.test(sec('## Fase 8 · Manter').split('### Documentação do produto')[0]));
+  checar('043: "Trilha e autorização" e a tabela dos portões seguem o plano na publicação', !fl.includes('Publicar um ajuste básico continua exigindo autorização da pessoa') && /Publicar ou rodar a auditoria fora do plano/.test(fl));
+  const ld = ler('modelos/agentes/lead.md');
+  checar('043: a Lead põe a auditoria e a publicação no plano', /issue de auditoria/.test(ld) && !ld.includes('A pessoa autoriza a publicação.') && !ld.includes('leve à pessoa o escopo, a estimativa'));
+  checar('043: o núcleo 03 põe a estimativa da auditoria no plano', /plano/.test((ler('nucleo/03-skills-e-testes.md').split('- **Custo.**')[1] || '').split('\n')[0]));
+  checar('043: decisão registrada e VERSION 30.0.0 ou maior', existsSync(join(RAIZ, 'decisoes/043-fases-enxutas.md')) && Number(versao.split('.')[0]) >= 30, versao);
 }
 
 // 22.0.0 (decisão 035): a project-showcase entra no plugin, e os hooks dele seguram a documentação atrasada

@@ -37,7 +37,7 @@ São duas fontes com papéis separados. `security-and-hardening` e a persona `se
 
 **Na auditoria completa:**
 
-- **Custo.** A skill abre muitos subagentes, então é gatilho de custo. A Lead carrega a `security-audit:security-audit` e roda o `advise.cjs` dela no commit a auditar. O script só lê o repositório e devolve os passos, a estimativa de agentes e horas e as perguntas para a pessoa. A Lead leva isso ao portão, com o motivo, o escopo e o limite.
+- **Custo.** A skill abre muitos subagentes, então é gatilho de custo. A Lead carrega a `security-audit:security-audit` e roda o `advise.cjs` dela no commit a auditar. O script só lê o repositório e devolve os passos, a estimativa de agentes e horas e as perguntas para a pessoa. A Lead põe isso numa issue de auditoria do plano, com o motivo, o escopo e o limite, e a pessoa responde às perguntas e aprova a auditoria ao aprovar o plano ([decisão 043](../decisoes/043-fases-enxutas.md)).
 - **O que só a pessoa autoriza, além do custo:**
   - a consulta de dependências, que envia nomes e versões de pacotes públicos ao OSV e aos registros de pacotes;
   - seguir ou pular links simbólicos, quando o script os encontrar;

@@ -2,16 +2,18 @@
 // O que o registro de skills mostra (decisão 033 do método).
 //
 // Uso:
-//   node processo/scripts/skills-carregadas.mjs --pr <N>       a seção "Skills usadas" do PR: cada skill e persona exigida, e se foi carregada
-//   node processo/scripts/skills-carregadas.mjs [--branch <b>] o que foi carregado na branch (a atual, por padrão)
+//   node <cópia do método>/modelos/skills-carregadas.mjs --pr <N>       a seção "Skills usadas" do PR: cada skill e persona exigida, e se foi carregada
+//   node <cópia do método>/modelos/skills-carregadas.mjs [--branch <b>] o que foi carregado na branch (a atual, por padrão)
+// Roda da pasta do projeto (decisão 040): a cópia do método vem do plugin, e a skill metodo:consultar dá o caminho.
 //
 // Código 0: tudo o que o PR exige está no registro. Código 1: falta alguma. Código 2: uso errado ou falha ao ler o PR.
 // O guarda exige as skills da Lead na sessão que integra; aqui elas contam em qualquer sessão.
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { avaliarPr, branchAtual, conferirSkills, lerSkills } from '../hooks/registro.mjs';
+import { spawnSync } from 'node:child_process';
+import { avaliarPr, branchAtual, conferirSkills, lerSkills } from './hooks/registro.mjs';
 
-const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const topo = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' });
+if (topo.status !== 0) { process.stderr.write('Rode da pasta do projeto (um repositório Git).\n'); process.exit(2); }
+const RAIZ = topo.stdout.trim();
 const args = process.argv.slice(2);
 const valor = (nome) => { const i = args.indexOf(nome); return i >= 0 ? args[i + 1] : undefined; };
 const quando = (e) => (e?.em ? e.em.slice(0, 16).replace('T', ' ') : '');

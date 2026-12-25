@@ -6,6 +6,11 @@ import { join, resolve } from 'node:path';
 
 export const NOME_REGISTRO = 'aprovacoes-registradas.json';
 
+// Decisão 040: os hooks vêm do plugin e rodam em toda sessão; só agem num projeto com a política do método
+export function projetoComPolitica(raiz) {
+  return existsSync(join(raiz, 'processo', 'aprovacoes.json'));
+}
+
 export function caminhoRegistro(raiz) {
   const r = spawnSync('git', ['rev-parse', '--git-common-dir'], { cwd: raiz, encoding: 'utf8' });
   if (r.status !== 0) return null;
@@ -26,7 +31,7 @@ export function gravarRegistro(raiz, aprovacoes) {
 }
 
 export function avaliarPr(raiz, numero) {
-  const r = spawnSync(process.execPath, [join(raiz, 'processo', 'scripts', 'politica-de-integracao.mjs'), '--pr', String(numero)], { encoding: 'utf8', env: process.env });
+  const r = spawnSync(process.execPath, [join(raiz, '.github', 'scripts', 'politica-de-integracao.mjs'), '--pr', String(numero)], { encoding: 'utf8', env: process.env });
   if (!r.stdout) return { falha: (r.stderr || 'sem resposta').trim() };
   try { return JSON.parse(r.stdout); } catch { return { falha: r.stdout.trim() }; }
 }

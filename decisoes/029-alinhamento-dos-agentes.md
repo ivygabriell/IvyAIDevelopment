@@ -1,7 +1,7 @@
 # 029 · Os agentes alinhados: uma fonte de regra por papel e a precedência sobre as skills
 
 **Data:** 2026-11-28
-**Status:** aceita pela pessoa, sem caso real. Encerra o modo opcional com especialistas da [decisão 008](008-agentes-especialistas.md): os harnesses valem sempre.
+**Status:** aceita pela pessoa, sem caso real. A cópia dos harnesses e das referências para o projeto foi substituída pela [decisão 040](040-repo-limpo.md) em 2026-12-25: as sessões leem os harnesses na cópia do método. Encerra o modo opcional com especialistas da [decisão 008](008-agentes-especialistas.md): os harnesses valem sempre.
 
 ## Contexto
 

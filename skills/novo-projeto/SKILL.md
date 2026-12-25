@@ -1,5 +1,5 @@
 ---
-description: Prepara um projeto para o método IvyAIDevelopment (CLAUDE.md, harnesses em processo/agentes/, política de integração, hooks do Claude Code e CI). Use quando a pessoa pedir para começar um projeto com o método.
+description: Prepara um projeto para o método IvyAIDevelopment (CLAUDE.md, política de integração e CI; os harnesses e os hooks vêm do plugin). Use quando a pessoa pedir para começar um projeto com o método.
 argument-hint: "[pasta-do-projeto]"
 disable-model-invocation: true
 ---

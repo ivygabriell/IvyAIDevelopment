@@ -23,11 +23,11 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "58246a2b3315",
-        "nucleo/03-skills-e-testes.md": "7abd76faf2df"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "86ab336d31fc",
+        "nucleo/03-skills-e-testes.md": "3b958db4869d"
       },
       "text": "41c941a5b5ab",
-      "note": "só mudou onde ficam os parâmetros do projeto (seção Este projeto do CLAUDE.md); o texto da seção continua certo"
+      "note": "o núcleo só trocou onde ficam o harness, a política e os hooks; a seção não cita esses caminhos"
     },
     {
       "doc": "README.md#o-caminho-de-um-pr",
@@ -44,16 +44,16 @@
         "imagens/src/demonstracao.json"
       ],
       "seen": {
-        "modelos/aprovacoes.json": "c60b9de8a577",
-        "modelos/ci-politica.yml": "3fcf6dcdf8f1",
-        "modelos/hooks/guardar-integracao.mjs": "c519be14da45",
-        "modelos/hooks/registrar-aprovacao.mjs": "930067b6e301",
-        "modelos/hooks/registro.mjs": "e42ff2d898ba",
-        "modelos/politica-de-integracao.mjs": "9e744c6671ea",
+        "modelos/aprovacoes.json": "fed3288e7f66",
+        "modelos/ci-politica.yml": "d5403735e67a",
+        "modelos/hooks/guardar-integracao.mjs": "7ba85987e5b7",
+        "modelos/hooks/registrar-aprovacao.mjs": "c3a50d15bca0",
+        "modelos/hooks/registro.mjs": "ec50f72db332",
+        "modelos/politica-de-integracao.mjs": "79ca23cd573d",
         "nucleo/05-git-github-e-ci.md": "56a429e877f8"
       },
       "text": "6de6667b6347",
-      "note": "só mudou onde ficam os parâmetros do projeto (seção Este projeto do CLAUDE.md); o texto da seção continua certo"
+      "note": "a política e os hooks mudaram de lugar, não de comportamento; a gravação foi refeita com o caminho novo"
     },
     {
       "doc": "README.md#quanto-cuidado-cada-tarefa-recebe",
@@ -64,10 +64,10 @@
         "imagens/trilhas.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "58246a2b3315"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "86ab336d31fc"
       },
       "text": "cb368c6af73b",
-      "note": "só mudou onde ficam os parâmetros do projeto (seção Este projeto do CLAUDE.md); o texto da seção continua certo"
+      "note": "o núcleo só trocou caminhos; as trilhas não mudaram"
     },
     {
       "doc": "README.md#quem-faz-o-quê",
@@ -79,14 +79,14 @@
         "imagens/equipe.svg"
       ],
       "seen": {
-        "modelos/agentes/architect.md": "b0a1f021cc6c",
-        "modelos/agentes/builder.md": "42d3370cdebf",
-        "modelos/agentes/designer.md": "21e115aa943e",
-        "modelos/agentes/lead.md": "a70499eedd8b",
-        "modelos/agentes/product.md": "9107b561cb29",
-        "nucleo/02-sessoes-e-papeis.md": "c197dbc54e37"
+        "modelos/agentes/architect.md": "ba62521e3b7a",
+        "modelos/agentes/builder.md": "50a43744eb46",
+        "modelos/agentes/designer.md": "110ca4447b41",
+        "modelos/agentes/lead.md": "86b9d6912dc7",
+        "modelos/agentes/product.md": "1aa819fa93eb",
+        "nucleo/02-sessoes-e-papeis.md": "8a222f246825"
       },
-      "text": "071bc898acd9"
+      "text": "07d9a3beb19a"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",
@@ -95,10 +95,10 @@
         "modelos/hooks/registrar-skill.mjs"
       ],
       "seen": {
-        "modelos/hooks/registrar-skill.mjs": "7663e1868c37",
-        "modelos/skills-carregadas.mjs": "7b308dbe34c8"
+        "modelos/hooks/registrar-skill.mjs": "4ae7d0b2b8db",
+        "modelos/skills-carregadas.mjs": "5c7aad5276a6"
       },
-      "text": "caf056418379"
+      "text": "c44d6d4e7446"
     },
     {
       "doc": "README.md#como-a-documentação-acompanha-o-código",
@@ -122,11 +122,11 @@
         "imagens/aprovacao.svg"
       ],
       "seen": {
-        "modelos/aprovacoes.json": "c60b9de8a577",
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "58246a2b3315"
+        "modelos/aprovacoes.json": "fed3288e7f66",
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "86ab336d31fc"
       },
       "text": "ce42939fc7bf",
-      "note": "só mudou onde ficam os parâmetros do projeto (seção Este projeto do CLAUDE.md); o texto da seção continua certo"
+      "note": "a área regras trocou os caminhos antigos por .github/scripts/**; quem aprova o quê não mudou"
     },
     {
       "doc": "README.md#como-usar",
@@ -136,15 +136,14 @@
       ],
       "seen": {
         "modelos/prompt-auditoria-de-referencia.md": "eba5447bec6a",
-        "modelos/prompt-builder.md": "a21e8d90ae79",
-        "modelos/prompt-lead-orca.md": "ef9e305e23f1",
-        "modelos/prompt-lead.md": "ec9c6d802023",
+        "modelos/prompt-builder.md": "e53248c194f7",
+        "modelos/prompt-lead-orca.md": "d7955ba1f8c8",
+        "modelos/prompt-lead.md": "20e0762c21fd",
         "modelos/prompt-sessao-do-metodo.md": "798012d23e00",
-        "skills/lead/SKILL.md": "f73fe89551fe",
-        "skills/novo-projeto/SKILL.md": "f140c1b85c2e"
+        "skills/lead/SKILL.md": "60ec8fd0fca8",
+        "skills/novo-projeto/SKILL.md": "a45445aa629a"
       },
-      "text": "9d982ab9ada5",
-      "note": "só mudou onde ficam os parâmetros do projeto (seção Este projeto do CLAUDE.md); o texto da seção continua certo"
+      "text": "d759baba440e"
     },
     {
       "doc": "README.md#adotar-em-um-projeto-novo",
@@ -159,12 +158,12 @@
         ".claude-plugin/marketplace.json": "f6fa95d6b672",
         "fontes.json": "558906a312ca",
         "scripts/atualizar-fontes.mjs": "37563d07743e",
-        "scripts/novo-projeto.sh": "e56bf7dcbfc3",
-        "skills/atualizar-projeto/SKILL.md": "9d3c1439dade",
+        "scripts/novo-projeto.sh": "5eb08129c8f3",
+        "skills/atualizar-projeto/SKILL.md": "3e9b7239aeb8",
         "skills/consultar/SKILL.md": "8575694867a9",
-        "skills/novo-projeto/SKILL.md": "f140c1b85c2e"
+        "skills/novo-projeto/SKILL.md": "a45445aa629a"
       },
-      "text": "456bd2c6aa95"
+      "text": "75b0a2f609ce"
     },
     {
       "doc": "README.md#como-este-repositório-cresce",
@@ -201,26 +200,25 @@
         "scripts/novo-projeto.sh",
         "modelos/{CLAUDE-projeto,memoria-do-projeto,modelo-*,pull_request_template}.md",
         "modelos/*.{yml,sh}",
-        "modelos/claude-settings.json"
+        "modelos/hooks/hooks.json"
       ],
       "seen": {
-        "modelos/CLAUDE-projeto.md": "aa243a616cb2",
+        "modelos/CLAUDE-projeto.md": "0bc5e4d05967",
         "modelos/ci-node.yml": "d7876c2e5bbe",
-        "modelos/ci-politica.yml": "3fcf6dcdf8f1",
-        "modelos/claude-settings.json": "861cbc0fc905",
+        "modelos/ci-politica.yml": "d5403735e67a",
+        "modelos/hooks/hooks.json": "44a3aefd268e",
         "modelos/issue-bug.yml": "f03229b963fa",
         "modelos/issue-config.yml": "190ceaeeb200",
         "modelos/issue-tarefa.yml": "57ba4db7da01",
         "modelos/memoria-do-projeto.md": "1df69937e159",
         "modelos/modelo-criterios-de-aceite.md": "9c3925f47a27",
         "modelos/modelo-requisitos.md": "2c6a0fff3d98",
-        "modelos/nova-tarefa.sh": "5f514003671b",
-        "modelos/pull_request_template.md": "7c6cea4f0b67",
-        "modelos/remover-tarefa.sh": "d368a413a717",
-        "scripts/novo-projeto.sh": "e56bf7dcbfc3"
+        "modelos/nova-tarefa.sh": "8f99503ce71e",
+        "modelos/pull_request_template.md": "ab004b67e541",
+        "modelos/remover-tarefa.sh": "8197d00832e2",
+        "scripts/novo-projeto.sh": "5eb08129c8f3"
       },
-      "text": "d1221d4093fc",
-      "note": "o script continua criando uma worktree por tarefa; só a faixa de portas cresceu"
+      "text": "4cb8d5337ba3"
     },
     {
       "doc": "imagens/src/identity.json",

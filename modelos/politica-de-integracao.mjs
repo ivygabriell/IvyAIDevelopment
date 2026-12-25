@@ -4,10 +4,13 @@
 // Decisão 033: lê também o papel e os cenários do PR e diz quais skills e personas o registro precisa mostrar.
 // Decisão 034: só as áreas de "pedem_aprovacao", o merge que publica e a declaração da Lead pedem a pessoa;
 // o PR diz isso na linha "Sua aprovação:" e na etiqueta (precisa-da-sua-aprovacao ou lead-integra).
+// Decisão 040: mora em .github/scripts/ e lê os papéis e o mapa de cenários de papeis.json, ao lado,
+// que o gerador exporta dos harnesses do método (os harnesses não são copiados para o projeto).
 //
 // Uso:
-//   node processo/scripts/politica-de-integracao.mjs --pr <N> [--resumo]
-//   node processo/scripts/politica-de-integracao.mjs --arquivos a,b --trilha Padrão [--papel builder] [--cenarios "A, B"] [--linhas N] [--resumo]
+//   node .github/scripts/politica-de-integracao.mjs --pr <N> [--resumo]
+//   node .github/scripts/politica-de-integracao.mjs --arquivos a,b --trilha Padrão [--papel builder] [--cenarios "A, B"] [--linhas N] [--resumo]
+//   node politica-de-integracao.mjs --exportar-papeis <pasta-dos-harnesses>   escreve o papeis.json na saída
 //
 // Saída: JSON (ou markdown com --resumo). Código 0: classificação coerente.
 // Código 1: o PR não segue a política. Código 2: uso errado ou falha ao ler o PR.
@@ -73,26 +76,15 @@ function aprovacaoDoCorpo(corpo) {
 
 const comPrefixo = (s) => (/^(agent-skills|security-audit):/.test(s) ? s : `agent-skills:${s}`);
 const semAcento = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-const DIR_AGENTES = join(RAIZ, 'processo', 'agentes');
-
-function papeisDoProjeto() {
-  if (!existsSync(DIR_AGENTES)) return [];
-  return readdirSync(DIR_AGENTES).filter((a) => a.endsWith('.md') && !a.startsWith('_')).map((a) => a.slice(0, -3));
-}
-
-function lerHarness(papel) {
-  try { return readFileSync(join(DIR_AGENTES, `${papel}.md`), 'utf8'); } catch { return ''; }
-}
-
-// A linha "**Carregue sempre:**" do harness do papel
-function skillsDoPapel(papel) {
-  const linha = lerHarness(papel).split('\n').find((l) => l.includes('**Carregue sempre:**')) || '';
+// A linha "**Carregue sempre:**" de um harness
+function skillsDoHarness(texto) {
+  const linha = texto.split('\n').find((l) => l.includes('**Carregue sempre:**')) || '';
   return [...linha.matchAll(/`((?:agent-skills|security-audit):[a-z0-9-]+)`/g)].map((m) => m[1]);
 }
 
 // O mapa de cenários do harness da Builder: o nome em negrito e as skills da segunda coluna
-function mapaDeCenarios() {
-  const secao = (lerHarness('builder').split('## Mapa de cenários')[1] || '').split('\n## ')[0];
+function cenariosDoHarness(texto) {
+  const secao = (texto.split('## Mapa de cenários')[1] || '').split('\n## ')[0];
   const mapa = [];
   for (const linha of secao.split('\n')) {
     const m = linha.match(/^\| \*\*([^*]+)\*\*[^|]*\|([^|]*)\|/);
@@ -102,6 +94,25 @@ function mapaDeCenarios() {
   }
   return mapa;
 }
+
+// Decisão 040: o gerador chama --exportar-papeis com a pasta dos harnesses do método
+function exportarPapeis(dir) {
+  const papeis = {};
+  for (const a of readdirSync(dir).filter((x) => x.endsWith('.md') && !x.startsWith('_')).sort())
+    papeis[a.slice(0, -3)] = { skills: skillsDoHarness(readFileSync(join(dir, a), 'utf8')) };
+  const builder = existsSync(join(dir, 'builder.md')) ? readFileSync(join(dir, 'builder.md'), 'utf8') : '';
+  return { origem: 'harnesses do método (modelos/agentes/)', papeis, cenarios: cenariosDoHarness(builder) };
+}
+
+let PAPEIS = null;
+function papeisJson() {
+  if (PAPEIS) return PAPEIS;
+  try { PAPEIS = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'papeis.json'), 'utf8')); } catch { PAPEIS = { papeis: {}, cenarios: [] }; }
+  return PAPEIS;
+}
+const papeisDoProjeto = () => Object.keys(papeisJson().papeis || {});
+const skillsDoPapel = (papel) => papeisJson().papeis?.[papel]?.skills || [];
+const mapaDeCenarios = () => papeisJson().cenarios || [];
 
 // As personas da tabela "Quanto verificar" do núcleo 01
 function personasDaTrilha(trilha, arquivos, linhas) {
@@ -117,17 +128,17 @@ function exigencias({ papel, cenarios, trilha, arquivos, linhas, exigirPapel = t
   const skills = [];
   const somar = (skill, origem) => { if (!skills.some((s) => s.skill === skill)) skills.push({ skill, origem }); };
   if (!papel && exigirPapel) erros.push(`O PR não declara o papel. Preencha "Papel:" com o harness de quem fez o trabalho: ${papeis.join(', ')}.`);
-  else if (papel && !papeis.includes(papel)) erros.push(`O papel "${papel}" não tem harness em processo/agentes/. Use: ${papeis.join(', ')}.`);
+  else if (papel && !papeis.includes(papel)) erros.push(`O papel "${papel}" não é um papel do método (.github/scripts/papeis.json). Use: ${papeis.join(', ')}.`);
   else if (papel) for (const s of skillsDoPapel(papel)) somar(s, `papel ${papel}`);
   const mapa = mapaDeCenarios();
   const nomes = mapa.map((c) => c.nome).join(', ');
   const declarados = String(cenarios || '').split(/[,;]/).map((c) => c.trim()).filter(Boolean);
   if (['builder', 'lead'].includes(papel) && !declarados.length)
-    erros.push(`O PR não declara o cenário. Preencha "Cenários:" com os nomes do mapa de processo/agentes/builder.md: ${nomes}.`);
+    erros.push(`O PR não declara o cenário. Preencha "Cenários:" com os nomes do mapa de cenários da Builder: ${nomes}.`);
   const validos = [];
   for (const c of declarados) {
     const achado = mapa.find((x) => semAcento(x.nome) === semAcento(c));
-    if (!achado) { erros.push(`O cenário "${c}" não está no mapa de processo/agentes/builder.md. Use: ${nomes}.`); continue; }
+    if (!achado) { erros.push(`O cenário "${c}" não está no mapa de cenários da Builder. Use: ${nomes}.`); continue; }
     validos.push(achado.nome);
     for (const s of achado.skills) somar(s, `cenário ${achado.nome}`);
   }
@@ -187,6 +198,10 @@ function lerPr(numero) {
 
 const args = process.argv.slice(2);
 const valor = (nome) => { const i = args.indexOf(nome); return i >= 0 ? args[i + 1] : undefined; };
+if (valor('--exportar-papeis')) {
+  process.stdout.write(`${JSON.stringify(exportarPapeis(valor('--exportar-papeis')), null, 2)}\n`);
+  process.exit(0);
+}
 let politica;
 try {
   politica = JSON.parse(readFileSync(join(RAIZ, 'processo', 'aprovacoes.json'), 'utf8'));

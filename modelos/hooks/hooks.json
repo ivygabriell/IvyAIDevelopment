@@ -1,0 +1,29 @@
+{
+  "description": "Política de integração do método (decisões 027, 033 e 040): registra o aprovo #N da pessoa e as skills carregadas, e segura merge e push fora da regra. Só age em projeto com processo/aprovacoes.json.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/modelos/hooks/registrar-aprovacao.mjs\"" },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/modelos/hooks/registrar-skill.mjs\"" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/modelos/hooks/guardar-integracao.mjs\"" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Skill|Agent|Task",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/modelos/hooks/registrar-skill.mjs\"" }
+        ]
+      }
+    ]
+  }
+}

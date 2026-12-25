@@ -15,7 +15,7 @@ Este modelo segue a anatomia das [personas do Agent Skills](https://github.com/a
 
 - `CLAUDE.md` (com a seção Este projeto) e a issue ou o PR: trilha, aceite, arquivos permitidos e proibidos.
 - Os artefatos do tema (`SPEC.md`, `tasks/plan.md`, `CONSTRAINTS.md`, `processo/requisitos.md`, `processo/telas/`, o contrato da API).
-- `processo/referencias/<papel>.md`, a referência do papel. Se faltar, leia `modelos/referencias/<papel>.md` da cópia do método; a skill `metodo:consultar` dá o caminho.
+- `modelos/referencias/<papel>.md`, a referência do papel, na cópia do método; a skill `metodo:consultar` dá o caminho.
 
 ### 2. <Primeiro passo do trabalho>
 

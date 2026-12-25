@@ -64,7 +64,7 @@ O `/metodo:novo-projeto` roda o [`scripts/novo-projeto.sh`](../scripts/novo-proj
 |---|---|
 | `CLAUDE.md` | A seção Este projeto (telas, comandos e ajustes de aprovação), as regras das sessões, a ordem de precedência e a tabela "Quando uma skill do Addy diz outra coisa" ([decisão 038](../decisoes/038-um-claude-md-por-projeto.md)) |
 | `processo/memoria-do-projeto.md`, `processo/requisitos.md`, `processo/telas/` | Memória, requisitos e o registro das telas |
-| `processo/agentes/` e `processo/referencias/` | Os harnesses de cada papel e as referências deles, copiados de [`modelos/agentes/`](../modelos/agentes/) e [`modelos/referencias/`](../modelos/referencias/) ([decisão 029](../decisoes/029-alinhamento-dos-agentes.md)) |
-| `processo/aprovacoes.json`, `processo/scripts/politica-de-integracao.mjs`, `processo/hooks/`, `.claude/settings.json` | A política de integração e os hooks que a fazem valer ([decisão 027](../decisoes/027-politica-de-integracao.md)) |
+| `processo/aprovacoes.json`, `.github/scripts/politica-de-integracao.mjs`, `.github/scripts/papeis.json` | A política de integração, que o CI e os hooks do plugin fazem valer ([decisão 027](../decisoes/027-politica-de-integracao.md)) |
 | `.github/workflows/ci.yml`, `.github/workflows/politica.yml`, `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | CI, o check "Política de integração", os formulários de tarefa e de bug e o modelo de PR |
-| `processo/scripts/nova-tarefa.sh`, `processo/scripts/remover-tarefa.sh` | Uma worktree por tarefa |
+
+O que é do método não vem para o projeto ([decisão 040](../decisoes/040-repo-limpo.md)). As sessões leem os harnesses e as referências de cada papel em [`modelos/agentes/`](../modelos/agentes/) e [`modelos/referencias/`](../modelos/referencias/), na cópia instalada pelo plugin ([decisão 029](../decisoes/029-alinhamento-dos-agentes.md)). Os hooks da política vêm do plugin, em [`modelos/hooks/hooks.json`](../modelos/hooks/hooks.json), e só agem num projeto com `processo/aprovacoes.json`. Os scripts de worktree rodam da mesma cópia: `modelos/nova-tarefa.sh` e `modelos/remover-tarefa.sh`.

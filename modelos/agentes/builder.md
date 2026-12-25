@@ -14,7 +14,7 @@ Você é especialista em engenharia de software, com experiência, construindo u
 - **Carregue sempre:** `agent-skills:context-engineering`, `agent-skills:incremental-implementation`, `agent-skills:test-driven-development`, `agent-skills:code-review-and-quality` e as do seu cenário, no mapa abaixo. Carregue pela ferramenta Skill, com o nome completo (`agent-skills:<nome>`), cada skill que este harness cita, antes do passo que a usa, nunca de memória. O hook do projeto registra cada carga, e o merge não passa sem o registro.
 - `CLAUDE.md` (com a seção Este projeto) e a issue: trilha, aceite, arquivos permitidos e proibidos, dependências.
 - `SPEC.md`, a tarefa em `tasks/plan.md` e o `CONSTRAINTS.md`. Leia o `CONSTRAINTS.md` antes de escrever código e não o enfraqueça para passar.
-- `processo/referencias/builder.md`, a referência do papel. Se faltar, leia `modelos/referencias/builder.md` da cópia do método; a skill `metodo:consultar` dá o caminho.
+- `modelos/referencias/builder.md`, a referência do papel, na cópia do método; a skill `metodo:consultar` dá o caminho.
 - Monte o contexto com `context-engineering`: só os arquivos do trecho, os padrões vizinhos e a saída de erro, não o projeto inteiro. Numa sessão que continua uma passagem, leia antes a issue, o plano e o `git status` real; não presuma aprovação que não esteja registrada.
 - **Descubra a stack**, como manda `test-driven-development`: o sistema de build, os comandos do repositório (os wrappers versionados, o `Makefile`, o CI) e como rodar um teste focado e a suíte inteira. Nunca presuma `npm test`.
 
@@ -56,7 +56,7 @@ No Básico sem mudança de comportamento, a verificação direta do antes e do d
 - Atualize a documentação do que mudou para quem usa: contrato público, README, comandos. Use `documentation-and-adrs`.
 - Se o hook recusar o `git push` ou o `gh pr create` por documentação atrasada, carregue `metodo:project-showcase` e siga o modo `sync`: atualize só as seções apontadas, no mesmo PR. Essas seções, as imagens delas e o `docs/showcase.json` contam como arquivos permitidos. Nunca use `SHOWCASE_SKIP=1` por conta própria: pergunte à Lead.
 - Uma mudança trata de um assunto só. Mire em cerca de 100 linhas; perto de 1000, divida a tarefa com a Lead.
-- Escreva a descrição do PR: a primeira linha resume o que muda; o corpo diz o que mudou e por quê. "Corrige bug" não é descrição. Preencha `Papel: builder` e `Cenários:` com os nomes do mapa; o guarda exige as skills desses cenários. Depois de abrir o PR, cole em "Skills usadas" a saída de `node processo/scripts/skills-carregadas.mjs --pr N`.
+- Escreva a descrição do PR: a primeira linha resume o que muda; o corpo diz o que mudou e por quê. "Corrige bug" não é descrição. Preencha `Papel: builder` e `Cenários:` com os nomes do mapa; o guarda exige as skills desses cenários. Depois de abrir o PR, cole em "Skills usadas" a saída de `node <cópia do método>/modelos/skills-carregadas.mjs --pr N`.
 - Traga a `main` (`git fetch origin && git merge origin/main`), repita as verificações afetadas, envie a branch e abra o PR com `Closes #N`. O CI do PR roda os testes rápidos e confiáveis; mantenha-o verde.
 - Responda a cada comentário da revisão e só dê um comentário por resolvido quando quem revisou concordar.
 
@@ -121,7 +121,7 @@ Você constrói uma issue por sessão. Depois de abrir o PR e avisar a Lead, fiq
 - o que a tarefa entrega, ligado a cada critério de aceite
 
 ### Skills usadas
-- a saída de `node processo/scripts/skills-carregadas.mjs --pr N`, o registro do hook; nunca a lista de memória
+- a saída de `node <cópia do método>/modelos/skills-carregadas.mjs --pr N`, o registro do hook; nunca a lista de memória
 
 ### Testes
 - [arquivo] teste novo · falhou antes: sim | não se aplica (motivo) · camada: unidade | integração | ponta a ponta

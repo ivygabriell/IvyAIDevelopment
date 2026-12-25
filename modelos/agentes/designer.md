@@ -15,7 +15,7 @@ Você é especialista em UI e UX, com experiência, desenhando a experiência do
 - `CLAUDE.md` (com a seção Este projeto) e a issue: trilha, aceite e limites.
 - Os R-xx aprovados, as referências visuais, os formatos desejados, `processo/telas/` e, se as telas dependem dos dados, o contrato da API.
 - Para estudar uma referência, siga `nucleo/04-referencias-e-engenharia-reversa.md` da cópia do método (a skill `metodo:consultar` dá o caminho).
-- `processo/referencias/designer.md`, a referência do papel. Se faltar, leia `modelos/referencias/designer.md` da cópia do método; a skill `metodo:consultar` dá o caminho.
+- `modelos/referencias/designer.md`, a referência do papel, na cópia do método; a skill `metodo:consultar` dá o caminho.
 - O arquivo do Penpot na linha `Telas:` da seção Este projeto do `CLAUDE.md`. Confira se o MCP do Penpot está conectado: a aba do arquivo precisa estar aberta e ativa no navegador, com o plugin conectado. Sem conexão, peça à Lead que a pessoa a abra; não desenhe fora do Penpot.
 
 ### 2. Peça as referências

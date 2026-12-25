@@ -2,6 +2,17 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 25.0.0 (2026-12-25)
+
+O projeto passa a ter um `CLAUDE.md` só, com a seção Este projeto, e o `processo/DESENVOLVIMENTO.md` deixa de existir ([decisão 038](decisoes/038-um-claude-md-por-projeto.md)).
+
+- **Contexto menor:** o `DESENVOLVIMENTO.md` repetia o `CLAUDE.md` e o núcleo 01 e era carregado em toda sessão. Agora cada sessão lê o `CLAUDE.md` enxuto e a memória.
+- **Seção Este projeto:** telas, comandos, ajustes de aprovação e a higiene antes do primeiro push público, no topo do `CLAUDE.md`.
+- **Migração:** a `/metodo:atualizar-projeto` leva o que era do projeto para a seção nova, apaga o arquivo antigo e tira o import, no mesmo PR.
+- **Referências:** harnesses, núcleos 01 e 05, as skills, a política, o README e a referência passam a apontar para a seção.
+- **Verificador:** confere o formato novo e recusa o arquivo antigo fora da migração.
+- **Versão maior:** muda a estrutura do que o projeto recebe.
+
 ## 24.1.0 (2026-12-25)
 
 O esforço também passa a seguir a trilha da tarefa, como a pessoa pediu na revisão do método (ponto 1). Complementa a [decisão 037](decisoes/037-modelo-pela-complexidade.md).

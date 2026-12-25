@@ -515,32 +515,36 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
     checar('novo-projeto.sh recusa argumento posicional antigo antes de criar arquivos', extra.status !== 0 && extra.stderr.includes('Uso:') && readdirSync(alvo).length === 0, extra.stderr);
     const ok = rodar(alvo);
     checar('novo-projeto.sh conclui com apenas a pasta do projeto', ok.status === 0, ok.stderr);
-    for (const arq of ['CLAUDE.md', '.github/ISSUE_TEMPLATE/tarefa.yml', '.github/ISSUE_TEMPLATE/bug.yml', '.github/pull_request_template.md', '.github/workflows/ci.yml', 'processo/scripts/nova-tarefa.sh', 'processo/scripts/remover-tarefa.sh', 'processo/DESENVOLVIMENTO.md', 'processo/memoria-do-projeto.md'])
+    for (const arq of ['CLAUDE.md', '.github/ISSUE_TEMPLATE/tarefa.yml', '.github/ISSUE_TEMPLATE/bug.yml', '.github/pull_request_template.md', '.github/workflows/ci.yml', 'processo/scripts/nova-tarefa.sh', 'processo/scripts/remover-tarefa.sh', 'processo/memoria-do-projeto.md'])
       checar(`novo-projeto.sh cria ${arq}`, existsSync(join(alvo, arq)));
+    checar('038: o gerador não cria mais o processo/DESENVOLVIMENTO.md', !existsSync(join(alvo, 'processo/DESENVOLVIMENTO.md')));
     const configIssues = join(alvo, '.github/ISSUE_TEMPLATE/config.yml');
     checar('novo-projeto.sh cria o config.yml que desliga a issue em branco', existsSync(configIssues) && /^blank_issues_enabled: false$/m.test(readFileSync(configIssues, 'utf8')));
     // Decisão 016: o processo mora em processo/; a raiz do projeto é do código
     checar('016: a raiz do projeto novo só tem .claude, .github, CLAUDE.md e processo', JSON.stringify(readdirSync(alvo).sort()) === JSON.stringify(['.claude', '.github', 'CLAUDE.md', 'processo']), readdirSync(alvo).join(','));
     const claude016 = existsSync(join(alvo, 'CLAUDE.md')) ? readFileSync(join(alvo, 'CLAUDE.md'), 'utf8') : '';
-    checar('016: o CLAUDE.md do projeto importa @processo/ e diz que a raiz é do código', claude016.includes('@processo/DESENVOLVIMENTO.md') && claude016.includes('@processo/memoria-do-projeto.md') && claude016.includes('a raiz é do código'));
+    checar('016/038: o CLAUDE.md do projeto importa só a memória e diz que a raiz é do código', !claude016.includes('DESENVOLVIMENTO') && claude016.includes('@processo/memoria-do-projeto.md') && claude016.includes('a raiz é do código'));
     const segunda = rodar(alvo);
-    checar('016: segunda execução recusa e cita processo/DESENVOLVIMENTO.md sem sobrescrever', segunda.status !== 0 && segunda.stderr.includes('processo/DESENVOLVIMENTO.md'), segunda.stderr);
-    const dev = existsSync(join(alvo, 'processo/DESENVOLVIMENTO.md')) ? readFileSync(join(alvo, 'processo/DESENVOLVIMENTO.md'), 'utf8') : '';
+    checar('016: segunda execução recusa e cita processo/telas sem sobrescrever', segunda.status !== 0 && segunda.stderr.includes('processo/telas'), segunda.stderr);
+    // Decisão 038: o que é só do projeto fica na seção Este projeto do CLAUDE.md; o resto não se copia
+    const dev = claude016;
+    const esteProjeto = (dev.split('## Este projeto')[1] || '').split('\n## ')[0];
     checar('novo-projeto.sh carimba a versão do método', dev.includes(`Versão do método: ${versao}`));
-    checar('novo-projeto.sh ensina o fluxo por impacto no documento gerado', ['## Impacto da tarefa', 'Básico', 'Padrão', 'Profundo'].every((termo) => dev.includes(termo)) && !dev.includes('Cenários aplicados'));
-    checar('novo-projeto.sh registra Agent Skills, spec e plano no projeto gerado (caminhos do Addy, sem build auto)', ['## Agent Skills', 'SPEC.md', 'tasks/plan.md', 'as issues são a lista de tarefas', 'CONSTRAINTS.md', '/agent-skills:build'].every((termo) => dev.includes(termo)) && dev.split('\n').every((l) => !l.includes('build auto') || /não|sem/.test(l)));
-    checar('026: o projeto gerado traz Quanto verificar, as áreas sensíveis e o que vale como aprovação', ['## Quanto verificar', 'Áreas sensíveis', 'O que vale como aprovação'].every((t) => dev.includes(t)));
-    checar('novo-projeto.sh registra integração por trilha e commit', ['## Integração direta', '--match-head-commit', 'autorização de publicação'].every((termo) => dev.includes(termo)));
-    checar('novo-projeto.sh: DESENVOLVIMENTO.md explica o modo Orca', dev.includes('Orca'));
-    checar('novo-projeto.sh: não cria AGENTS.md nem o cita (decisão 024)', !existsSync(join(alvo, 'AGENTS.md')) && !dev.includes('AGENTS.md'));
+    checar('038: o CLAUDE.md manda seguir a trilha do núcleo 01 sem copiar as tabelas', dev.includes('trilha de impacto') && dev.includes('núcleo 01') && !dev.includes('## Impacto da tarefa') && !dev.includes('## Quanto verificar') && !dev.includes('Cenários aplicados'));
+    checar('novo-projeto.sh registra Agent Skills, spec e plano no projeto gerado (caminhos do Addy, sem build auto)', ['Use o Agent Skills', 'SPEC.md', 'tasks/plan.md', 'as issues são a lista de tarefas', 'CONSTRAINTS.md', '/agent-skills:build'].every((termo) => dev.includes(termo)) && dev.split('\n').every((l) => !l.includes('build auto') || /não|sem/i.test(l)));
+    checar('026/038: o CLAUDE.md gerado aponta o que vale como aprovação e a política do projeto', ['O que vale como aprovação', 'processo/aprovacoes.json'].every((t) => dev.includes(t)));
+    checar('novo-projeto.sh registra integração por trilha e commit', ['Integração direta', '--match-head-commit', 'autorização'].every((termo) => dev.includes(termo)));
+    checar('novo-projeto.sh: CLAUDE.md gerado explica o modo Orca', dev.includes('Orca'));
+    checar('novo-projeto.sh: não cria AGENTS.md nem o cita fora da tabela do Addy (decisão 024)', !existsSync(join(alvo, 'AGENTS.md')) && !(dev.split('## Quando uma skill do Addy diz outra coisa')[0]).includes('AGENTS.md'));
     const linhaPapel = (texto, papel) => (texto.match(new RegExp(`^\\| ${papel} \\| ([^|]+) \\|`, 'm')) || [])[1]?.trim();
-    checar('novo-projeto.sh: o projeto usa só o Claude Code, com claude-opus-5-6', dev.includes('Ferramenta: Claude Code') && dev.includes('claude-opus-5-6') && !/codex|gpt-6|Ferramenta por papel/i.test(dev));
-    checar('novo-projeto.sh: DESENVOLVIMENTO.md tem a seção Aprovações com os seis gatilhos', dev.includes('## Aprovações') && ['o que** será construído', 'desfazer', 'usuários reais', 'dinheiro ou muita cota', 'aceita um risco', 'regras do jogo'].every((g) => (dev.split('## Aprovações')[1] || '').includes(g)));
+    checar('novo-projeto.sh: o projeto usa só o Claude Code, com claude-opus-5-6', dev.includes('Só o Claude Code') && dev.includes('claude-opus-5-6') && !/codex|gpt-6|Ferramenta por papel/i.test(dev));
+    checar('038: a seção Este projeto traz telas, comandos, ajustes de aprovação e a higiene antes do push público', ['Telas:', 'Testes:', 'Build:', 'Servidor local:', 'Ajustes de aprovação', 'nova-tarefa.sh', 'dado pessoal'].every((t) => esteProjeto.includes(t)));
+    checar('038: a seção Este projeto vem antes das regras de trabalho', dev.indexOf('## Este projeto') > 0 && dev.indexOf('## Este projeto') < dev.indexOf('## Como as sessões trabalham aqui'));
     const memProj = existsSync(join(alvo, 'processo/memoria-do-projeto.md')) ? readFileSync(join(alvo, 'processo/memoria-do-projeto.md'), 'utf8') : '';
     checar('novo-projeto.sh: memória anota agente e retrabalho por tarefa', memProj.includes('retrabalho'));
     const agentsProj = '';
     checar('novo-projeto.sh: gera instruções sem as integrações removidas', !integracoesRemovidas.test(dev) && !existsSync(join(alvo, '.claude-plugin')));
-    checar('novo-projeto.sh: cria processo/requisitos.md, processo/telas/ e a linha Telas:', existsSync(join(alvo, 'processo/requisitos.md')) && existsSync(join(alvo, 'processo/telas')) && dev.includes('Telas:'));
+    checar('novo-projeto.sh: cria processo/requisitos.md, processo/telas/ e a linha Telas: do CLAUDE.md', existsSync(join(alvo, 'processo/requisitos.md')) && existsSync(join(alvo, 'processo/telas')) && esteProjeto.includes('Telas:'));
     const alvo_codex = join(base, 'projeto-codex');
     mkdirSync(alvo_codex);
     const codex = rodar(alvo_codex, '--agente', 'codex');
@@ -549,7 +553,7 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
     const claudeProj = existsSync(join(alvo, 'CLAUDE.md')) ? readFileSync(join(alvo, 'CLAUDE.md'), 'utf8') : '';
     checar('novo-projeto.sh: CLAUDE.md gerado sem as integrações removidas', !integracoesRemovidas.test(claudeProj));
     checar('novo-projeto.sh: CLAUDE.md carimba a versão do método', claudeProj.includes(`Versão do método: ${versao}`));
-    checar('novo-projeto.sh: CLAUDE.md importa o DESENVOLVIMENTO.md e a memória', claudeProj.includes('@processo/DESENVOLVIMENTO.md') && claudeProj.includes('@processo/memoria-do-projeto.md'));
+    checar('novo-projeto.sh: CLAUDE.md importa a memória', claudeProj.includes('@processo/memoria-do-projeto.md'));
     checar('novo-projeto.sh: o projeto consulta o método pelo plugin (decisão 030)', claudeProj.includes('metodo:consultar') && dev.includes('plugin `metodo`'));
     checar('novo-projeto.sh: CLAUDE.md explica o modo Orca e a atualização do projeto', claudeProj.includes('Orca') && claudeProj.includes('/metodo:atualizar-projeto'));
     checar('novo-projeto.sh: CLAUDE.md usa só o Claude Code (--agent claude)', claudeProj.includes('--agent claude') && !/codex|Ferramenta por papel/i.test(claudeProj) && !(claudeProj.split('## Quando uma skill do Addy diz outra coisa')[0]).includes('AGENTS.md'));
@@ -558,7 +562,7 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
     mkdirSync(alvo_com_claude);
     writeFileSync(join(alvo_com_claude, 'CLAUDE.md'), 'meu claude\n');
     const com_claude = rodar(alvo_com_claude);
-    checar('novo-projeto.sh com CLAUDE.md existente conclui, avisa e não o altera', com_claude.status === 0 && com_claude.stderr.includes('CLAUDE.md') && readFileSync(join(alvo_com_claude, 'CLAUDE.md'), 'utf8') === 'meu claude\n' && existsSync(join(alvo_com_claude, 'processo/DESENVOLVIMENTO.md')), com_claude.stderr);
+    checar('novo-projeto.sh com CLAUDE.md existente conclui, avisa e não o altera', com_claude.status === 0 && com_claude.stderr.includes('CLAUDE.md') && readFileSync(join(alvo_com_claude, 'CLAUDE.md'), 'utf8') === 'meu claude\n' && com_claude.stderr.includes('Este projeto') && existsSync(join(alvo_com_claude, 'processo/memoria-do-projeto.md')), com_claude.stderr);
     const alvo_com_agents = join(base, 'projeto-com-agents');
     mkdirSync(alvo_com_agents);
     writeFileSync(join(alvo_com_agents, 'AGENTS.md'), 'meu agents\n');
@@ -590,15 +594,15 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
     } catch {
       checar('novo-projeto.sh mantém os scripts executáveis', false);
     }
-    const antes = existsSync(join(alvo, 'processo/DESENVOLVIMENTO.md')) ? readFileSync(join(alvo, 'processo/DESENVOLVIMENTO.md'), 'utf8') : '';
-    writeFileSync(join(alvo, 'processo/DESENVOLVIMENTO.md'), `${antes}\nminha edição\n`);
+    const antes = existsSync(join(alvo, 'processo/memoria-do-projeto.md')) ? readFileSync(join(alvo, 'processo/memoria-do-projeto.md'), 'utf8') : '';
+    writeFileSync(join(alvo, 'processo/memoria-do-projeto.md'), `${antes}\nminha edição\n`);
     const alvo_telas = join(base, 'projeto-com-telas');
     mkdirSync(join(alvo_telas, 'processo/telas'), { recursive: true });
     writeFileSync(join(alvo_telas, 'processo/telas/README.md'), 'minhas telas\n');
     const comTelas = rodar(alvo_telas);
     checar('novo-projeto.sh recusa processo/telas/ existente e não cria nada', comTelas.status !== 0 && readFileSync(join(alvo_telas, 'processo/telas/README.md'), 'utf8') === 'minhas telas\n' && !existsSync(join(alvo_telas, 'CLAUDE.md')));
     const de_novo = rodar(alvo);
-    checar('novo-projeto.sh não sobrescreve arquivos que já existem', de_novo.status !== 0 && readFileSync(join(alvo, 'processo/DESENVOLVIMENTO.md'), 'utf8').includes('minha edição'));
+    checar('novo-projeto.sh não sobrescreve arquivos que já existem', de_novo.status !== 0 && readFileSync(join(alvo, 'processo/memoria-do-projeto.md'), 'utf8').includes('minha edição'));
   } catch (erro) {
     checar('novo-projeto.sh: teste funcional rodou até o fim', false, String(erro).slice(0, 160));
   } finally {
@@ -700,6 +704,10 @@ checar('023: VERSION é 11.0.0 ou maior', Number(versao.split('.')[0]) >= 11, ve
 const comCodex = vivos.flatMap(([n, t]) => t.split('\n').map((l, i) => (/codex|gpt-6|Ferramenta por papel|--agente\b|revisão cruzada|AGENTS-projeto/i.test(l.replace(/decisoes\/\d{3}-[a-z0-9-]+\.md/g, '')) ? `${n}:${i + 1}` : null)).filter(Boolean));
 checar('024: nada de Codex, ferramenta por papel, --agente ou revisão cruzada fora do histórico', comCodex.length === 0, comCodex.slice(0, 6).join(', '));
 checar('024: sai o modelo de AGENTS.md do projeto', !existsSync(join(RAIZ, 'modelos/AGENTS-projeto.md')));
+// Decisão 038: o DESENVOLVIMENTO.md sai; só a atualizar-projeto o cita, para migrar projetos antigos
+const citaDev = ARQUIVOS_VIVOS.filter((f) => !f.endsWith('skills/atualizar-projeto/SKILL.md') && readFileSync(f, 'utf8').includes('DESENVOLVIMENTO.md')).map((f) => f.slice(RAIZ.length + 1));
+checar('038: nenhum arquivo ativo cita o DESENVOLVIMENTO.md, salvo a migração', citaDev.length === 0, citaDev.join(', '));
+checar('038: o núcleo 01 manda os parâmetros por projeto para a seção Este projeto do CLAUDE.md', ler('nucleo/01-fluxo-de-ponta-a-ponta.md').includes('seção "Este projeto" do `CLAUDE.md`'));
 // Revisão do ponto 1 (2026-12-25): a regra "o método é só leitura" sai do CLAUDE.md do projeto (repetia a metodo:consultar e pesava no contexto de toda sessão)
 checar('CLAUDE.md do projeto: sem a regra "o método é só leitura"', !/O método é só leitura/i.test(ler('modelos/CLAUDE-projeto.md')));
 checar('metodo:consultar: a cópia instalada continua só de leitura', ler('skills/consultar/SKILL.md').includes('nunca altere esses arquivos'));
@@ -1112,7 +1120,8 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('030: sem restos de especialistas, cópia local, Frontend e "única fonte de regras"', comRestos.length === 0, comRestos.join(', '));
   // Política: as fontes de regra do projeto passam pela pessoa
   const regras = (JSON.parse(t('modelos/aprovacoes.json') || '{}').areas_sensiveis || {}).regras || [];
-  for (const c of ['processo/DESENVOLVIMENTO.md', 'processo/referencias/**']) checar(`030: a política protege ${c}`, regras.includes(c));
+  for (const c of ['CLAUDE.md', 'processo/referencias/**']) checar(`030: a política protege ${c}`, regras.includes(c));
+  checar('038: a política não cita mais o DESENVOLVIMENTO.md', !regras.includes('DESENVOLVIMENTO'));
   // Atualização e caminho sem plugin
   checar('030: o README manda atualizar o plugin instalado', readme.includes('/plugin update metodo@metodo-de-desenvolvimento'));
   checar('030: o README diz que sem o plugin as sessões não acham o método', readme.includes('não acham o método'));
@@ -1125,12 +1134,12 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('030: referência do Architect: shipping-and-launch é do Builder e da Lead', /`shipping-and-launch` \| Builder e Lead/.test(t('modelos/referencias/architect.md')));
   checar('030: referência da Lead: code-simplification como o Builder faz', /code-simplification[^\n]*antes do PR/.test(t('modelos/referencias/lead.md')));
   checar('030: metodo:consultar mostra as decisões', t('skills/consultar/SKILL.md').includes('decisoes/'));
-  checar('030: /metodo:atualizar-projeto atualiza a versão nos dois arquivos', t('skills/atualizar-projeto/SKILL.md').includes('processo/DESENVOLVIMENTO.md'));
+  checar('038: /metodo:atualizar-projeto migra o DESENVOLVIMENTO.md antigo para a seção Este projeto e apaga o arquivo', ['processo/DESENVOLVIMENTO.md', 'Este projeto', 'apague'].every((x) => t('skills/atualizar-projeto/SKILL.md').includes(x)));
   // Segunda passada da revisão
   checar('031: o núcleo 01 diz que a Lead abre a sessão da próxima issue', t('nucleo/01-fluxo-de-ponta-a-ponta.md').includes('abre a sessão da próxima issue') && !t('nucleo/01-fluxo-de-ponta-a-ponta.md').includes('entrega a próxima tarefa à Builder'));
   checar('031: o README mostra uma sessão de Builder por issue e cita a decisão', /\| \*\*Builder\*\* \| Sessão, uma por issue/.test(readme) && readme.includes('decisoes/031-builder-por-issue-e-issues-como-lista.md'));
   checar('031: a figura da equipe mostra uma sessão por issue', t('imagens/equipe.svg').includes('Uma sessão por issue') && !t('imagens/equipe.svg').includes('uma tarefa por vez'));
-  checar('031: o DESENVOLVIMENTO.md gerado fala em uma issue por sessão', t('scripts/novo-projeto.sh').includes('uma issue por sessão') && !t('scripts/novo-projeto.sh').includes('uma tarefa por vez'));
+  checar('031: o CLAUDE.md do projeto fala em uma issue por sessão', t('modelos/CLAUDE-projeto.md').includes('para uma issue, numa sessão') && !t('modelos/CLAUDE-projeto.md').includes('uma tarefa por vez'));
   checar('030: referência do Designer: shipping-and-launch é do Builder e da Lead', /`shipping-and-launch` \| Builder e Lead/.test(t('modelos/referencias/designer.md')));
   checar('031: no Orca a branch da Builder sai do --name (builder/<N>-<slug>), exceção registrada no núcleo 05', t('nucleo/05-git-github-e-ci.md').includes('builder/<N>-<slug>'));
   // 18.0.1: o /plugin update não instala as dependências novas (testado no Claude Code 2.1.332)
@@ -1154,7 +1163,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   const lead = t('modelos/agentes/lead.md');
   checar('032: a Lead integra sozinha o que não tem impacto, mesmo fora do plano', lead.includes('fora da lista do aprovo') && lead.includes('mesmo fora do plano') && !lead.includes('Isso vale para o que está fora do plano aprovado'));
   checar('032/034: a tabela de desculpas da Lead cobre pedir aprovação do que está fora da lista', /\| "[^"]*fora da lista[^"]*" \|/.test(lead));
-  checar('032/034: o DESENVOLVIMENTO.md gerado diz o que a Lead integra sozinha', t('scripts/novo-projeto.sh').includes('fora dessa lista') && t('scripts/novo-projeto.sh').includes('integra sozinha'));
+  checar('032/034: o CLAUDE.md do projeto diz o que a Lead integra sozinha', t('modelos/CLAUDE-projeto.md').includes('fora da lista do aprovo') && t('modelos/CLAUDE-projeto.md').includes('integra sozinha'));
   const prec = (t('modelos/CLAUDE-projeto.md').split('## Quando uma skill do Addy diz outra coisa')[1] || '').split('\n## ')[0];
   checar('032/034: a tabela do CLAUDE.md do projeto resolve a aprovação humana da Definição de Pronto', /definition-of-done[^\n]*\|[^\n]*fora da lista/.test(prec));
   checar('032/034: a Definição de Pronto do núcleo 03 delega à Lead o que está fora da lista', /Definição de Pronto pede[^\n]*fora da lista/.test(t('nucleo/03-skills-e-testes.md')));
@@ -1209,7 +1218,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('033: o CLAUDE.md do projeto manda carregar pela ferramenta Skill', t('modelos/CLAUDE-projeto.md').includes('ferramenta Skill') && t('modelos/CLAUDE-projeto.md').includes('`agent-skills:<nome>`'));
   const gen = t('scripts/novo-projeto.sh');
   checar('033: o gerador copia o hook e o script do registro', gen.includes('modelos/hooks/registrar-skill.mjs|processo/hooks/registrar-skill.mjs') && gen.includes('modelos/skills-carregadas.mjs|processo/scripts/skills-carregadas.mjs'));
-  checar('033: o DESENVOLVIMENTO.md gerado explica o registro das skills', gen.includes('skills-carregadas.mjs --pr'));
+  checar('033: o CLAUDE.md do projeto explica o registro das skills', t('modelos/CLAUDE-projeto.md').includes('skills-carregadas.mjs --pr'));
   const usadas = (readme.split('### Como saber que as skills foram usadas')[1] || '').split('\n## ')[0];
   checar('033: o README explica como saber que as skills foram usadas', usadas.includes('skills-carregadas.mjs --pr') && usadas.includes('ferramenta Skill'));
   checar('033: decisão registrada', existsSync(join(RAIZ, 'decisoes/033-skills-carregadas-de-fato.md')));
@@ -1347,7 +1356,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('034: o resto inclui CI, infraestrutura e o Profundo fora da lista, com o leque completo', resto.includes('CI e infraestrutura') && resto.includes('Profundo') && resto.includes('`security-auditor`'));
   const lead = t('modelos/agentes/lead.md');
   checar('034: a Lead marca a etiqueta e cria as etiquetas que faltam', lead.includes('precisa-da-sua-aprovacao') && lead.includes('lead-integra') && lead.includes('gh label create'));
-  checar('034: o DESENVOLVIMENTO.md gerado mostra a lista e a etiqueta', t('scripts/novo-projeto.sh').includes('precisa-da-sua-aprovacao') && t('scripts/novo-projeto.sh').includes('Publicação em produção'));
+  checar('034: o CLAUDE.md do projeto mostra a lista e a etiqueta', t('modelos/CLAUDE-projeto.md').includes('precisa-da-sua-aprovacao') && /publicação em produção/i.test(t('modelos/CLAUDE-projeto.md')));
   const quem = (readme.split('## Quem aprova o quê')[1] || '').split('\n## ')[0];
   checar('034: o README mostra a lista curta e a etiqueta', ['segurança', 'pagamentos', 'dados', 'contrato da API', 'publicação em produção', '`git revert`', 'CI e infraestrutura', 'precisa-da-sua-aprovacao', 'lead-integra'].every((x) => quem.includes(x)), quem.slice(0, 200));
   checar('034: a decisão 032 aponta a 034', t('decisoes/032-lead-integra-sem-impacto.md').includes('034'));

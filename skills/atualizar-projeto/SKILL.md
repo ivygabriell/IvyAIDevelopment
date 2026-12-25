@@ -14,4 +14,4 @@ disable-model-invocation: true
    ```
 
 4. Compare cada arquivo gerado com o do projeto e mostre o diff preparado à pessoa. Os ajustes locais do projeto (CI, caminhos de `processo/aprovacoes.json`, harnesses adaptados) se preservam.
-5. Com a aprovação dela, aplique as mudanças numa branch nova, atualize a linha `Versão do método:` no `CLAUDE.md` e no `processo/DESENVOLVIMENTO.md` e abra um PR. Nunca sobrescreva sem aprovação nem trabalhe direto na `main`.
+5. Com a aprovação dela, aplique as mudanças numa branch nova, atualize a linha `Versão do método:` no `CLAUDE.md` e abra um PR. Se o projeto ainda tem o `processo/DESENVOLVIMENTO.md` (método anterior ao 25.0.0, decisão 038), leve para a seção Este projeto do `CLAUDE.md` o que é só dele: a linha `Telas:`, os comandos preenchidos e os ajustes de aprovação. Mostre à pessoa o que vai mover, apague o arquivo e tire do `CLAUDE.md` a linha `@processo/DESENVOLVIMENTO.md`, no mesmo PR. Nunca sobrescreva sem aprovação nem trabalhe direto na `main`.

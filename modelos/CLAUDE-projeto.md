@@ -12,6 +12,7 @@ O conhecimento do projeto (memória, requisitos, telas, decisões, segurança, c
 
 O que vale só aqui. A Lead preenche e mantém esta seção; as regras do método ficam no núcleo e nos harnesses, sem cópia neste arquivo.
 
+- **Publicação:** (o merge na `main` põe no ar, ou a produção sai por release; o mesmo `merge_publica` de `processo/aprovacoes.json`)
 - **Telas:** (link do arquivo no Penpot; o registro em `processo/telas/` é a fonte; "sem interface" se não houver)
 - **Comandos:**
   - Testes: (preencha)

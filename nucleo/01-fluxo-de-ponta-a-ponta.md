@@ -30,13 +30,15 @@ Classifique a natureza do pedido antes de construir. Um spike termina com uma re
 
 ## Impacto da tarefa
 
-A Lead classifica antes da implementação e registra na issue ou no PR, em uma linha, **trilha, razão, verificação e portão aplicável**. Considere o que pode mudar ou quebrar, quais usuários e sistemas podem sentir o efeito e como recuperar código, estado e dados. Analise o conjunto quando várias tarefas compõem a mesma entrega. O tamanho do diff não muda a trilha: ele só reduz o leque de revisão no Padrão (veja [Quanto verificar](#quanto-verificar)). A trilha diz quanto verificar; os [portões](#portões-de-aprovação) dizem quem aprova. As duas decisões usam a mesma lista de [áreas sensíveis](#áreas-sensíveis) ([decisão 026](../decisoes/026-matriz-de-verificacao-e-aprovacao.md)).
+A Lead classifica antes da implementação e registra na issue ou no PR, em uma linha, **trilha, razão, verificação e portão aplicável**. Considere o que pode mudar ou quebrar, quais usuários e sistemas podem sentir o efeito e como recuperar código, estado e dados. Analise o conjunto quando várias tarefas compõem a mesma entrega. O tamanho do diff não muda a trilha: ele só reduz o leque de revisão no Padrão (veja o [roteiro da tarefa](#roteiro-da-tarefa)). A trilha diz quanto verificar; os [portões](#portões-de-aprovação) dizem quem aprova. As duas decisões usam a mesma lista de [áreas sensíveis](#áreas-sensíveis) ([decisão 026](../decisoes/026-matriz-de-verificacao-e-aprovacao.md)).
 
-| Trilha | Quando usar | Como executar | Como validar |
-|---|---|---|---|
-| **Básico** | Ajuste localizado, reversível com `git revert` e dentro do que já foi aprovado. Sem mudança de comportamento combinado e sem tocar nenhuma área sensível: visual, texto, documentação, configuração local sem efeito. | Registre o objetivo e um aceite verificável. Faça direto em uma branch, com um PR. Para ajuste puramente visual, de texto ou documentação, confira a mudança antes e depois. | Evidência no ponto alterado e nos estados afetados, revisão focada da Lead e CI verde. A própria Lead pode executar e conferir em uma passagem separada. |
-| **Padrão** | Comportamento novo ou corrigido, mudança compartilhada ou contrato aditivo, com alcance conhecido, volta por `git revert` e nenhuma área sensível. | Issue com critérios, escopo e passos curtos. Use spec de mudança quando houver uma decisão de desenho que precise ser aprovada. Divida em tarefas quando houver entregas independentes ou dependências a coordenar. | TDD para comportamento, suíte do projeto e revisão independente do que mudou e pode regredir. |
-| **Profundo** | Toca uma área sensível, não se desfaz com `git revert`, atinge usuários reais ou a disponibilidade, é incidente ou vulnerabilidade plausível. Projeto novo e mudança arquitetural relevante também seguem esta trilha. | Antes da ação de risco, registre desenho ou plano proporcional, quem pode ser afetado, o pior efeito plausível e como conter ou recuperar. Para projeto novo e mudança arquitetural, siga requisitos, spec e plano das fases abaixo. | Revisão independente e especializada nos riscos relevantes. Em produção, valide em ambiente seguro quando possível, prepare a publicação e monitore o resultado. Ensaie a reversão ou confirme a recuperação disponível. A auditoria completa segue o portão da Fase 7. |
+| Trilha | Quando usar |
+|---|---|
+| **Básico** | Ajuste localizado, reversível com `git revert` e dentro do que já foi aprovado. Sem mudança de comportamento combinado e sem tocar nenhuma área sensível: visual, texto, documentação, configuração local sem efeito. |
+| **Padrão** | Comportamento novo ou corrigido, mudança compartilhada ou contrato aditivo, com alcance conhecido, volta por `git revert` e nenhuma área sensível. |
+| **Profundo** | Toca uma área sensível, não se desfaz com `git revert`, atinge usuários reais ou a disponibilidade, é incidente ou vulnerabilidade plausível. Projeto novo e mudança arquitetural relevante também seguem esta trilha. |
+
+Toda tarefa segue o mesmo [roteiro](#roteiro-da-tarefa), de 8 passos. A trilha muda só a profundidade de cada passo.
 
 ### Áreas sensíveis
 
@@ -51,20 +53,24 @@ Uma lista só, usada para classificar e para dimensionar a verificação. Tocar 
 7. **Contrato da API** que quebra quem usa.
 8. **Entrada não confiável** que chega a consulta, HTML, comando ou URL buscada pelo servidor.
 
-### Quanto verificar
+### Roteiro da tarefa
 
-A verificação cresce com o risco, não com o hábito. Cada linha diz o mínimo da trilha. Acima disso, a Lead só acrescenta com um motivo registrado.
+Toda tarefa percorre os mesmos 8 passos, na mesma ordem, em qualquer projeto ([decisão 042](../decisoes/042-roteiro-da-tarefa.md)). A trilha muda só a profundidade de cada passo. A verificação cresce com o risco, não com o hábito: cada célula diz o mínimo, e acima disso a Lead só acrescenta com um motivo registrado. A linha "Pronto quando" é a definição de pronto de cada trilha.
 
-| | Básico | Padrão | Profundo |
+| Passo | Básico | Padrão | Profundo |
 |---|---|---|---|
-| Sessões | A Lead sozinha | A Lead e uma Builder | A Lead, a Builder e os guias e as personas do risco |
-| Spec e plano | Aceite curto no PR | Issue com aceite; spec só se houver decisão de desenho a aprovar | Spec ou plano com riscos, contenção e recuperação |
-| Testes | Antes e depois do ponto alterado e CI verde | TDD do comportamento, suíte, build e metas do `CONSTRAINTS.md` | Tudo do Padrão, mais caminhos de falha, repetição e retomada, e o ensaio da recuperação em ambiente seguro |
-| Revisão | Verificação focada da Lead | `code-reviewer` e `test-engineer`. Se a mudança tem até 2 arquivos e menos de 50 linhas, só `code-reviewer` (o corte do `/agent-skills:ship` para dispensar o leque) | O leque completo: `code-reviewer`, `test-engineer` e `security-auditor`, mais `doubt-driven-development` nas decisões que não se desfazem |
-| Personas de domínio | Nenhuma | `accessibility-auditor` se muda interação, formulário ou navegação; `web-performance-auditor` se uma meta de desempenho está em risco | As do risco, sempre que ele estiver no escopo |
-| Navegador | O elemento e os estados afetados | Os estados e as larguras afetados | A matriz completa do núcleo 03 |
-| Auditoria da Cloudflare | Nunca | Nunca | Só no portão da Fase 7: primeira publicação ou mudança relevante de exposição |
-| Custo esperado | Uma sessão e nenhuma persona | Uma Builder e uma ou duas personas | Várias sessões e três ou mais personas |
+| **1. Entender** | O objetivo e um aceite verificável, no PR | A issue, com aceite, R-xx e escopo | Spec ou plano com quem pode ser afetado, o pior efeito plausível e como conter ou recuperar |
+| **2. Planejar** | Dentro de um escopo já aprovado, sem divisão em tarefas | A issue completa no plano aprovado: arquivos permitidos em glob, trilha e efeito do merge. Spec só se houver uma decisão de desenho a aprovar | Tudo do Padrão, mais a sequência, as dependências e como parar ou recuperar |
+| **3. Construir** | A Lead, direto numa branch | Uma Builder numa worktree, com o teste antes do código (TDD) | A Builder com TDD, e os guias do risco (Product, Architect) |
+| **4. Verificar** | Antes e depois no ponto alterado e CI verde. No navegador, o elemento e os estados afetados | TDD do comportamento, suíte, build e metas do `CONSTRAINTS.md`. No navegador, os estados e as larguras afetados | Tudo do Padrão, mais caminhos de falha, repetição e retomada, e o ensaio da recuperação em ambiente seguro. No navegador, a matriz completa do núcleo 03 |
+| **5. Revisar** | A Lead, numa passagem separada. Nenhuma persona | `code-reviewer` e `test-engineer`. Até 2 arquivos e menos de 50 linhas, só `code-reviewer` (o corte do `/agent-skills:ship`). Mais `accessibility-auditor` se muda interação, formulário ou navegação, e `web-performance-auditor` se uma meta de desempenho está em risco | O leque completo: `code-reviewer`, `test-engineer` e `security-auditor`, mais `doubt-driven-development` nas decisões que não se desfazem e as personas de domínio do risco |
+| **6. Integrar** | A Lead integra, pelos [critérios comuns](#critérios-comuns-de-aceite) | Automático quando o PR segue a issue aprovada ([aprovação pelo plano](#aprovação-pelo-plano)). O desvio espera o `aprovo #N` | Como no Padrão, depois do leque completo |
+| **7. Publicar** | Como o projeto publica: no merge (`merge_publica: true`) ou numa release do plano | Como no Básico | Como no Básico, com a recuperação ensaiada e o que observar combinado. A auditoria da Cloudflare só no portão da Fase 7: primeira publicação ou mudança relevante de exposição |
+| **8. Pronto quando** | O aceite foi conferido, o CI está verde e a tarefa está no resumo do marco | Também: o teste novo passa, a suíte está verde e a revisão não deixou achado Critical ou Required | Também: a recuperação foi conferida e o que observar depois de publicar está combinado |
+
+**Custo esperado:** no Básico, uma sessão e nenhuma persona. No Padrão, uma Builder e uma ou duas personas. No Profundo, várias sessões e três ou mais personas.
+
+**Como o projeto publica.** No começo do projeto, a Lead pergunta à pessoa se o merge na `main` publica (a hospedagem põe no ar cada merge) ou se a produção sai por uma release, uma tag `vX.Y.Z` feita como issue do plano. A resposta vai para `merge_publica`, no `processo/aprovacoes.json`, e para a seção Este projeto do `CLAUDE.md`. Integrar na `main` e publicar são passos diferentes: integrar junta o código à versão principal, e publicar põe essa versão no ar para quem usa.
 
 ### O que não se gasta
 

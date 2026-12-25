@@ -750,15 +750,25 @@ checar('agentes/lead: não pré-carrega using-agent-skills', lead.includes('usin
 const impacto026 = (fluxo.split('## Impacto da tarefa')[1] || '').split('\n## ')[0];
 const portoes026 = (fluxo.split('## Portões de aprovação')[1] || '');
 checar('026: lista única de áreas sensíveis no núcleo 01', impacto026.includes('### Áreas sensíveis') && ['Autenticação', 'Pagamentos', 'Dados pessoais', 'Migração', 'Segredos', 'publicação', 'Contrato da API', 'Entrada não confiável'].every((t) => impacto026.includes(t)));
-checar('026: tabela "Quanto verificar" por trilha (sessões, testes, revisão, personas, navegador, auditoria, custo)', impacto026.includes('### Quanto verificar') && ['| Sessões |', '| Testes |', '| Revisão |', '| Personas de domínio |', '| Navegador |', '| Auditoria da Cloudflare |', '| Custo esperado |'].every((t) => impacto026.includes(t)));
+// Decisão 042: o roteiro da tarefa substitui a tabela "Quanto verificar" e as colunas de execução e validação das trilhas
+const roteiro042 = (impacto026.split('### Roteiro da tarefa')[1] || '').split('\n### ')[0];
+const PASSOS042 = ['1. Entender', '2. Planejar', '3. Construir', '4. Verificar', '5. Revisar', '6. Integrar', '7. Publicar', '8. Pronto quando'];
+checar('042: o roteiro da tarefa tem os 8 passos, na ordem, com uma coluna por trilha', roteiro042.includes('| Passo | Básico | Padrão | Profundo |') && PASSOS042.every((p) => roteiro042.includes(`| **${p}** |`)) && PASSOS042.every((p, i) => i === 0 || roteiro042.indexOf(`**${p}**`) > roteiro042.indexOf(`**${PASSOS042[i - 1]}**`)));
+checar('042: o roteiro guarda o que a tabela antiga dizia (personas de domínio, navegador, auditoria, custo)', ['`accessibility-auditor`', '`web-performance-auditor`', 'matriz completa do núcleo 03', 'auditoria da Cloudflare', 'Custo esperado', '`doubt-driven-development`', 'decisão 042'].every((t) => roteiro042.includes(t)));
+checar('042: "Pronto quando" é a definição de pronto de cada trilha', /definição de pronto/i.test(roteiro042));
+checar('042: a tabela das trilhas só diz quando usar cada uma', impacto026.includes('| Trilha | Quando usar |') && !impacto026.includes('| Como executar |') && !impacto026.includes('### Quanto verificar'));
+checar('042: o roteiro diz como o projeto publica (o merge publica ou a release)', roteiro042.includes('merge_publica') && /release/.test(roteiro042));
+checar('042: a Lead pergunta no começo do projeto como ele publica', lead.includes('merge_publica') && /como o projeto publica/i.test(lead));
+checar('042: as referências antigas a "Quanto verificar" saíram dos arquivos ativos', !vivos.some(([n, t]) => !n.startsWith('decisoes/') && n !== 'CHANGELOG.md' && /Quanto verificar|#quanto-verificar/.test(t)), vivos.filter(([n, t]) => !n.startsWith('decisoes/') && n !== 'CHANGELOG.md' && /Quanto verificar|#quanto-verificar/.test(t)).map(([n]) => n).join(', '));
+checar('042: decisão registrada e VERSION 29.0.0 ou maior', existsSync(join(RAIZ, 'decisoes/042-roteiro-da-tarefa.md')) && Number(versao.split('.')[0]) >= 29, versao);
 checar('026: o corte do /agent-skills:ship (até 2 arquivos e menos de 50 linhas) reduz o leque no Padrão', impacto026.includes('2 arquivos') && impacto026.includes('50 linhas'));
 checar('026: lista do que não se gasta em cada trilha', impacto026.includes('### O que não se gasta'));
 checar('026/034: a autorização da integração direta aponta para a lista do aprovo', ((fluxo.split('## Integração direta')[1] || '').split('## Fase 7')[0]).includes('#o-que-pede-o-aprovo-da-pessoa'));
 checar('026: o que vale como aprovação da pessoa (e o que não vale)', portoes026.includes('### O que vale como aprovação') && portoes026.includes('mesma conta') && portoes026.includes('parece bom'));
 const rotuloMenor = vivos.filter(([, t]) => /achados? menores|achado crítico ou alto/i.test(t)).map(([n]) => n);
 checar('026: sem os rótulos antigos de achado (menores, crítico ou alto)', rotuloMenor.length === 0, rotuloMenor.join(', '));
-checar('026: a Lead usa a tabela Quanto verificar e as áreas sensíveis', lead.includes('Quanto verificar') && lead.includes('áreas sensíveis'));
-checar('026: o núcleo 03 dimensiona os testes pela tabela Quanto verificar', testes023.includes('Quanto verificar'));
+checar('026/042: a Lead usa o roteiro da tarefa e as áreas sensíveis', lead.includes('roteiro da tarefa') && lead.includes('áreas sensíveis'));
+checar('026/042: o núcleo 03 dimensiona os testes pelo roteiro da tarefa', testes023.includes('#roteiro-da-tarefa'));
 checar('026: VERSION é 14.0.0 ou maior', Number(versao.split('.')[0]) >= 14, versao);
 
 // Decisão 027: a política de integração vale sempre (arquivo de política, CI e hooks do Claude Code)

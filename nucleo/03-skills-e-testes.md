@@ -10,7 +10,7 @@ Uma skill só vale quando é carregada. Citar o nome no harness não basta: o ag
 
 - **As skills fixas do papel.** Cada harness tem uma linha **Carregue sempre:**.
 - **As skills dos cenários.** O PR declara `Papel:` e, no trabalho da Builder e da Lead, `Cenários:`, com os nomes do mapa de cenários do harness da Builder. Cada cenário exige as skills da sua linha.
-- **As personas da trilha.** São as da tabela [Quanto verificar](01-fluxo-de-ponta-a-ponta.md#quanto-verificar):
+- **As personas da trilha.** São as do passo 5 do [roteiro da tarefa](01-fluxo-de-ponta-a-ponta.md#roteiro-da-tarefa):
   - no Básico, nenhuma;
   - no Padrão, `code-reviewer`, e também `test-engineer` acima do corte de 2 arquivos e 50 linhas;
   - no Profundo, as duas e `security-auditor`.
@@ -71,7 +71,7 @@ A prática é a de `test-driven-development`: o teste falha pelo motivo certo, o
 - **Micro** verifica o menor ponto alterado. Use TDD quando mudar comportamento ou corrigir bug. Num ajuste Básico só visual, de texto ou de documentação, verifique o antes e o depois.
 - **Macro** verifica regressões pela suíte, pelo build, pela checagem de tipos e pela exploração do que o ajuste pode afetar.
 
-Quanto testar e quantas revisões chamar em cada trilha está na tabela [Quanto verificar](01-fluxo-de-ponta-a-ponta.md#quanto-verificar) do núcleo 01, junto com o que não se gasta no Básico e no Padrão.
+Quanto testar e quantas revisões chamar em cada trilha está no [roteiro da tarefa](01-fluxo-de-ponta-a-ponta.md#roteiro-da-tarefa) do núcleo 01 (passos 4 e 5), junto com o que não se gasta no Básico e no Padrão.
 
 Bug segue `debugging-and-error-recovery`: reproduzir, localizar, reduzir, corrigir e proteger com o teste que falhava antes. Código difícil de ler, mas correto, passa por `code-simplification`, sem mudar o comportamento.
 

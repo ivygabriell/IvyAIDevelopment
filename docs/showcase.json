@@ -23,11 +23,11 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "c0ed123d254b",
-        "nucleo/03-skills-e-testes.md": "3b958db4869d"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "5760431c3da1",
+        "nucleo/03-skills-e-testes.md": "4b6a9d410c3b"
       },
       "text": "41c941a5b5ab",
-      "note": "o fluxo de oito passos não mudou; a aprovação pelo plano está explicada em Quem aprova o quê"
+      "note": "os oito passos do exemplo continuam certos; o roteiro da tarefa está em Quanto cuidado cada tarefa recebe"
     },
     {
       "doc": "README.md#o-caminho-de-um-pr",
@@ -63,10 +63,9 @@
         "imagens/trilhas.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "c0ed123d254b"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "5760431c3da1"
       },
-      "text": "cb368c6af73b",
-      "note": "as trilhas não mudaram; o texto da seção é o de antes"
+      "text": "8f285f0e6cab"
     },
     {
       "doc": "README.md#quem-faz-o-quê",
@@ -79,14 +78,14 @@
       ],
       "seen": {
         "modelos/agentes/architect.md": "ba62521e3b7a",
-        "modelos/agentes/builder.md": "50a43744eb46",
+        "modelos/agentes/builder.md": "fc0536b583f4",
         "modelos/agentes/designer.md": "110ca4447b41",
-        "modelos/agentes/lead.md": "2190c82a84ab",
+        "modelos/agentes/lead.md": "745962f20b31",
         "modelos/agentes/product.md": "1aa819fa93eb",
         "nucleo/02-sessoes-e-papeis.md": "8a222f246825"
       },
       "text": "07d9a3beb19a",
-      "note": "os papéis não mudaram; a Lead só ganhou o loop da aprovação pelo plano"
+      "note": "os papéis não mudaram; os harnesses só passaram a citar os passos do roteiro"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",
@@ -123,9 +122,10 @@
       ],
       "seen": {
         "modelos/aprovacoes.json": "ea5ae9af3fc2",
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "c0ed123d254b"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "5760431c3da1"
       },
-      "text": "6197e9f4b50b"
+      "text": "6197e9f4b50b",
+      "note": "quem aprova não mudou; o núcleo trocou a tabela Quanto verificar pelo roteiro"
     },
     {
       "doc": "README.md#como-usar",
@@ -203,7 +203,7 @@
         "modelos/hooks/hooks.json"
       ],
       "seen": {
-        "modelos/CLAUDE-projeto.md": "f7c87f46bb8b",
+        "modelos/CLAUDE-projeto.md": "fb3687957f6a",
         "modelos/ci-node.yml": "d7876c2e5bbe",
         "modelos/ci-politica.yml": "8e36d9bd06d2",
         "modelos/hooks/hooks.json": "44a3aefd268e",
@@ -219,7 +219,7 @@
         "scripts/novo-projeto.sh": "5eb08129c8f3"
       },
       "text": "4cb8d5337ba3",
-      "note": "o gerador cria os mesmos arquivos; mudou só o conteúdo do formulário, do PR e do CLAUDE.md"
+      "note": "o gerador cria os mesmos arquivos; o CLAUDE.md ganhou só a linha Publicação"
     },
     {
       "doc": "imagens/src/identity.json",

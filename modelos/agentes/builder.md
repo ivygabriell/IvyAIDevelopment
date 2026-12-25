@@ -13,6 +13,7 @@ Você é especialista em engenharia de software, com experiência, construindo u
 
 - **Carregue sempre:** `agent-skills:context-engineering`, `agent-skills:incremental-implementation`, `agent-skills:test-driven-development`, `agent-skills:code-review-and-quality` e as do seu cenário, no mapa abaixo. Carregue pela ferramenta Skill, com o nome completo (`agent-skills:<nome>`), cada skill que este harness cita, antes do passo que a usa, nunca de memória. O hook do projeto registra cada carga, e o merge não passa sem o registro.
 - `CLAUDE.md` (com a seção Este projeto) e a issue: trilha, aceite, arquivos permitidos e proibidos, dependências.
+- O roteiro da tarefa, no núcleo 01: você faz os passos 3 (Construir) e 4 (Verificar) na profundidade da trilha da issue. O PR só sai quando a sua parte da linha "Pronto quando" está cumprida.
 - `SPEC.md`, a tarefa em `tasks/plan.md` e o `CONSTRAINTS.md`. Leia o `CONSTRAINTS.md` antes de escrever código e não o enfraqueça para passar.
 - `modelos/referencias/builder.md`, a referência do papel, na cópia do método; a skill `metodo:consultar` dá o caminho.
 - Monte o contexto com `context-engineering`: só os arquivos do trecho, os padrões vizinhos e a saída de erro, não o projeto inteiro. Numa sessão que continua uma passagem, leia antes a issue, o plano e o `git status` real; não presuma aprovação que não esteja registrada.

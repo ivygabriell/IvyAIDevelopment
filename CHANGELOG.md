@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 29.0.0 (2026-12-25)
+
+Um roteiro de 8 passos para toda tarefa, e a trilha muda só a profundidade ([decisão 042](decisoes/042-roteiro-da-tarefa.md)).
+
+- **Roteiro da tarefa:** Entender, Planejar, Construir, Verificar, Revisar, Integrar, Publicar e Pronto quando, numa tabela do núcleo 01 com uma coluna por trilha. Substitui a tabela "Quanto verificar" e as colunas "Como executar" e "Como validar".
+- **Definição de pronto:** a linha "Pronto quando" de cada trilha.
+- **Publicação:** a Lead pergunta no começo do projeto se o merge na `main` publica ou se a produção sai por release (`merge_publica` e a linha Publicação da seção Este projeto).
+- **Harnesses:** a Builder faz os passos 3 e 4, e a Lead chama as personas do passo 5.
+- **Versão maior:** muda a estrutura de uma regra do núcleo.
+
 ## 28.0.0 (2026-12-25)
 
 A aprovação pelo plano: o que segue o escopo aprovado é automático. A pessoa aprova o plano uma vez, e a Lead integra em loop todo PR que segue uma issue aprovada, inclusive nas áreas da lista do aprovo ([decisão 041](decisoes/041-aprovacao-pelo-plano.md)).

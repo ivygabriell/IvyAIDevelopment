@@ -23,10 +23,11 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "f74547d05cb2",
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "b3d6255d0373",
         "nucleo/03-skills-e-testes.md": "7abd76faf2df"
       },
-      "text": "41c941a5b5ab"
+      "text": "41c941a5b5ab",
+      "note": "só trocou o link da decisão citada nos portões; o README continua certo"
     },
     {
       "doc": "README.md#o-caminho-de-um-pr",
@@ -62,10 +63,10 @@
         "imagens/trilhas.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "f74547d05cb2"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "b3d6255d0373"
       },
       "text": "cb368c6af73b",
-      "note": "a mudança no núcleo 01 é a regra da auditoria na Fase 7, que esta seção não descreve"
+      "note": "só trocou o link da decisão citada nos portões; o README continua certo"
     },
     {
       "doc": "README.md#quem-faz-o-quê",
@@ -121,10 +122,10 @@
       ],
       "seen": {
         "modelos/aprovacoes.json": "a617cc23e2ee",
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "f74547d05cb2"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "b3d6255d0373"
       },
       "text": "ce42939fc7bf",
-      "note": "a mudança no núcleo 01 é a regra da auditoria na Fase 7, que esta seção não descreve"
+      "note": "só trocou o link da decisão citada nos portões; o README continua certo"
     },
     {
       "doc": "README.md#como-usar",

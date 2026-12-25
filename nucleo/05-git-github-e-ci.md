@@ -56,7 +56,7 @@ Para outras stacks, troque os passos (o resto fica igual):
 
 Ative **depois** do primeiro CI verde (o check precisa existir para ser exigido). Exige PR, o check verde e a branch em dia; bloqueia push forçado e exclusão; deixa o administrador contornar numa emergência.
 
-**Disponibilidade:** a proteção depende do plano. Num repositório **privado** de uma conta gratuita, o GitHub recusa o comando abaixo com HTTP 403 (*"Upgrade to GitHub Pro or make this repository public to enable this feature."*). Confira a visibilidade antes (`gh repo view --json visibility`). Se a proteção não estiver disponível, a pessoa escolhe entre plano pago, repositório público ou seguir sem proteção; no último caso, registre no `CLAUDE.md` ou no `processo/DESENVOLVIMENTO.md` que a regra "nunca commit direto na `main`" vale só pela disciplina das sessões.
+**Disponibilidade:** a proteção depende do plano. Num repositório **privado** de uma conta gratuita, o GitHub recusa o comando abaixo com HTTP 403 (*"Upgrade to GitHub Pro or make this repository public to enable this feature."*). Confira a visibilidade antes (`gh repo view --json visibility`). Se a proteção não estiver disponível, a pessoa escolhe entre plano pago, repositório público ou seguir sem proteção; no último caso, registre na seção Este projeto do `CLAUDE.md` que a regra "nunca commit direto na `main`" vale só pela disciplina das sessões.
 
 ```bash
 cat > protecao.json <<'EOF'
@@ -93,7 +93,7 @@ SPEC.md  SPEC-<mudança>.md        (a spec, pelo spec-driven-development)
 CONSTRAINTS.md                    (as metas de qualidade, pelo constraint-driven-development)
 tasks/                            (plan.md, pelo planning-and-task-breakdown; as tarefas são issues)
 .github/                          (CI, formulários de issue e modelo de PR)
-processo/                         (DESENVOLVIMENTO.md, memoria-do-projeto.md, requisitos.md, contrato-api.md, seguranca.md, decisoes/, telas/, agentes/, referencias/, scripts/...)
+processo/                         (memoria-do-projeto.md, requisitos.md, contrato-api.md, seguranca.md, decisoes/, telas/, agentes/, referencias/, scripts/...)
 src/ ...                          (o código)
 ```
 

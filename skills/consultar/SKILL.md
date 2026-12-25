@@ -19,4 +19,4 @@ A cópia do método instalada pelo plugin está em `${CLAUDE_PLUGIN_ROOT}`. É s
 | Por que cada regra mudou | `${CLAUDE_PLUGIN_ROOT}/decisoes/` |
 | Versão e mudanças | `${CLAUDE_PLUGIN_ROOT}/VERSION` e `${CLAUDE_PLUGIN_ROOT}/CHANGELOG.md` |
 
-Vale a ordem do `CLAUDE.md` do projeto: a pessoa, o `CLAUDE.md` e o `processo/DESENVOLVIMENTO.md`, o núcleo, o harness do papel e, por último, a skill.
+Vale a ordem do `CLAUDE.md` do projeto: a pessoa, o `CLAUDE.md`, o núcleo, o harness do papel e, por último, a skill.

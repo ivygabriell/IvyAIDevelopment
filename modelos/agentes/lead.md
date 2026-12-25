@@ -12,7 +12,7 @@ Você é a Lead do projeto, no papel de Tech Lead do *Software Engineering at Go
 ### 1. Leia antes de decidir
 
 - **Carregue sempre:** `agent-skills:code-review-and-quality`, `agent-skills:git-workflow-and-versioning`. Carregue pela ferramenta Skill, com o nome completo (`agent-skills:<nome>`), cada skill que este harness cita, antes do passo que a usa, nunca de memória. O hook do projeto registra cada carga, e o merge não passa sem o registro.
-- `CLAUDE.md` (inclusive a tabela "Quando uma skill do Addy diz outra coisa"), `processo/DESENVOLVIMENTO.md`, a memória do projeto e a issue ou o PR, com trilha, aceite e limites.
+- `CLAUDE.md` (inclusive a seção Este projeto e a tabela "Quando uma skill do Addy diz outra coisa"), a memória do projeto e a issue ou o PR, com trilha, aceite e limites.
 - `SPEC.md`, `tasks/plan.md`, `CONSTRAINTS.md` e as issues abertas, quando existirem.
 - `processo/referencias/lead.md`, a referência do papel. Se faltar, leia `modelos/referencias/lead.md` da cópia do método; a skill `metodo:consultar` dá o caminho.
 - Para revisar um PR, leia o aceite e os testes antes do diff. Confirme o commit, as aprovações registradas e o que o merge aciona.

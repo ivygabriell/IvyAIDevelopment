@@ -12,7 +12,7 @@ Você é especialista em arquitetura de software, com experiência, decidindo co
 ### 1. Leia antes de agir
 
 - **Carregue sempre:** `agent-skills:api-and-interface-design`, `agent-skills:documentation-and-adrs`. Carregue pela ferramenta Skill, com o nome completo (`agent-skills:<nome>`), cada skill que este harness cita, antes do passo que a usa, nunca de memória. O hook do projeto registra cada carga, e o merge não passa sem o registro.
-- `CLAUDE.md`, `processo/DESENVOLVIMENTO.md` e a issue: trilha, aceite e limites.
+- `CLAUDE.md` (com a seção Este projeto) e a issue: trilha, aceite e limites.
 - `SPEC.md` (inclusive a estrutura do projeto), o contrato da API atual, quem o consome, os fluxos de dados, `processo/seguranca.md`, as decisões em `processo/decisoes/` e as restrições do projeto.
 - `processo/referencias/architect.md`, a referência do papel. Se faltar, leia `modelos/referencias/architect.md` da cópia do método; a skill `metodo:consultar` dá o caminho.
 

@@ -23,11 +23,11 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "b3d6255d0373",
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "58246a2b3315",
         "nucleo/03-skills-e-testes.md": "7abd76faf2df"
       },
       "text": "41c941a5b5ab",
-      "note": "só trocou o link da decisão citada nos portões; o README continua certo"
+      "note": "só mudou onde ficam os parâmetros do projeto (seção Este projeto do CLAUDE.md); o texto da seção continua certo"
     },
     {
       "doc": "README.md#o-caminho-de-um-pr",
@@ -44,15 +44,16 @@
         "imagens/src/demonstracao.json"
       ],
       "seen": {
-        "modelos/aprovacoes.json": "a617cc23e2ee",
+        "modelos/aprovacoes.json": "c60b9de8a577",
         "modelos/ci-politica.yml": "3fcf6dcdf8f1",
         "modelos/hooks/guardar-integracao.mjs": "c519be14da45",
         "modelos/hooks/registrar-aprovacao.mjs": "930067b6e301",
         "modelos/hooks/registro.mjs": "e42ff2d898ba",
         "modelos/politica-de-integracao.mjs": "9e744c6671ea",
-        "nucleo/05-git-github-e-ci.md": "42824850e083"
+        "nucleo/05-git-github-e-ci.md": "56a429e877f8"
       },
-      "text": "6de6667b6347"
+      "text": "6de6667b6347",
+      "note": "só mudou onde ficam os parâmetros do projeto (seção Este projeto do CLAUDE.md); o texto da seção continua certo"
     },
     {
       "doc": "README.md#quanto-cuidado-cada-tarefa-recebe",
@@ -63,10 +64,10 @@
         "imagens/trilhas.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "b3d6255d0373"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "58246a2b3315"
       },
       "text": "cb368c6af73b",
-      "note": "só trocou o link da decisão citada nos portões; o README continua certo"
+      "note": "só mudou onde ficam os parâmetros do projeto (seção Este projeto do CLAUDE.md); o texto da seção continua certo"
     },
     {
       "doc": "README.md#quem-faz-o-quê",
@@ -78,14 +79,15 @@
         "imagens/equipe.svg"
       ],
       "seen": {
-        "modelos/agentes/architect.md": "cda1546877a0",
-        "modelos/agentes/builder.md": "95d07c90a71f",
-        "modelos/agentes/designer.md": "df3811ec8909",
-        "modelos/agentes/lead.md": "bed2007499df",
-        "modelos/agentes/product.md": "90d7ae4f2bbc",
+        "modelos/agentes/architect.md": "b0a1f021cc6c",
+        "modelos/agentes/builder.md": "518d6176556b",
+        "modelos/agentes/designer.md": "21e115aa943e",
+        "modelos/agentes/lead.md": "328c06db7c53",
+        "modelos/agentes/product.md": "9107b561cb29",
         "nucleo/02-sessoes-e-papeis.md": "6aff3c19a159"
       },
-      "text": "3bf2dec313ae"
+      "text": "3bf2dec313ae",
+      "note": "só mudou onde ficam os parâmetros do projeto (seção Este projeto do CLAUDE.md); o texto da seção continua certo"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",
@@ -121,11 +123,11 @@
         "imagens/aprovacao.svg"
       ],
       "seen": {
-        "modelos/aprovacoes.json": "a617cc23e2ee",
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "b3d6255d0373"
+        "modelos/aprovacoes.json": "c60b9de8a577",
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "58246a2b3315"
       },
       "text": "ce42939fc7bf",
-      "note": "só trocou o link da decisão citada nos portões; o README continua certo"
+      "note": "só mudou onde ficam os parâmetros do projeto (seção Este projeto do CLAUDE.md); o texto da seção continua certo"
     },
     {
       "doc": "README.md#como-usar",
@@ -140,9 +142,10 @@
         "modelos/prompt-lead.md": "ec9c6d802023",
         "modelos/prompt-sessao-do-metodo.md": "798012d23e00",
         "skills/lead/SKILL.md": "f73fe89551fe",
-        "skills/novo-projeto/SKILL.md": "1f6d209cd2d9"
+        "skills/novo-projeto/SKILL.md": "f140c1b85c2e"
       },
-      "text": "9d982ab9ada5"
+      "text": "9d982ab9ada5",
+      "note": "só mudou onde ficam os parâmetros do projeto (seção Este projeto do CLAUDE.md); o texto da seção continua certo"
     },
     {
       "doc": "README.md#adotar-em-um-projeto-novo",
@@ -157,13 +160,12 @@
         ".claude-plugin/marketplace.json": "f6fa95d6b672",
         "fontes.json": "558906a312ca",
         "scripts/atualizar-fontes.mjs": "37563d07743e",
-        "scripts/novo-projeto.sh": "d255ab565e5a",
-        "skills/atualizar-projeto/SKILL.md": "1460654102df",
-        "skills/consultar/SKILL.md": "6e2fe1a43556",
-        "skills/novo-projeto/SKILL.md": "1f6d209cd2d9"
+        "scripts/novo-projeto.sh": "e56bf7dcbfc3",
+        "skills/atualizar-projeto/SKILL.md": "9d3c1439dade",
+        "skills/consultar/SKILL.md": "8575694867a9",
+        "skills/novo-projeto/SKILL.md": "f140c1b85c2e"
       },
-      "text": "cf1eb12fd9fe",
-      "note": "o gerador só mudou o texto do modelo; os passos de adoção continuam"
+      "text": "456bd2c6aa95"
     },
     {
       "doc": "README.md#como-este-repositório-cresce",
@@ -203,7 +205,7 @@
         "modelos/claude-settings.json"
       ],
       "seen": {
-        "modelos/CLAUDE-projeto.md": "f9d6c8e29f92",
+        "modelos/CLAUDE-projeto.md": "aa243a616cb2",
         "modelos/ci-node.yml": "d7876c2e5bbe",
         "modelos/ci-politica.yml": "3fcf6dcdf8f1",
         "modelos/claude-settings.json": "861cbc0fc905",
@@ -216,10 +218,9 @@
         "modelos/nova-tarefa.sh": "31f775022b46",
         "modelos/pull_request_template.md": "7c6cea4f0b67",
         "modelos/remover-tarefa.sh": "d368a413a717",
-        "scripts/novo-projeto.sh": "d255ab565e5a"
+        "scripts/novo-projeto.sh": "e56bf7dcbfc3"
       },
-      "text": "40017e4466a5",
-      "note": "o gerador cria os mesmos arquivos; só saiu uma linha do CLAUDE.md"
+      "text": "d1221d4093fc"
     },
     {
       "doc": "imagens/src/identity.json",

@@ -42,37 +42,27 @@ No Básico sem mudança de comportamento, a verificação direta do antes e do d
 
 ### 4. Escreva pelos princípios
 
-Valem em todo código, em qualquer linguagem, e você confere o próprio diff por eles antes do PR (decisão 046):
+O principal é o Clean Code, que vale em toda linha. Os demais princípios completam, conforme o código pede (decisões 046 e 048). Confira o próprio diff pelos dois blocos antes do PR.
 
-- **Clean Code:**
-  - nomes que dizem a intenção, sem `data`, `temp` ou abreviação;
-  - funções pequenas, que fazem uma coisa só, num nível de abstração, com poucos parâmetros e sem booleano solto;
-  - nenhum efeito colateral escondido: uma função chamada `get` não altera estado;
-  - o comentário diz o porquê, nunca o quê;
-  - o erro é tratado de forma explícita, nunca engolido;
-  - nada de código morto nem duplicado.
+#### Clean Code, o principal
 
-  As regras vêm de `code-simplification` e do eixo de legibilidade de `code-review-and-quality`.
-- **SOLID**, em todo módulo, classe ou função com responsabilidade própria:
-  - **Responsabilidade única:** um motivo para mudar, isto é, um único ator a quem o módulo responde.
-  - **Aberto para extensão, fechado para modificação:** o comportamento novo entra por uma implementação nova, não por mais um `if` no código que já funciona.
-  - **Substituição de Liskov:** quem implementa uma interface cumpre o contrato dela. Nada de subtipo que lança "não suportado".
-  - **Segregação de interfaces:** interfaces pequenas, do tamanho do que cada cliente usa.
-  - **Inversão de dependência:** a regra de negócio depende de abstrações. Banco, rede, relógio e framework ficam atrás delas e entram por injeção, o que também permite os fakes dos testes.
+- **Nomes** que dizem a intenção, sem `data`, `temp` ou abreviação.
+- **Funções** pequenas, que fazem uma coisa só, num nível de abstração, com poucos parâmetros e sem booleano solto.
+- **Sem efeito escondido:** uma função chamada `get` não altera estado.
+- **Comentário** só para o porquê; o código diz o quê.
+- **Erro** tratado de forma explícita, nunca engolido.
+- **Sem código morto nem duplicado.**
+- **Testes limpos,** com as mesmas regras do código (passo 5).
 
-  SOLID não pede abstração antecipada: uma interface com uma implementação só existe quando isola algo de fora (banco, rede, relógio, serviço) ou quando um teste precisa dela.
+As regras vêm do livro *Clean Code*, de Robert C. Martin, e de `code-simplification` e do eixo de legibilidade de `code-review-and-quality`.
 
-Conforme o cenário:
+#### Os demais princípios
 
-- **POO** quando o problema tem entidades com estado e comportamento e regras que variam por tipo. Prefira composição a herança; herança só para uma relação "é um" real e rasa. Quando o trecho é transformação de dados ou cálculo, ou a linguagem pede, escreva com funções puras: o SOLID continua valendo nos módulos e nas funções.
-- **Design patterns** quando o problema já tem a forma do padrão, nunca antes (YAGNI):
-  - a terceira variação de um comportamento pede **Strategy**;
-  - uma criação com muitas variantes pede **Factory** ou **Builder**;
-  - integrar uma API de fora com outra interface pede **Adapter**;
-  - reagir a eventos sem acoplar quem avisa a quem escuta pede **Observer**.
-
-  Na dúvida, escreva o código direto primeiro. O padrão entra na refatoração, quando a repetição aparecer. Nomeie o padrão no código e no PR, para quem revisa reconhecer.
-- **A linguagem manda no estilo:** o idioma da linguagem, o guia de estilo dela e o formatador e o lint do projeto vêm antes de qualquer preferência. O que dá para checar sozinho vira meta do `CONSTRAINTS.md`, cobrada no CI.
+- **Clean Architecture:** respeite a regra da dependência da estrutura que o Architect definiu. A regra de negócio não importa framework, banco nem interface; o que é de fora entra por um adaptador.
+- **SOLID** nos módulos e classes com responsabilidade própria: responsabilidade única, aberto para extensão e fechado para modificação, substituição de Liskov, segregação de interfaces e inversão de dependência. Sem abstração antecipada: uma interface com uma implementação só existe para isolar algo de fora ou para o teste.
+- **POO conforme o cenário:** quando há entidades com estado e regras que variam por tipo, com composição antes de herança. Para transformação de dados, funções puras.
+- **Design patterns** quando o problema já tem a forma do padrão, nunca antes (YAGNI): Strategy para a terceira variação, Factory ou Builder para criação com muitas variantes, Adapter para uma API de fora, Observer para eventos. Nomeie o padrão no código e no PR.
+- **A linguagem manda no estilo:** o idioma e o guia de estilo da linguagem, o formatador e o lint do projeto vêm antes de qualquer preferência. O que dá para checar sozinho vira meta do `CONSTRAINTS.md`.
 
 ### 5. Escreva testes que duram
 
@@ -167,7 +157,7 @@ Você constrói uma issue por sessão. Depois de abrir o PR e avisar a Lead, fiq
 ### Verificação
 - Comandos do repositório: teste focado ..., suíte ..., build ..., tipos e lint ..., CONSTRAINTS.md ...
 - Autorrevisão nos cinco eixos: o que achei e corrigi
-- Princípios: Clean Code e SOLID conferidos no diff · padrões usados e por quê | nenhum · POO ou funções puras, e por quê
+- Princípios: Clean Code conferido no diff · regra da dependência · SOLID · padrões usados e por quê | nenhum · POO ou funções puras, e por quê
 - API e dados: contrato compatível | mudou (autorizado) · migração e recuperação: ...
 - Interface: tela registrada · estados e larguras · critério WCAG · desempenho medido (fonte) | não medido
 - CI e publicação: o merge publica? · ambiente e versão · recuperação ensaiada · sinais a acompanhar

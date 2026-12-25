@@ -46,13 +46,20 @@ No projeto novo e na mudança arquitetural, antes do estilo e do contrato (decis
 
 ### 4. Escolha o estilo e a stack
 
-**Cada projeto decide** o estilo de arquitetura e a stack. Compare duas ou três opções contra os requisitos não funcionais e a estimativa, escolha a mais simples que atende e registre num ADR, com o motivo e quando revisitar (o sinal que faria mudar de estilo). A escolha passa pelo portão da pessoa, junto da spec.
+**A base é a Clean Architecture,** em todo projeto e em qualquer estilo (decisão 048). O código se organiza em círculos, e a **regra da dependência** diz que as dependências só apontam para dentro:
+
+1. **Entidades:** as regras de negócio do domínio, que não mudam quando muda a tela ou o banco.
+2. **Casos de uso:** o que o sistema faz para quem usa, orquestrando as entidades.
+3. **Adaptadores de interface:** controladores, apresentadores e repositórios, que convertem dados entre os casos de uso e o mundo de fora.
+4. **Frameworks e drivers:** web, banco, filas, serviços externos e a própria interface, sempre na borda.
+
+Nada de dentro conhece o que está fora: o caso de uso define a porta, e o adaptador de fora a implementa. A arquitetura hexagonal e a em camadas são formas da mesma ideia. A profundidade segue o domínio: num cadastro fino, os casos de uso são finos, mas a regra da dependência vale do mesmo jeito.
+
+**Cada projeto decide** como distribuir o sistema e a stack. Compare duas ou três opções contra os requisitos não funcionais e a estimativa, escolha a mais simples que atende e registre num ADR, com o motivo e quando revisitar (o sinal que faria mudar de estilo). A escolha passa pelo portão da pessoa, junto da spec.
 
 | Estilo | Quando usar | Quando evitar |
 |---|---|---|
 | **Monolito modular** | Um deploy só, dividido em módulos por domínio, cada um com a sua interface e os seus dados. Time pequeno, produto novo, domínio ainda mudando | Partes que precisam escalar ou ser publicadas por times diferentes, em ritmos diferentes |
-| **Camadas** | Apresentação, aplicação e dados. Sistema de cadastro e consulta com pouca regra de negócio | Regra de domínio rica, que acaba espalhada entre as camadas |
-| **Hexagonal** (portas e adaptadores) | O domínio no centro, sem depender de framework, banco nem interface; cada lado de fora entra por um adaptador. Regras de negócio que importam e mais de uma entrada ou saída (web e fila, dois bancos, testes sem infraestrutura) | Cadastro fino, em que as portas só repassam dados: cerimônia sem ganho |
 | **Microsserviços** | Serviços pequenos, cada um com os seus dados, publicados de forma independente. Times, ritmos de publicação ou escalas realmente independentes, com CI, observabilidade e rastreamento maduros | No começo do produto e com um time só: o custo de operar vem antes do ganho. Comece por um monolito modular e extraia o serviço quando o sinal aparecer |
 | **Orientado a eventos** | Quem produz e quem consome se ligam por eventos. Integrações, processamento em segundo plano, vários interessados no mesmo fato | Fluxo que precisa de resposta na hora e consistência forte. Exige idempotência e eventos que não se perdem |
 | **CQRS** | Modelos separados para escrever e para ler, quando leitura e escrita diferem muito em forma ou em carga | A maioria dos sistemas: acrescenta complexidade arriscada. Use só numa parte que precise |
@@ -138,7 +145,7 @@ A escolha vai para a linha `Stack:` da seção Este projeto (linguagem e versão
 | "Ninguém depende disso, não está no contrato." | Pela lei de Hyrum, todo comportamento observável tem alguém dependendo. |
 | "Vamos separar em serviços desde já, para escalar." | Comece pela estrutura mais simples que atende. Separar pede um motivo registrado num ADR. |
 | "O sistema precisa ser escalável." | Escalável não é requisito. Quantos pedidos por segundo, com que latência e que SLO? |
-| "Hexagonal em tudo, para ficar limpo." | Hexagonal se paga quando o domínio tem regras e mais de uma entrada ou saída. Num cadastro fino, é cerimônia. |
+| "É só um cadastro, o controlador fala direto com o banco." | A regra da dependência vale sempre. Num domínio fino, os casos de uso ficam finos, mas a regra de negócio não importa o banco. |
 | "Usamos a stack que eu conheço." | Compare duas ou três opções pelos critérios e registre num ADR. A preferência da pessoa é um dos critérios. |
 | "Fazemos uma v2 da API ao lado da v1." | A regra da versão única pede estender a interface, não bifurcar. |
 | "A decisão ficou registrada na conversa." | Decisão cara de reverter vira ADR, com as alternativas consideradas. |

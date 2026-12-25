@@ -1591,8 +1591,8 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   const r46 = ler('modelos/referencias/builder.md');
   const sec46 = (b46.split('### 4. Escreva pelos princípios')[1] || '').split('\n### ')[0];
   checar('046: a Builder tem a seção dos princípios de escrita', sec46.length > 0);
-  checar('046: Clean Code vale em todo código', /\*\*Clean Code/.test(sec46) && ['nomes', 'uma coisa', 'comentário', 'código morto'].every((t) => sec46.includes(t)));
-  checar('046: os cinco princípios do SOLID, um por linha', ['Responsabilidade única', 'Aberto para extensão', 'Substituição de Liskov', 'Segregação de interfaces', 'Inversão de dependência'].every((t) => sec46.includes(t)));
+  checar('046: Clean Code vale em todo código', /\*\*Clean Code|#### Clean Code/.test(sec46) && ['nomes', 'uma coisa', 'comentário', 'código morto'].every((t) => sec46.toLowerCase().includes(t)));
+  checar('046: os cinco princípios do SOLID', ['responsabilidade única', 'aberto para extensão', 'substituição de liskov', 'segregação de interfaces', 'inversão de dependência'].every((t) => sec46.toLowerCase().includes(t)));
   checar('046: POO e padrões entram conforme o cenário, com composição antes de herança e YAGNI', /conforme o cenário/i.test(sec46) && sec46.includes('composição') && sec46.includes('YAGNI') && ['Strategy', 'Adapter', 'Factory', 'Observer'].every((t) => sec46.includes(t)));
   checar('046: SOLID não pede abstração antecipada', /interface com uma implementação só/.test(sec46));
   checar('046: o relatório e as desculpas cobrem os princípios', /Princípios:/.test(b46.split('## Formato da resposta')[1] || '') && /YAGNI/.test(b46.split('## Desculpas comuns')[1] || ''));
@@ -1610,7 +1610,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   const sd47 = (a47.split('### 3. Faça o system design')[1] || '').split('\n### ')[0];
   const est47 = (a47.split('### 4. Escolha o estilo e a stack')[1] || '').split('\n### ')[0];
   checar('047: o Architect faz o system design com requisitos não funcionais em números', sd47.length > 0 && ['latência', 'disponibilidade', 'consistência', 'SLO', 'estimativa', 'cache', 'fila', 'banco', 'backup'].every((t) => sd47.includes(t)) && /escalável/.test(sd47));
-  checar('047: o catálogo de estilos diz quando usar e quando evitar cada um', ['Monolito modular', 'Camadas', 'Hexagonal', 'Microsserviços', 'Orientado a eventos', 'CQRS', 'Web, fila e worker'].every((t) => est47.includes(`| **${t}`)) && est47.includes('| Estilo | Quando usar | Quando evitar |'));
+  checar('047: o catálogo de estilos diz quando usar e quando evitar cada um', ['Monolito modular', 'Microsserviços', 'Orientado a eventos', 'CQRS', 'Web, fila e worker'].every((t) => est47.includes(`| **${t}`)) && est47.includes('| Estilo | Quando usar | Quando evitar |'));
   checar('047: cada projeto decide o estilo e a stack num ADR, com quando revisitar', /cada projeto decide/i.test(est47) && est47.includes('ADR') && /revisitar/.test(est47));
   checar('047: a stack se escolhe por critérios e vai para a linha Stack', ['suporte de longo prazo', 'documentação oficial', 'custo', 'linha `Stack:`'].every((t) => est47.includes(t)) && /^- \*\*Stack:\*\*/m.test(ler('modelos/CLAUDE-projeto.md')));
   checar('047: os padrões de resiliência entram pelo catálogo', ['Retry', 'Circuit Breaker', 'Cache-Aside', 'Queue-Based Load Leveling', 'Saga', 'Strangler Fig'].every((t) => a47.includes(t)));
@@ -1621,6 +1621,24 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('047: a referência cita Designing Data-Intensive Applications', r47.includes('*Designing Data-Intensive Applications*'));
   const v = versao.split('.').map(Number);
   checar('047: decisão registrada e VERSION 31.2.0 ou maior', existsSync(join(RAIZ, 'decisoes/047-system-design-e-stack.md')) && (v[0] > 31 || (v[0] === 31 && v[1] >= 2)), versao);
+}
+
+// 31.3.0 (decisão 048): Clean Code é o princípio principal, separado dos demais, e a Clean Architecture é a base de toda arquitetura
+{
+  const b48 = ler('modelos/agentes/builder.md');
+  const a48 = ler('modelos/agentes/architect.md');
+  const sec48 = (b48.split('### 4. Escreva pelos princípios')[1] || '').split('\n### ')[0];
+  const cc = sec48.indexOf('#### Clean Code, o principal'), dem = sec48.indexOf('#### Os demais princípios');
+  checar('048: o Clean Code tem a sua seção, antes e separada dos demais princípios', cc >= 0 && dem > cc && !/SOLID/.test(sec48.slice(cc, dem)));
+  checar('048: os demais princípios ficam enxutos (uma linha cada)', sec48.slice(dem).split('\n').filter((l) => l.startsWith('- ')).length <= 6);
+  checar('048: a Builder respeita a regra da dependência no código', /Clean Architecture/.test(sec48.slice(dem)) && /regra da dependência/.test(sec48));
+  const est48 = (a48.split('### 4. Escolha o estilo e a stack')[1] || '').split('\n### ')[0];
+  checar('048: a Clean Architecture é a base, com os quatro círculos e a regra da dependência', /Clean Architecture/.test(est48) && ['regra da dependência', 'Entidades', 'Casos de uso', 'Adaptadores de interface', 'Frameworks e drivers'].every((t) => est48.includes(t)));
+  checar('048: hexagonal e camadas saem do catálogo de estilos', !/\| \*\*(Hexagonal|Camadas)/.test(est48));
+  checar('048: a Fase 2 cita a Clean Architecture', /Clean Architecture/.test((fluxo.split('## Fase 2 · Desenho e spec')[1] || '').split('\n## ')[0]));
+  checar('048: a referência do Architect cita o artigo da Clean Architecture', ler('modelos/referencias/architect.md').includes('https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html'));
+  const v = versao.split('.').map(Number);
+  checar('048: decisão registrada e VERSION 31.3.0 ou maior', existsSync(join(RAIZ, 'decisoes/048-clean-code-e-clean-architecture.md')) && (v[0] > 31 || (v[0] === 31 && v[1] >= 3)), versao);
 }
 
 // 22.0.0 (decisão 035): a project-showcase entra no plugin, e os hooks dele seguram a documentação atrasada

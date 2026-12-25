@@ -84,18 +84,10 @@ Se, durante o trabalho, a tarefa tocar uma área sensível, ela sobe de trilha e
 | Alterar uma cor compartilhada em várias telas ou criar um filtro numa listagem | **Padrão** se o alcance for conhecido e a volta for viável. Na cor compartilhada, confira contraste e estados nos usos afetados. No filtro, aprove o comportamento novo e teste resultados, estado vazio e filtros existentes. |
 | Permitir exportação de dados de clientes, corrigir falha de autorização ou executar uma migração destrutiva em produção | **Profundo.** Confirme o alcance, aplique o mapa de riscos do guia do Architect, chame o `security-auditor` e, se houver publicação, uma Builder de CI e publicação, e passe pelo portão antes da ação. Na migração sem volta, registre a recuperação e a contenção possíveis. |
 
-### Perfil do projeto
-
-O perfil diz quanto processo o projeto inteiro recebe, acima da trilha de cada tarefa ([decisão 041](../decisoes/041-aprovacao-pelo-plano.md)). A Lead pergunta na Fase 0 e grava em `"perfil"`, no `processo/aprovacoes.json`.
-
-- **Pago:** um projeto feito para um cliente, que precisa sair da melhor maneira possível. Passa por todas as fases (requisitos, spec, telas, plano), mesmo quando o pedido parece pequeno. Nenhuma tarefa fica no Básico: o mínimo é o Padrão, com TDD e revisão independente. A auditoria completa de segurança roda antes da primeira publicação.
-- **Interno** e **pessoal:** seguem as trilhas como estão, pelo risco de cada tarefa.
-
 ## Fase 0 · Descobrir a intenção
 
 - **Entrada:** o pedido da pessoa, quase sempre incompleto.
 - **Passos:** identifique o resultado esperado, para quem é e como saber que deu certo. Pergunte **uma coisa por vez**, de preferência com opções. Escreva de volta o entendimento em poucas linhas, separando o que a pessoa disse do que você supôs.
-- **Projeto novo:** a Lead pergunta também o [perfil](#perfil-do-projeto) (pago, interno ou pessoal) e o [modo de aprovação](#modo-de-aprovação-do-projeto) (por PR ou pelo plano). Grava os dois em `processo/aprovacoes.json` e na seção Este projeto do `CLAUDE.md`.
 - **Resultado:** um entendimento que a pessoa reconhece e corrige.
 - **Portão:** confirme com a pessoa quando houver ambiguidade relevante ou mudança do combinado. Um pedido explícito dentro do escopo aprovado pode servir de alvo para a Lead.
 
@@ -158,17 +150,17 @@ A Lead pode integrar sem pedir nova validação da pessoa quando o PR atende aos
 2. **Evidência.** As verificações esperadas da trilha passaram. O PR aponta o commit, o resultado e as evidências. Revisões exigidas pelo projeto ou pela trilha cobrem o mesmo estado da mudança.
 3. **Estado do PR.** O PR está aberto, fora de rascunho, sem conflito e com as regras da branch atendidas. O CI esperado está presente e verde para o commit atual. Check ausente, pendente ou falho precisa ser resolvido.
 4. **Achados.** Os Critical e Required estão resolvidos. Evidência indispensável em falta bloqueia o merge. Optional e Nit podem virar pendências registradas.
-5. **Autorização.** Só [o que pede o aprovo da pessoa](#o-que-pede-o-aprovo-da-pessoa) espera o `aprovo #N` dela, e no [modo pelo plano](#modo-de-aprovação-do-projeto) a issue aprovada que o PR segue sem desvio já o cobre; [o resto a Lead integra sozinha](#o-resto-a-lead-integra-sozinha) ([decisão 034](../decisoes/034-aprovacao-so-no-que-e-maior.md), que restringe a [032](../decisoes/032-lead-integra-sem-impacto.md)). O que muda o que será construído continua pedindo a aprovação do plano ou da issue antes, e ela cobre a integração das tarefas dele quando a evidência está completa, como no `/agent-skills:build auto`. A Lead para e leva à pessoa uma falha sem correção óbvia ou uma ambiguidade que a spec não resolve. Registre a autorização na issue ou no PR. Só vale a aprovação que chega pelo canal descrito em [O que vale como aprovação](#o-que-vale-como-aprovação).
+5. **Autorização.** Só [o que pede o aprovo da pessoa](#o-que-pede-o-aprovo-da-pessoa) espera a aprovação dela: a [do plano](#aprovação-pelo-plano), quando o PR segue sem desvio uma issue aprovada, ou o `aprovo #N` do PR; [o resto a Lead integra sozinha](#o-resto-a-lead-integra-sozinha) ([decisão 034](../decisoes/034-aprovacao-so-no-que-e-maior.md), que restringe a [032](../decisoes/032-lead-integra-sem-impacto.md)). O que muda o que será construído continua pedindo a aprovação do plano ou da issue antes, e ela cobre a integração das tarefas dele quando a evidência está completa, como no `/agent-skills:build auto`. A Lead para e leva à pessoa uma falha sem correção óbvia ou uma ambiguidade que a spec não resolve. Registre a autorização na issue ou no PR. Só vale a aprovação que chega pelo canal descrito em [O que vale como aprovação](#o-que-vale-como-aprovação).
 
 | Trilha | Quando integrar direto | Exemplos |
 |---|---|---|
 | **Básico** | Escopo aprovado ou fora da lista do aprovo, alteração reversível, verificação focada da Lead e todos os critérios comuns. | Correção de texto, ajuste visual local ou documentação interna. |
 | **Padrão** | Escopo aprovado ou fora da lista do aprovo, reversível, testes proporcionais e revisão independente de uma persona ou de outra sessão. | Correção que restaura comportamento combinado, refatoração interna protegida por testes ou campo opcional compatível dentro do contrato aprovado. |
-| **Profundo** | O leque completo de personas, com o `security-auditor`, e contenção ou recuperação prevista. No modo por PR, na [lista do aprovo](#o-que-pede-o-aprovo-da-pessoa), o `aprovo #N` da pessoa para aquele PR, porque a aprovação do plano não basta. No [modo pelo plano](#modo-de-aprovação-do-projeto), a issue aprovada cobre o PR que fica dentro dela. Fora da lista, a Lead integra. | Mudança no workflow do CI, revisada pelo `security-auditor`, a Lead integra; correção de permissão espera o `aprovo #N`. |
+| **Profundo** | O leque completo de personas, com o `security-auditor`, e contenção ou recuperação prevista. Na [lista do aprovo](#o-que-pede-o-aprovo-da-pessoa), a aprovação da pessoa: a issue aprovada no plano, quando o PR fica dentro dela, ou o `aprovo #N` daquele PR. Fora da lista, a Lead integra. | Mudança no workflow do CI, revisada pelo `security-auditor`, a Lead integra; correção de permissão espera o `aprovo #N`. |
 
 ### O que pede o aprovo da pessoa
 
-A trilha diz quanto verificar; esta lista diz o que espera a pessoa ([decisão 034](../decisoes/034-aprovacao-so-no-que-e-maior.md)). Ela não é uma regra à parte: é como os [gatilhos](#portões-de-aprovação) aparecem num PR. No modo por PR, só estes PRs esperam o `aprovo #N` dela, em qualquer trilha. No modo pelo plano, a aprovação do plano cobre estes itens nas issues aprovadas ([Modo de aprovação do projeto](#modo-de-aprovação-do-projeto)):
+A trilha diz quanto verificar; esta lista diz o que espera a pessoa ([decisão 034](../decisoes/034-aprovacao-so-no-que-e-maior.md)). Ela não é uma regra à parte: é como os [gatilhos](#portões-de-aprovação) aparecem num PR. Só estes PRs esperam a aprovação dela, em qualquer trilha. Quando o PR segue sem desvio uma issue que ela aprovou no plano, essa aprovação já vale ([Aprovação pelo plano](#aprovação-pelo-plano)). Fora disso, o PR espera o `aprovo #N`:
 
 1. **Segurança:** autenticação, sessão e permissões; segredos e configuração de conta; a correção de uma vulnerabilidade ou de um incidente de segurança.
 2. **Pagamentos** e cobrança.
@@ -191,21 +183,19 @@ Todo PR fora da lista a Lead integra sem pedir aprovação, em qualquer trilha, 
 
 A Lead registra cada integração no PR e no resumo por marco, e a pessoa pode reverter qualquer uma. O que muda o que será construído (funcionalidade nova, critério de aceite novo, mudança de prioridade) continua pedindo a aprovação da pessoa antes, no plano ou na issue. Custo, risco aceito e as outras decisões dos [portões](#portões-de-aprovação) também continuam com ela. Na dúvida, a Lead sobe para a pessoa.
 
-### Modo de aprovação do projeto
+### Aprovação pelo plano
 
-O modo diz quando a pessoa aprova o que os [gatilhos](#portões-de-aprovação) pedem ([decisão 041](../decisoes/041-aprovacao-pelo-plano.md)). A Lead pergunta na Fase 0 e grava em `"modo"`, no `processo/aprovacoes.json`. Até lá, vale o modo por PR.
+A pessoa aprova o escopo uma vez, no plano, e o que segue esse escopo anda sozinho ([decisão 041](../decisoes/041-aprovacao-pelo-plano.md)). A Lead roda o trabalho em loop: abre as Builders, revisa pela trilha e integra, inclusive nas áreas da [lista do aprovo](#o-que-pede-o-aprovo-da-pessoa). O processo é o mesmo em todo projeto. O que muda de uma tarefa para outra é a trilha, que diz quanto verificar.
 
-- **Por PR** (`"modo": "pr"`): cada PR da [lista do aprovo](#o-que-pede-o-aprovo-da-pessoa) espera o `aprovo #N` da pessoa, mesmo quando segue o plano.
-- **Pelo plano** (`"modo": "plano"`): a pessoa aprova o plano uma vez, e a Lead roda o trabalho em loop. Abre as Builders, revisa pela trilha e integra, inclusive nas áreas sensíveis.
-  1. **O plano é completo.** Cada issue traz o aceite, a trilha e os arquivos permitidos, em globs, no campo "Arquivos que a tarefa PODE tocar". Ela diz também se o merge publica ou faz algo sem volta. O `tasks/plan.md` lista as issues em ordem.
-  2. **A pessoa aprova** escrevendo `aprovo o plano` na sessão da Lead, ou `aprovo a issue #N` para uma issue só. O hook guarda cada issue com uma assinatura do texto dela. Uma issue editada depois perde a aprovação.
-  3. **O guarda confere o encaixe.** Um PR que fecha a issue (`Closes #N`) e só toca os arquivos permitidos dela fica coberto pelo plano. Se o merge publica (`merge_publica`), a issue também precisa declarar a publicação. A trilha não muda: no Profundo, o PR passa pelo leque completo de personas, com o `security-auditor`.
-  4. **O loop para e chama a pessoa só em três casos:**
-     - **desvio** do plano: arquivo fora da issue, critério de aceite novo, uma tarefa que não está no plano, a issue editada depois da aprovação;
-     - **descoberta**: uma ambiguidade que a spec não resolve, uma falha sem correção óbvia, um caminho melhor que muda o plano;
-     - **telas**, que a pessoa continua aprovando uma a uma.
+1. **O plano é completo.** Cada issue traz o aceite, a trilha e os arquivos permitidos, em globs, no campo "Arquivos que a tarefa PODE tocar". Ela diz também se o merge publica ou faz algo sem volta. O `tasks/plan.md` lista as issues em ordem.
+2. **A pessoa aprova** escrevendo `aprovo o plano` na sessão da Lead, ou `aprovo a issue #N` para uma issue só. O hook guarda cada issue com uma assinatura do texto dela. Uma issue editada depois perde a aprovação.
+3. **O guarda confere o encaixe.** Um PR que fecha a issue (`Closes #N`) e só toca os arquivos permitidos dela fica coberto pelo plano. Se o merge publica (`merge_publica`), a issue também precisa declarar a publicação. A trilha não muda: no Profundo, o PR passa pelo leque completo de personas, com o `security-auditor`.
+4. **O loop para e chama a pessoa só em três casos:**
+   - **desvio** do escopo: arquivo fora da issue, critério de aceite novo, uma tarefa que não está no plano, a issue editada depois da aprovação;
+   - **descoberta**: uma ambiguidade que a spec não resolve, uma falha sem correção óbvia, um caminho melhor que muda o plano;
+   - **telas**, que a pessoa continua aprovando uma a uma.
 
-  Um desvio volta ao modo por PR para aquele PR: a política pede o `aprovo #N`, e a Lead mostra à pessoa o que mudou. O resumo por marco lista tudo o que a Lead integrou.
+No desvio, aquele PR espera o `aprovo #N`, e a Lead mostra à pessoa o que mudou. O resumo por marco lista tudo o que a Lead integrou.
 
 ### Resultado da verificação
 
@@ -260,7 +250,7 @@ A pessoa participa só das aprovações com **impacto potencialmente grande**; a
 
 Sem gatilho, decide a Lead e registra na issue, no PR ou na memória do projeto. **Na dúvida, sobe para a pessoa.**
 
-**Duas listas, não três.** As [áreas sensíveis](#áreas-sensíveis) dizem quanto verificar. Os gatilhos abaixo dizem o que espera a pessoa. A [lista do aprovo](#o-que-pede-o-aprovo-da-pessoa) é a forma que os gatilhos tomam num PR, e o [modo do projeto](#modo-de-aprovação-do-projeto) diz se ela é aprovada PR por PR ou de uma vez, no plano.
+**Duas listas, não três.** As [áreas sensíveis](#áreas-sensíveis) dizem quanto verificar. Os gatilhos abaixo dizem o que espera a pessoa. A [lista do aprovo](#o-que-pede-o-aprovo-da-pessoa) é a forma que os gatilhos tomam num PR, A pessoa a aprova de uma vez, no plano, e PR por PR só no que sai dele ([Aprovação pelo plano](#aprovação-pelo-plano)).
 
 | Fica com a pessoa | Passa para a Lead |
 |---|---|
@@ -277,7 +267,7 @@ Sem gatilho, decide a Lead e registra na issue, no PR ou na memória do projeto.
 - **Parâmetros por projeto:** os ajustes da tabela ficam na seção "Este projeto" do `CLAUDE.md`. Quando a pessoa disser "isso a Lead pode decidir daqui para frente" (ou o contrário), a mudança fica anotada ali e na memória.
 ### O que vale como aprovação
 
-- **Vale:** a pessoa escreve `aprovo #N` na sessão da Lead (no Orca, no terminal da Lead). O hook registra a aprovação do PR N no commit em que ele está naquele momento. No modo pelo plano, valem também `aprovo o plano`, que registra cada issue de `tasks/plan.md`, e `aprovo a issue #N`. As duas guardam a assinatura do texto da issue. Para o que não é um PR (um plano, uma spec, uma publicação fora do merge), vale a mensagem dela na sessão da Lead ou o portão do Orca resolvido com a resposta dela. A resposta precisa ser inequívoca: respostas como "parece bom", "acho que sim" ou "talvez" não aprovam.
+- **Vale:** a pessoa escreve `aprovo #N` na sessão da Lead (no Orca, no terminal da Lead). O hook registra a aprovação do PR N no commit em que ele está naquele momento. Valem também `aprovo o plano`, que registra cada issue de `tasks/plan.md`, e `aprovo a issue #N`. As duas guardam a assinatura do texto da issue. Para o que não é um PR (um plano, uma spec, uma publicação fora do merge), vale a mensagem dela na sessão da Lead ou o portão do Orca resolvido com a resposta dela. A resposta precisa ser inequívoca: respostas como "parece bom", "acho que sim" ou "talvez" não aprovam.
 - **Não vale sozinho:** comentário, rótulo, review ou aprovação no GitHub. Os agentes usam a mesma conta da pessoa, então um registro escrito por um agente fica igual a um escrito por ela.
 - **Registro:** a Lead copia a aprovação para a issue ou o PR, com a data, o texto da pessoa e o que ela cobre. O registro documenta a aprovação, mas não a substitui.
 - **Cobertura:** a aprovação é anterior à ação e cobre só o escopo e os efeitos registrados. Um commit novo no PR depois da aprovação pede aprovação de novo. Peça nova autorização se a próxima ação ficar fora dela.
@@ -291,7 +281,7 @@ A regra não depende só da disciplina das sessões. Três camadas a fazem valer
 3. **Os hooks do Claude Code.** O plugin `metodo` liga três hooks, que valem em toda sessão de um projeto com `processo/aprovacoes.json`, porque quem os executa é o Claude Code, não o agente.
    - `registrar-aprovacao.mjs` registra as frases `aprovo #N`, `aprovo o plano` e `aprovo a issue #N` quando é a pessoa que escreve.
    - `registrar-skill.mjs` registra cada skill carregada pela ferramenta Skill e cada persona chamada ([decisão 033](../decisoes/033-skills-carregadas-de-fato.md)).
-   - `guardar-integracao.mjs` só deixa passar `gh pr merge N --merge --match-head-commit <SHA>` quando a política aceita o PR, o SHA é o atual, o registro mostra as skills e as personas que o PR exige e, se a aprovação for necessária, ela existe para aquele commit. No modo pelo plano, aceita também a issue aprovada com o mesmo texto.
+   - `guardar-integracao.mjs` só deixa passar `gh pr merge N --merge --match-head-commit <SHA>` quando a política aceita o PR, o SHA é o atual, o registro mostra as skills e as personas que o PR exige e, se a aprovação for necessária, ela existe para aquele commit. Aceita também a issue aprovada no plano com o mesmo texto.
    - O mesmo hook bloqueia o merge pela API, o `--delete-branch`, o push direto na `main`, o `push --force`, a escrita nos registros de aprovações e de skills e qualquer sessão que tente escrever a frase de aprovação.
 
 Com a proteção da `main` disponível, torne obrigatórios os checks do CI e da "Política de integração" ([núcleo 05](05-git-github-e-ci.md#proteção-da-main)).

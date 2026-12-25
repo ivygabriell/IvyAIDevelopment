@@ -1,4 +1,4 @@
-**Sua aprovação:** <!-- "precisa" ou "não precisa", com o motivo. Precisa: segurança, pagamentos, dados, contrato da API, publicação em produção, o que não se desfaz com git revert, as regras. No modo pelo plano, "não precisa (segue a issue #N do plano aprovado)" quando o PR fecha a issue e fica nos arquivos dela. Ponha a etiqueta igual: precisa-da-sua-aprovacao ou lead-integra. -->
+**Sua aprovação:** <!-- "precisa" ou "não precisa", com o motivo. Precisa: segurança, pagamentos, dados, contrato da API, publicação em produção, o que não se desfaz com git revert, as regras. "Não precisa (segue a issue #N do plano aprovado)" quando o PR fecha uma issue aprovada e fica nos arquivos dela. Ponha a etiqueta igual: precisa-da-sua-aprovacao ou lead-integra. -->
 
 ## O que mudou
 <!-- Em uma ou duas frases, o que esta branch entrega. -->

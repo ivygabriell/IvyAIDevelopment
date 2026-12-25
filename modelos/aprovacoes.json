@@ -1,7 +1,5 @@
 {
   "versao": 3,
-  "perfil": null,
-  "modo": "pr",
   "merge_publica": false,
   "pedem_aprovacao": ["autenticacao", "pagamentos", "dados", "segredos", "contrato", "regras"],
   "areas_sensiveis": {

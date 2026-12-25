@@ -6,7 +6,7 @@
 // o PR diz isso na linha "Sua aprovação:" e na etiqueta (precisa-da-sua-aprovacao ou lead-integra).
 // Decisão 040: mora em .github/scripts/ e lê os papéis e o mapa de cenários de papeis.json, ao lado,
 // que o gerador exporta dos harnesses do método (os harnesses não são copiados para o projeto).
-// Decisão 041: no modo "plano" de aprovacoes.json, o PR que fecha uma issue (Closes #N) e só toca os arquivos
+// Decisão 041: o PR que fecha uma issue (Closes #N) e só toca os arquivos
 // permitidos dela fica coberto pelo plano: o guarda confere que a pessoa aprovou a issue com essa mesma assinatura.
 //
 // Uso:
@@ -196,10 +196,9 @@ function avaliar({ arquivos, trilha, papel, cenarios, linhas = null, exigirPapel
   const motivos = [];
   if (daPessoa.length) motivos.push(`área que pede a pessoa (${daPessoa.join(', ')})`);
   if (politica.merge_publica === true) motivos.push('o merge publica');
-  // Decisão 041: no modo pelo plano, a issue aprovada cobre o que os arquivos pediriam, se o PR ficar dentro dela
-  const modo = politica.modo === 'plano' ? 'plano' : 'pr';
+  // Decisão 041: a issue aprovada no plano cobre o que os arquivos pediriam, se o PR ficar dentro dela
   let plano = null;
-  if (modo === 'plano' && motivos.length) {
+  if (motivos.length) {
     const desvios = [];
     if (!fecha) desvios.push('sem "Closes #N", o PR não está coberto pelo plano');
     else if (!issue || issue.falha) desvios.push(`não consegui ler a issue #${fecha}${issue?.falha ? `: ${issue.falha}` : ''}`);
@@ -228,7 +227,7 @@ function avaliar({ arquivos, trilha, papel, cenarios, linhas = null, exigirPapel
   }
   const ex = exigencias({ papel, cenarios, trilha, arquivos, linhas, exigirPapel });
   erros.push(...ex.erros);
-  return { trilha, areas, modo, plano, requer_aprovacao: requer, motivos, aprovacao_declarada: aprovacao, etiquetas, ...ex, erros };
+  return { trilha, areas, plano, requer_aprovacao: requer, motivos, aprovacao_declarada: aprovacao, etiquetas, ...ex, erros };
 }
 
 function lerPr(numero) {
@@ -265,7 +264,7 @@ try {
 let entrada;
 if (valor('--pr')) {
   entrada = lerPr(valor('--pr'));
-  if (politica.modo === 'plano' && entrada.fecha) entrada.issue = lerIssue(entrada.fecha);
+  if (entrada.fecha) entrada.issue = lerIssue(entrada.fecha);
 }
 else if (valor('--arquivos') !== undefined)
   entrada = {
@@ -281,7 +280,7 @@ if (args.includes('--resumo')) {
   const linhas = [`## Política de integração${resultado.pr ? ` · PR #${resultado.pr}` : ''}`, '', `- Trilha: ${resultado.trilha || 'não declarada'}`];
   linhas.push(`- Áreas sensíveis: ${resultado.areas.length ? resultado.areas.map((a) => `${a.area} (${a.arquivos.join(', ')})`).join('; ') : 'nenhuma'}`);
   linhas.push(`- Sua aprovação: ${resultado.requer_aprovacao ? `**PRECISA** (${resultado.motivos.join(', ')})` : 'não precisa: a Lead integra'}`);
-  if (resultado.modo === 'plano') linhas.push(`- Modo: pelo plano${resultado.plano ? ` (coberto pela issue #${resultado.plano.issue}, se a pessoa a aprovou)` : ''}`);
+  if (resultado.plano) linhas.push(`- Plano: coberto pela issue #${resultado.plano.issue}, se a pessoa a aprovou com este texto`);
   linhas.push(`- Papel: ${resultado.papel || 'não declarado'}`);
   linhas.push(`- Cenários: ${resultado.cenarios.length ? resultado.cenarios.join(', ') : 'nenhum'}`);
   linhas.push(`- Skills exigidas: ${resultado.skills_exigidas.map((x) => x.skill).join(', ') || 'nenhuma'}`);

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Hook UserPromptSubmit do Claude Code (decisões 027 e 041 do método).
 // "aprovo #N": registra a aprovação do PR N no commit atual dele.
-// "aprovo o plano": registra cada issue de tasks/plan.md com a assinatura do texto dela (modo pelo plano).
+// "aprovo o plano": registra cada issue de tasks/plan.md com a assinatura do texto dela.
 // "aprovo a issue #N": o mesmo, para uma issue só.
 // Só a mensagem da pessoa passa por aqui; o outro hook impede que uma sessão escreva essas frases.
 import { existsSync, readFileSync } from 'node:fs';

@@ -42,7 +42,7 @@ Um **pull request** (PR) é uma mudança proposta, que pode ser lida e testada a
 1. **A Builder abre o PR** e declara a trilha, o nível de cuidado que a tarefa pede.
 2. **O CI confere a política.** CI é o conjunto de verificações que o GitHub roda a cada PR. Uma delas compara os arquivos tocados com [`processo/aprovacoes.json`](modelos/aprovacoes.json), a lista de caminhos sensíveis do projeto. O login em `src/auth/` está nela, e declarar uma trilha mais leve deixa a verificação vermelha.
 3. **As personas revisam.** O filtro passa por código e testes. O login passa também por segurança.
-4. **Os caminhos se separam.** A Lead integra o #10. O #12 espera até você escrever `aprovo #12` na sessão dela. A aprovação vale para aquele commit, e uma alteração posterior pede outra. No modo pelo plano, o #12 também segue direto se fechar uma issue que você já aprovou e só tocar os arquivos dela.
+4. **Os caminhos se separam.** A Lead integra o #10. O #12 espera até você escrever `aprovo #12` na sessão dela. A aprovação vale para aquele commit, e uma alteração posterior pede outra. Se o #12 fechar uma issue que você já aprovou no plano e só tocar os arquivos dela, segue direto.
 5. **O hook confere e o merge acontece.** Um **hook** é um comando que o próprio Claude Code executa num momento fixo, aqui antes do merge. O [`guardar-integracao.mjs`](modelos/hooks/guardar-integracao.mjs) compara o commit, as skills usadas, as revisões e a aprovação. Faltando qualquer um, ele recusa o merge e diz o motivo.
 
 Um comentário no GitHub não serve como aprovação. Os agentes usam a conta da pessoa, e o texto deles ficaria igual ao dela ([decisão 027](decisoes/027-politica-de-integracao.md)).
@@ -53,7 +53,7 @@ Trocar a cor de um botão e mexer no login não pedem o mesmo trabalho. A Lead e
 
 ![Três trilhas: Básico para ajuste local que volta com git revert, Padrão para comportamento novo sem área sensível e Profundo para área sensível ou o que é difícil de desfazer.](imagens/trilhas.svg)
 
-O tamanho da mudança não reduz a trilha. Uma linha no login continua no Profundo. Num projeto **pago**, nenhuma tarefa fica no Básico, e o projeto passa por todas as fases. [Quanto verificar](nucleo/01-fluxo-de-ponta-a-ponta.md#quanto-verificar)
+O tamanho da mudança não reduz a trilha. Uma linha no login continua no Profundo. [Quanto verificar](nucleo/01-fluxo-de-ponta-a-ponta.md#quanto-verificar)
 
 ## Quem faz o quê
 
@@ -88,7 +88,7 @@ Esperam o seu `aprovo #N` os PRs de segurança, pagamentos, dados, contrato da A
 
 O resto a Lead integra depois da revisão da trilha, inclusive CI e infraestrutura, e lista no resumo por marco. Você pode reverter qualquer item. Na lista de PRs do GitHub, a etiqueta `precisa-da-sua-aprovacao` mostra quais esperam por você, e `lead-integra` marca os outros.
 
-Quem quer confiar mais nos agentes escolhe o modo **pelo plano**. Você escreve `aprovo o plano` uma vez, e a Lead integra em loop todo PR que segue uma issue aprovada, até nas áreas da lista. O guarda confere que o PR só toca os arquivos que a issue permite. Ela só chama você quando o plano muda, quando falta descoberta ou para aprovar as telas ([decisão 041](decisoes/041-aprovacao-pelo-plano.md)). [Portões de aprovação](nucleo/01-fluxo-de-ponta-a-ponta.md#portões-de-aprovação)
+O que segue o escopo aprovado é automático. Você escreve `aprovo o plano` uma vez, e a Lead integra em loop todo PR que segue uma issue aprovada, até nas áreas da lista. O guarda confere que o PR só toca os arquivos que a issue permite. Ela só chama você quando o plano muda, quando falta descoberta ou para aprovar as telas ([decisão 041](decisoes/041-aprovacao-pelo-plano.md)). [Portões de aprovação](nucleo/01-fluxo-de-ponta-a-ponta.md#portões-de-aprovação)
 
 ## Como usar
 

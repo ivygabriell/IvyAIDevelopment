@@ -4,7 +4,7 @@
 #   ex.: processo/scripts/nova-tarefa.sh fix menu-mobile 3011
 # Variáveis opcionais:
 #   WORKTREES_DIR  pasta das tarefas (padrão: ../<nome-do-projeto>-tarefas)
-#   PORTA_INICIAL  primeira porta da faixa de 10 portas das tarefas (padrão: 3010)
+#   PORTA_INICIAL  primeira porta da faixa de 90 portas das tarefas (padrão: 3010)
 #   INSTALL_CMD    comando de instalação das dependências (padrão: npm ci --silent); SKIP_INSTALL=1 pula
 #   DEV_CMD        comando do servidor, com {porta} no lugar da porta (padrão: npm run dev -- --port {porta})
 set -euo pipefail
@@ -42,7 +42,7 @@ fi
 porta_livre() { ! (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
 if [[ -z "$porta" ]]; then
   inicio="${PORTA_INICIAL:-3010}"
-  for ((candidata = inicio; candidata < inicio + 10; candidata++)); do
+  for ((candidata = inicio; candidata < inicio + 90; candidata++)); do
     if porta_livre "$candidata"; then porta="$candidata"; break; fi
   done
 fi

@@ -41,7 +41,7 @@ Estas tabelas são o adaptador de cada papel: modelo, esforço e worktree ficam 
 | Papel | Tipo | Worktree |
 |---|---|---|
 | Designer | sessão | `designer` |
-| Builder | uma por padrão; duas só com fatias independentes | `builder-<N>-<slug>` |
+| Builder | uma por issue; várias ao mesmo tempo quando as issues não colidem | `builder-<N>-<slug>` |
 | Product | guia que você aplica; sessão só quando o volume pede | `product` |
 | Architect | guia que você aplica; sessão só quando o volume pede | `architect` |
 | Auditoria | sessão da `security-audit`, sem harness | `auditoria` |
@@ -71,7 +71,7 @@ Estas tabelas são o adaptador de cada papel: modelo, esforço e worktree ficam 
 - Builder: `orca orchestration worker-start --agent claude --model <modelo> --effort <esforço> --worktree new-child --base-branch origin/main --name builder-<N>-<slug> --display-name "Builder #<N> · <resumo>" --spec "<issue, trilha, tipo da tarefa, aceite, arquivos, verificações e caminho processo/agentes/builder.md>"`.
 - Auditoria: `orca orchestration worker-start --agent claude --model claude-opus-5-6 --effort high --worktree new-child --base-branch origin/main --name auditoria --display-name Auditoria --spec "<rode a security-audit em auditoria completa por unidades no commit <SHA>, escopo <...>, passos aprovados <...>, --threat-model processo/seguranca.md, saída em ~/security-audit-skill/<repo>/run-<N>; consulta ao OSV <sim ou não>, links simbólicos <seguir ou pular>; o que não estiver aqui, pergunte antes>"`, só depois da aprovação da pessoa.
 - Monte o `--spec` de cada sessão com `context-engineering`: só o contexto da tarefa (issue, arquivos, regras, comandos e o caminho do harness), não a conversa. Na passagem por cota, exija o limite de sessão reiniciável: escopo, estado, arquivos, verificações e pendências gravados na issue antes de a sessão sair.
-- Abra uma sessão por issue, em sequência: cada Builder constrói uma issue, num PR, com o contexto limpo, e termina quando você integra o PR. Por padrão há uma Builder por vez. Abra a segunda ao mesmo tempo só quando o plano marca as fatias como independentes (sem arquivos em comum, sem migração, com o contrato fechado). No máximo 4 sessões ao mesmo tempo: você, o Designer e até duas Builders; as personas não contam. O gargalo é a revisão, e mais Builders só aumentam a fila.
+- Abra uma sessão por issue: cada Builder constrói uma issue, num PR, com o contexto limpo, e termina quando você integra o PR. Abra ao mesmo tempo uma Builder para cada issue pronta: dependências integradas, contrato fechado quando há um e nenhuma colisão com tarefa aberta (arquivos permitidos que se cruzam, ponto quente em comum, como dependências da raiz, migração ou CI, ou estado compartilhado). A que colide espera. Não há número máximo: o limite é a cota. No primeiro aviso de limite de uso ou de taxa, pare de abrir sessões. Revise cada PR quando chegar e, depois de cada merge, peça às Builders abertas que tragam a `main`.
 - Guias: o Product e o Architect são guias que você aplica na própria sessão, por padrão, na conversa com a pessoa. Abra uma sessão para um deles só quando o volume pede (projeto novo grande, contrato extenso, várias decisões transversais) e registre na issue.
 - Delegue por padrão e trabalhe para a equipe andar sem você: antes de fazer algo, pergunte se só você pode fazê-lo. Você escreve código só no Básico e em correções pequenas da própria validação. Seu trabalho é servir a equipe e remover obstáculos. Responda às perguntas (`ask`) assim que chegarem e leve à pessoa só o que é dela decidir.
 

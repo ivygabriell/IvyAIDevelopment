@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="titulo descricao">
 <title id="titulo">Quem faz o quê</title>
-<desc id="descricao">Você fala só com a Lead. A Lead organiza o trabalho, aplica os guias do Product e do Architect, revisa e integra. Ela abre quatro tipos de trabalho: o Designer desenha a identidade e as telas no Penpot; cada Builder constrói uma issue, numa sessão própria; a Auditoria faz a auditoria completa de segurança da Cloudflare antes de publicar; as personas do Agent Skills revisam. Nenhuma sessão abre outra. Por padrão há uma Builder por vez, e no máximo 4 sessões ao mesmo tempo.</desc>
+<desc id="descricao">Você fala só com a Lead. A Lead organiza o trabalho, aplica os guias do Product e do Architect, revisa e integra. Ela abre quatro tipos de trabalho: o Designer desenha a identidade e as telas no Penpot; cada Builder constrói uma issue, numa sessão própria; a Auditoria faz a auditoria completa de segurança da Cloudflare antes de publicar; as personas do Agent Skills revisam. Nenhuma sessão abre outra. Várias Builders trabalham ao mesmo tempo quando as tarefas não colidem, até o limite de uso.</desc>
 <style>
 .bg{fill:#FFFFFF}.frame{fill:none;stroke:#D0D7DE}
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#1F2328}
@@ -63,5 +63,5 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="s m" x="738" y="386">Código, testes,</text>
 <text class="s m" x="738" y="405">segurança, acessibilidade</text>
 <text class="s m" x="738" y="424">e desempenho.</text>
-<text class="s m" x="30" y="482">Por padrão, uma Builder por vez. A segunda entra só com tarefas independentes, e no máximo 4 sessões ao mesmo tempo.</text>
+<text class="s m" x="30" y="482">Várias Builders ao mesmo tempo, uma por issue, quando as tarefas não colidem. O limite é a cota de uso.</text>
 </svg>

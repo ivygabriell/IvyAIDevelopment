@@ -2,6 +2,19 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 26.0.0 (2026-12-25)
+
+Acaba o limite fixo de sessões. A Lead abre uma Builder para cada issue pronta que não colide com outra tarefa aberta, até o primeiro aviso de cota ([decisão 039](decisoes/039-sessoes-em-paralelo.md)).
+
+- **Issue pronta:** dependências integradas, contrato fechado quando há um e nenhuma colisão.
+- **Colisão:** arquivos permitidos que se cruzam, ponto quente em comum (dependências da raiz, migração, CI) ou estado dividido.
+- **Cota:** no primeiro aviso de limite, a Lead para de abrir sessões. Os modos de falha ganham essa linha.
+- **Revisão:** cada PR é revisado quando chega, e as Builders abertas trazem a `main` depois de cada merge.
+- **Medição:** a memória anota as sessões em paralelo e as colisões.
+- **Portas:** a faixa das worktrees vai de 3010 a 3099.
+- **Arquivos:** README, figura da equipe e harnesses da Lead e da Builder acompanham. A decisão 028 ganha o aviso de substituição.
+- **Versão maior:** muda uma regra do núcleo 02.
+
 ## 25.0.0 (2026-12-25)
 
 O projeto passa a ter um `CLAUDE.md` só, com a seção Este projeto, e o `processo/DESENVOLVIMENTO.md` deixa de existir ([decisão 038](decisoes/038-um-claude-md-por-projeto.md)).

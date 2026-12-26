@@ -3,7 +3,7 @@
 ## PDF da documentação
 
 ```bash
-node scripts/pdf.mjs docs/architecture.md docs/architecture.pdf \
+node scripts/pdf.mjs docs/technical/architecture.md docs/technical/architecture.pdf \
   --identity docs/assets/src/identity.json --art docs/assets/cover.png \
   --base https://github.com/<dono>/<repo>/blob/main
 ```
@@ -49,8 +49,8 @@ Página do projeto, texto de portfólio, notas de versão, post: partem da mesma
 Transforme as páginas em imagem e olhe todas, de 6 em 6:
 
 ```bash
-swift scripts/pdf-preview.swift docs/architecture.pdf <pasta temporária>/paginas.png 1 6   # macOS
-pdftoppm -r 60 -png docs/architecture.pdf <pasta temporária>/pagina                       # com poppler
+swift scripts/pdf-preview.swift docs/technical/architecture.pdf <pasta temporária>/paginas.png 1 6   # macOS
+pdftoppm -r 60 -png docs/technical/architecture.pdf <pasta temporária>/pagina                       # com poppler
 ```
 
 Procure página quase vazia, título no pé da página, tabela cortada e imagem ilegível. O número de páginas que o script informa deve bater com o esperado; nos slides, com o número de `<section>`.

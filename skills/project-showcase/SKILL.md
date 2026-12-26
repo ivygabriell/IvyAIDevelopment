@@ -1,12 +1,12 @@
 ---
 name: project-showcase
-description: Cria o README e a documentação técnica de um projeto com imagens, diagramas, capturas, GIFs, vídeos, PDF e slides, tudo na identidade visual do próprio projeto, para ensinar quem chega e apresentar o projeto a nível técnico. Use sempre que pedirem README, documentação técnica, apresentação ou portfólio de um projeto, banner, GIF ou vídeo de demonstração, PDF ou slides da documentação, imagem de compartilhamento, ou para deixar um repositório mais visual e autoexplicativo. Use também para atualizar esse material quando o projeto mudar, inclusive quando um hook recusar um git push ou gh pr create por documentação atrasada (modo sync). Triggers - README, docs, showcase, demo GIF, demo video, project presentation.
-argument-hint: "[all | sync | readme | docs | images | demo | pdf | slides | social] [pasta do projeto]"
+description: Cria o README, a documentação técnica (regras de negócio, arquitetura e decisões) e, quando faz sentido, a documentação de quem usa o produto, com imagens, diagramas, capturas, GIFs, vídeos, PDF e slides, tudo na identidade visual do próprio projeto, para ensinar quem chega e apresentar o projeto a nível técnico. Use sempre que pedirem README, documentação técnica, manual ou ajuda de quem usa, apresentação ou portfólio de um projeto, banner, GIF ou vídeo de demonstração, PDF ou slides da documentação, imagem de compartilhamento, ou para deixar um repositório mais visual e autoexplicativo. Use também para atualizar esse material quando o projeto mudar, inclusive quando um hook recusar um git push ou gh pr create por documentação atrasada (modo sync). Triggers - README, docs, showcase, demo GIF, demo video, project presentation.
+argument-hint: "[all | sync | readme | docs | user | images | demo | pdf | slides | social] [pasta do projeto]"
 ---
 
 # Project showcase
 
-O README **explica**. Ele é a peça central, e as outras frentes partem dele. Quem nunca viu o projeto, e não conhece as tecnologias, deve terminar a leitura sabendo dizer:
+A skill faz três documentos, todos na identidade visual do próprio projeto: o **README**, que explica o projeto; a **documentação técnica**, com as regras de negócio, a arquitetura e as decisões importantes; e, quando faz sentido, a **documentação de quem usa**, que ensina a usar o produto. O README **explica**. Ele é a peça central, e as outras frentes partem dele. Quem nunca viu o projeto, e não conhece as tecnologias, deve terminar a leitura sabendo dizer:
 
 - o que o projeto faz e que problema resolve;
 - **cada termo técnico** importante: o que é, o que faz aqui e por que foi usado;
@@ -20,11 +20,13 @@ Os scripts ficam em `scripts/`, nesta pasta, e precisam de Node 22+, Chrome e `f
 
 ## Escopo
 
-Sem argumento, faça `readme` com as imagens e a demonstração que ele pedir, e ofereça o resto no fim. Com argumento, faça só aquela frente. Os passos 1 e 2 valem para todas, menos `sync`, que segue a própria página.
+Sem argumento, faça `readme` com as imagens e a demonstração que ele pedir, e ofereça o resto no fim. `all` faz os três documentos (o de quem usa só quando [user.md](references/user.md#quando-existe) diz que faz sentido). Com argumento, faça só aquela frente. Os passos 1 e 2 valem para todas, menos `sync`, que segue a própria página.
 
 | Frente | Entrega | Leia antes |
 |---|---|---|
-| `readme`, `docs` | `README.md`, `docs/*.md` | [writing.md](references/writing.md) e [style.md](references/style.md) |
+| `readme` | `README.md` | [readme.md](references/readme.md), [writing.md](references/writing.md) e [style.md](references/style.md) |
+| `docs` | A documentação técnica, em `docs/technical/` | [technical.md](references/technical.md), [writing.md](references/writing.md) e [style.md](references/style.md) |
+| `user` | A documentação de quem usa, em `docs/user/` | [user.md](references/user.md) e [style.md](references/style.md) |
 | `images`, `social` | banner, diagramas, capturas, imagem de compartilhamento | [images.md](references/images.md) |
 | `demo` | GIF, MP4 e quadro parado | [motion.md](references/motion.md) |
 | `pdf`, `slides` | `docs/*.pdf` | [documents.md](references/documents.md) |
@@ -53,9 +55,9 @@ Sem argumento, faça `readme` com as imagens e a demonstração que ele pedir, e
 
 5. **Olhar.** Abra cada PNG, quadros do começo, do meio e do fim de cada GIF e vídeo, e as páginas do PDF. Procure texto cortado, sobreposição, seta solta, fonte trocada, dado pessoal e imagem que serviria para qualquer projeto. Achou, corrija a fonte e gere de novo.
 
-6. **Ler como quem chega.** Releia o README do início, sem usar nada do que você sabe do código, e faça a conferência de [writing.md](references/writing.md#conferir-a-explicação). Pergunta do roteiro à mostra, termo sem explicação, motivo sem prova ou fluxo em uma linguagem só: volte ao passo 4.
+6. **Ler como quem chega.** Releia cada documento do início, como o leitor dele (quem chega ao repositório, quem mantém, quem usa o produto), sem usar nada do que você sabe do código. Faça a conferência da referência de cada um e, no README e na documentação técnica, a de [writing.md](references/writing.md#conferir-a-explicação). Pergunta do roteiro à mostra, termo sem explicação, motivo sem prova ou fluxo em uma linguagem só: volte ao passo 4.
 
-7. **Conferir.** Execute os comandos do README na ordem em que aparecem, em uma cópia limpa quando der, e rode `node scripts/check.mjs README.md docs/*.md` e `node scripts/prose.mjs README.md docs/*.md` (com o caminho desta pasta). *Pronto quando os comandos funcionam, os dois scripts passam e cada aviso foi relido.*
+7. **Conferir.** Execute os comandos do README na ordem em que aparecem, em uma cópia limpa quando der, e rode `node scripts/check.mjs README.md $(find docs -name '*.md')` e `node scripts/prose.mjs README.md $(find docs -name '*.md')` (com o caminho desta pasta). *Pronto quando os comandos funcionam, os dois scripts passam e cada aviso foi relido.*
 
 8. **Ligar ao código.** Crie ou atualize `docs/showcase.json`, como em [sync.md](references/sync.md#criar-no-fim-da-primeira-documentação). Com ele, os hooks avisam quando o código muda e a documentação não. *Pronto quando `drift.mjs status` responde `ok`.*
 

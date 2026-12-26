@@ -2,6 +2,17 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 33.0.0 (2026-12-26)
+
+A project-showcase faz três documentos, na identidade do projeto, e a documentação entra no plano ([decisão 050](decisoes/050-showcase-tres-documentos.md)).
+
+- **README** (`references/readme.md`): as perguntas do About READMEs, do GitHub, e a ordem do Standard Readme e do Make a README. Termina com links para os outros documentos.
+- **Documentação técnica** (`references/technical.md`, em `docs/technical/`): as regras de negócio com exemplo, R-xx e teste; a arquitetura com os níveis do C4; a operação; a referência; e as decisões importantes, que apontam para os ADRs. A estrutura parte do arc42.
+- **Documentação de quem usa** (`references/user.md`, em `docs/user/`): só quando o produto tem alguém usando uma interface. Primeiros passos, uma página por tarefa e problemas comuns, em linguagem simples, pelo Diátaxis e pela Nielsen Norman Group. A skill ganha a frente `user`.
+- **Identidade:** os três documentos seguem o `identity.md`. O `writing.md` fica com o que é comum.
+- **No plano:** a documentação é uma issue do plano, na trilha Básico, antes da primeira publicação. A Lead diz quais documentos o projeto terá.
+- **Versão maior:** muda quando a documentação nasce, uma regra do núcleo 01.
+
 ## 32.0.0 (2026-12-26)
 
 Papéis e sessões revisados no ponto 4 da revisão ([decisão 049](decisoes/049-papeis-e-sessoes.md)).

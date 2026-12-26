@@ -78,7 +78,7 @@ Os harnesses citavam as skills sem mandar carregá-las, e a lista de skills usad
 
 ### Como a documentação acompanha o código
 
-O README do produto nasce com a `metodo:project-showcase`, depois da primeira entrega. O arquivo `docs/showcase.json` liga cada seção ao código que ela explica. Quando o código muda e o texto não, um hook recusa o `git push` até a seção ser conferida. Este README segue a mesma regra.
+A `metodo:project-showcase` faz três documentos do produto, todos com a identidade visual dele: o README, a documentação técnica (regras de negócio, arquitetura e decisões) e, quando há alguém usando uma interface, a documentação de quem usa. Eles nascem numa issue do plano, antes da primeira publicação ([decisão 050](decisoes/050-showcase-tres-documentos.md)). O arquivo `docs/showcase.json` liga cada seção ao código que ela explica. Quando o código muda e o texto não, um hook recusa o `git push` até a seção ser conferida. Este README segue a mesma regra.
 
 ## Quem aprova o quê
 

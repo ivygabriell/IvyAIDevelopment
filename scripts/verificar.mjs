@@ -1630,6 +1630,10 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   const sec48 = (b48.split('### 4. Escreva pelos princípios')[1] || '').split('\n### ')[0];
   const cc = sec48.indexOf('#### Clean Code, o principal'), dem = sec48.indexOf('#### Os demais princípios');
   checar('048: o Clean Code tem a sua seção, antes e separada dos demais princípios', cc >= 0 && dem > cc && !/SOLID/.test(sec48.slice(cc, dem)));
+  const cc48 = sec48.slice(cc, dem);
+  checar('048: o Clean Code segue o livro (escoteiro, Demeter, classes, exceções sem null, F.I.R.S.T.)', ['escoteiro', 'Demeter', 'coesas', '`null`', 'F.I.R.S.T.'].every((t) => cc48.includes(t)));
+  checar('048: o Clean Code não conflita com as skills (escopo, código morto, DAMP, tamanho, convenção)', ['Notei, mas não toquei', 'pergunte à Lead antes de apagar', 'DAMP', 'não pelo número de linhas', 'convenção'].every((t) => cc48.includes(t)));
+  checar('048: a referência da Builder liga cada regra ao capítulo do livro', ['cap. 1', 'cap. 2', 'cap. 3', 'cap. 4', 'cap. 6', 'cap. 7', 'cap. 9', 'cap. 10'].every((t) => ler('modelos/referencias/builder.md').includes(t)));
   checar('048: os demais princípios ficam enxutos (uma linha cada)', sec48.slice(dem).split('\n').filter((l) => l.startsWith('- ')).length <= 6);
   checar('048: a Builder respeita a regra da dependência no código', /Clean Architecture/.test(sec48.slice(dem)) && /regra da dependência/.test(sec48));
   const est48 = (a48.split('### 4. Escolha o estilo e a stack')[1] || '').split('\n### ')[0];

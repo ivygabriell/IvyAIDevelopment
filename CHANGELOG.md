@@ -7,6 +7,7 @@ Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quan
 Clean Code como princípio principal e Clean Architecture como base de toda arquitetura ([decisão 048](decisoes/048-clean-code-e-clean-architecture.md)).
 
 - **Builder:** o passo 4 separa o Clean Code ("o principal", em toda linha) dos demais princípios, que ficam enxutos, uma linha cada: Clean Architecture no código, SOLID, POO conforme o cenário, design patterns e o estilo da linguagem.
+- **Clean Code fiel ao livro e sem conflito com as skills:** regra do escoteiro, nomes, funções, efeitos, comentários, Lei de Demeter, erros sem `null`, classes coesas, duplicação e testes F.I.R.S.T., cada uma ligada ao capítulo na referência. Onde o livro encontra uma skill do Addy, o texto diz como se conciliam: o escoteiro só no código da tarefa, o código morto com pergunta antes de apagar, DAMP nos testes, a função dividida pela responsabilidade e o erro pela convenção da linguagem.
 - **Architect:** a Clean Architecture é a base de todo projeto: entidades, casos de uso, adaptadores de interface e frameworks e drivers, com a regra da dependência. Hexagonal e camadas saem do catálogo, porque são formas da mesma ideia. O catálogo fica com as formas de distribuir o sistema: monolito modular, microsserviços, orientado a eventos, CQRS e web, fila e worker.
 - **Fonte:** The Clean Architecture, de Robert C. Martin.
 - **Versão menor:** ajusta os harnesses da Builder e do Architect e a Fase 2.

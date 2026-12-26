@@ -79,14 +79,14 @@
       ],
       "seen": {
         "modelos/agentes/architect.md": "0f9527b031e5",
-        "modelos/agentes/builder.md": "860fd786cb8f",
+        "modelos/agentes/builder.md": "452cfa5a4d66",
         "modelos/agentes/designer.md": "8816af81b3c6",
         "modelos/agentes/lead.md": "8badc2c906cd",
         "modelos/agentes/product.md": "1aa819fa93eb",
         "nucleo/02-sessoes-e-papeis.md": "8906099ac802"
       },
       "text": "07d9a3beb19a",
-      "note": "os papéis não mudaram; só os princípios da Builder e a base do Architect"
+      "note": "os papéis não mudaram; só o texto do Clean Code da Builder"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",
@@ -188,13 +188,13 @@
       "seen": {
         "fontes.json": "1b9bc6a871dc",
         "modelos/referencias/architect.md": "ca563b035f4c",
-        "modelos/referencias/builder.md": "5b14a231a27c",
+        "modelos/referencias/builder.md": "f2ce8ad68c32",
         "modelos/referencias/designer.md": "6be4bcb7266a",
         "modelos/referencias/lead.md": "23d3db399005",
         "modelos/referencias/product.md": "ba3b687df5d4"
       },
       "text": "fdcd22312e3a",
-      "note": "as skills não mudaram; as fontes novas são o livro e o artigo de Robert C. Martin"
+      "note": "as skills não mudaram; a referência só ganhou os capítulos do livro"
     },
     {
       "doc": "docs/reference.md#o-que-o-gerador-cria",

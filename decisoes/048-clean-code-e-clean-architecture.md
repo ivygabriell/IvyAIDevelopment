@@ -22,6 +22,13 @@ A decisão 046 pôs Clean Code, SOLID, POO e padrões juntos, no mesmo nível. A
 3. **O catálogo de estilos passa a tratar só de como distribuir o sistema:** monolito modular, microsserviços, orientado a eventos, CQRS e web, fila e worker. Hexagonal e camadas saem, porque são formas da mesma ideia da Clean Architecture. A arquitetura hexagonal continua citada na referência, como origem das portas e dos adaptadores.
 4. **Cada projeto continua decidindo** como distribuir o sistema e a stack, num ADR.
 
+5. **O Clean Code segue o livro sem conflitar com as skills.** Cada regra é ligada ao capítulo na referência. Onde o livro e uma skill do Addy se tocam, a regra traz a conciliação:
+   - a regra do escoteiro vale só no código que a tarefa já muda, como pede a disciplina de escopo de `incremental-implementation`;
+   - o código que a mudança deixou sem uso é listado, e a Builder pergunta antes de apagar, como em `code-review-and-quality`;
+   - nos testes, a clareza vem antes de evitar repetição (DAMP, `test-driven-development`);
+   - a função se divide pela responsabilidade, não pelo número de linhas (`code-simplification`);
+   - o erro segue a convenção da linguagem: exceção, `Result` ou erro retornado.
+
 ## Alternativas consideradas
 
 - **Clean Architecture como mais um estilo do catálogo:** a pessoa preferiu que seja a base, para todo projeto ter a mesma organização interna.

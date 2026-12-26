@@ -46,15 +46,18 @@ O principal é o Clean Code, que vale em toda linha. Os demais princípios compl
 
 #### Clean Code, o principal
 
-- **Nomes** que dizem a intenção, sem `data`, `temp` ou abreviação.
-- **Funções** pequenas, que fazem uma coisa só, num nível de abstração, com poucos parâmetros e sem booleano solto.
-- **Sem efeito escondido:** uma função chamada `get` não altera estado.
-- **Comentário** só para o porquê; o código diz o quê.
-- **Erro** tratado de forma explícita, nunca engolido.
-- **Sem código morto nem duplicado.**
-- **Testes limpos,** com as mesmas regras do código (passo 5).
+Segue o livro *Clean Code*, de Robert C. Martin, sem conflitar com as skills do Addy: onde os dois se tocam, a linha diz como se conciliam.
 
-As regras vêm do livro *Clean Code*, de Robert C. Martin, e de `code-simplification` e do eixo de legibilidade de `code-review-and-quality`.
+- **Regra do escoteiro:** deixe melhor o código que a sua tarefa já está mudando. O que fica fora dela vai para "Notei, mas não toquei", como pede a disciplina de escopo de `incremental-implementation`.
+- **Nomes** que dizem a intenção, sem palavras de ruído (`data`, `info`, `temp`) nem abreviação.
+- **Funções** pequenas, que fazem uma coisa só, num nível de abstração, com poucos parâmetros e sem booleano solto. Divida pela responsabilidade, não pelo número de linhas: extrair só para encurtar espalha a lógica, como alerta `code-simplification`.
+- **Sem efeito escondido:** uma função chamada `get` não altera estado.
+- **Comentário** explica a intenção, avisa de uma consequência ou registra o que falta fazer; o resto, o código diz. Antes de comentar um trecho confuso, reescreva-o.
+- **Objetos sem encadeamento:** pela Lei de Demeter, um módulo fala com os vizinhos diretos, sem atravessar o interior de outro objeto (`a.b().c().d()`).
+- **Erro** tratado de forma explícita, nunca engolido: exceção, `Result` ou erro retornado, conforme a convenção da linguagem e do projeto. Não retorne nem passe `null` quando houver alternativa (valor vazio, opcional).
+- **Classes** pequenas e coesas: poucos campos, e os métodos usam esses campos.
+- **Sem duplicação** no código de produção. O código que a sua mudança deixou sem uso, liste e pergunte à Lead antes de apagar, como pede `code-review-and-quality`; o código morto que já existia vai para "Notei, mas não toquei".
+- **Testes limpos,** F.I.R.S.T. (rápidos, independentes, repetíveis, que se verificam sozinhos e escritos junto com o código) e um conceito por teste. Nos testes, a clareza vem antes de evitar repetição (DAMP, passo 5).
 
 #### Os demais princípios
 

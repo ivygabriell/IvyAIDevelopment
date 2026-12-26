@@ -3,10 +3,57 @@
   "tagline": "Agentes constroem o seu produto em tarefas pequenas. O que tem impacto espera por você.",
   "lang": "pt-BR",
   "tone": "direto e neutro, com termos técnicos explicados",
-  "motif": "linhas de PR que chegam à main, com um selo amarelo onde a pessoa aprova",
-  "colors": { "bg": "#ffffff", "surface": "#f6f8fa", "ink": "#1f2328", "muted": "#59636e", "line": "#d0d7de", "accent": "#5b6bd5", "onAccent": "#ffffff", "gate": "#fff4cf", "gateLine": "#93741d", "basic": "#318458" },
-  "dark": { "bg": "#0d1117", "surface": "#161b22", "ink": "#e6edf3", "muted": "#9198a1", "line": "#30363d", "accent": "#8c9bff", "onAccent": "#0d1117", "gate": "#332a0a", "gateLine": "#d4a72c", "basic": "#3fb96f" },
-  "fonts": { "heading": "-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif", "body": "-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif", "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" },
-  "radius": "12px",
-  "sources": { "colors": "imagens/fluxo.svg", "fonts": "imagens/fluxo.svg", "motif": "imagens/fluxo.svg (selos Você aprova) e decisoes/034-aprovacao-so-no-que-e-maior.md" }
+  "motif": "os quatro bots do portfólio (Lead, Designer, Builder e Revisão) sobre o chão, ao lado da linha que leva os PRs até a main, com o selo amarelo onde a pessoa aprova",
+  "colors": {
+    "bg": "#FBF7F0",
+    "surface": "#F4EDE2",
+    "ink": "#1B1613",
+    "muted": "#655A51",
+    "line": "#E8DECF",
+    "accent": "#F24A1D",
+    "onAccent": "#1B1613",
+    "card": "#FFFFFF",
+    "trace": "#8A7E73",
+    "accentText": "#A82C0B",
+    "lead": "#1B1613",
+    "designer": "#F0B323",
+    "builder": "#2D4FD1",
+    "review": "#1E7A57",
+    "basicBg": "#D5EDE2",
+    "standardBg": "#DCE3FB",
+    "deepBg": "#FFE2D6",
+    "gateBg": "#FCEFCB"
+  },
+  "dark": {
+    "bg": "#1B1613",
+    "surface": "#26201B",
+    "ink": "#FBF7F0",
+    "muted": "#CBBCA9",
+    "line": "#3B332D",
+    "accent": "#F24A1D",
+    "onAccent": "#1B1613",
+    "card": "#26201B",
+    "trace": "#8A7E73",
+    "accentText": "#F24A1D",
+    "lead": "#1B1613",
+    "designer": "#F0B323",
+    "builder": "#2D4FD1",
+    "review": "#1E7A57",
+    "basicBg": "#1B3A2E",
+    "standardBg": "#1F2A55",
+    "deepBg": "#4A2114",
+    "gateBg": "#47360B"
+  },
+  "fonts": {
+    "heading": "Figtree, system-ui, sans-serif",
+    "body": "Figtree, system-ui, sans-serif",
+    "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    "files": [{ "family": "Figtree", "weight": "300 900", "path": "fontes/figtree.woff2" }]
+  },
+  "radius": "18px",
+  "sources": {
+    "colors": "design system do portfólio da pessoa (FigCraft, página D3 · Identidade, e tokens.css do site); basicBg, standardBg e deepBg vêm dos tons 100 da identidade anterior do mesmo arquivo; gateBg e o tema escuro são derivados, porque o portfólio só tem tema claro",
+    "fonts": "design system do portfólio (Figtree, variável de 300 a 900, licença OFL em fontes/OFL.txt)",
+    "motif": "seção Quem constrói do portfólio (os quatro bots sobre o chão) e decisão 034 (o selo amarelo onde a pessoa aprova)"
+  }
 }

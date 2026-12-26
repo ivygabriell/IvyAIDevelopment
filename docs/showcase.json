@@ -175,10 +175,10 @@
         "CLAUDE.md"
       ],
       "seen": {
-        "CLAUDE.md": "2322dc06904b",
+        "CLAUDE.md": "b65c624e8922",
         "nucleo/04-referencias-e-engenharia-reversa.md": "607f2f619299"
       },
-      "text": "d4182555b166"
+      "text": "dc495e6ab4e1"
     },
     {
       "doc": "docs/reference.md#skills",
@@ -230,10 +230,170 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "imagens/fluxo.svg": "3f7501fe0aee"
+        "imagens/fluxo.svg": "18c11664416e"
       },
-      "text": "4b12da7130c9",
-      "note": "as figuras só trocaram o nome da ferramenta; a identidade é a mesma"
+      "text": "d9a8324332a7"
+    },
+    {
+      "doc": "docs/technical/overview.md",
+      "covers": [
+        "fontes.json",
+        "CLAUDE.md"
+      ],
+      "media": [
+        "imagens/contexto.svg"
+      ],
+      "seen": {
+        "CLAUDE.md": "b65c624e8922",
+        "fontes.json": "1b9bc6a871dc"
+      },
+      "text": "b929e610c34e",
+      "note": "o CLAUDE.md só ganhou as pastas novas de docs/ na estrutura; as restrições não mudaram"
+    },
+    {
+      "doc": "docs/technical/business-rules.md",
+      "covers": [
+        "modelos/aprovacoes.json",
+        "modelos/politica-de-integracao.mjs",
+        "modelos/hooks/{guardar-integracao,registrar-aprovacao,registrar-skill,registro}.mjs",
+        "skills/project-showcase/hooks.json"
+      ],
+      "seen": {
+        "modelos/aprovacoes.json": "ea5ae9af3fc2",
+        "modelos/hooks/guardar-integracao.mjs": "60706aba4f54",
+        "modelos/hooks/registrar-aprovacao.mjs": "a99917006c1d",
+        "modelos/hooks/registrar-skill.mjs": "4ae7d0b2b8db",
+        "modelos/hooks/registro.mjs": "a09169874a36",
+        "modelos/politica-de-integracao.mjs": "4d32e0c62971",
+        "skills/project-showcase/hooks.json": "0ee6050a6dfa"
+      },
+      "text": "fd6ffd5615ea"
+    },
+    {
+      "doc": "docs/technical/architecture.md",
+      "covers": [
+        "scripts/novo-projeto.sh",
+        "scripts/atualizar-fontes.mjs",
+        "modelos/hooks/hooks.json",
+        "skills/project-showcase/hooks.json",
+        "skills/*/SKILL.md"
+      ],
+      "media": [
+        "imagens/conteineres.svg",
+        "imagens/caminho-do-pr.svg"
+      ],
+      "seen": {
+        "modelos/hooks/hooks.json": "44a3aefd268e",
+        "scripts/atualizar-fontes.mjs": "37563d07743e",
+        "scripts/novo-projeto.sh": "5eb08129c8f3",
+        "skills/atualizar-projeto/SKILL.md": "bd751ead9d37",
+        "skills/consultar/SKILL.md": "8575694867a9",
+        "skills/lead/SKILL.md": "60ec8fd0fca8",
+        "skills/novo-projeto/SKILL.md": "3f51c1e66c25",
+        "skills/project-showcase/SKILL.md": "1af750b05669",
+        "skills/project-showcase/hooks.json": "0ee6050a6dfa"
+      },
+      "text": "c806e2ff040a"
+    },
+    {
+      "doc": "docs/technical/operations.md",
+      "covers": [
+        "scripts/atualizar-fontes.mjs"
+      ],
+      "seen": {
+        "scripts/atualizar-fontes.mjs": "37563d07743e"
+      },
+      "text": "8c11c5f28421"
+    },
+    {
+      "doc": "docs/user/getting-started.md",
+      "covers": [
+        "scripts/novo-projeto.sh",
+        "skills/{novo-projeto,lead}/SKILL.md",
+        "modelos/aprovacoes.json"
+      ],
+      "media": [
+        "imagens/fluxo.svg"
+      ],
+      "seen": {
+        "modelos/aprovacoes.json": "ea5ae9af3fc2",
+        "scripts/novo-projeto.sh": "5eb08129c8f3",
+        "skills/lead/SKILL.md": "60ec8fd0fca8",
+        "skills/novo-projeto/SKILL.md": "3f51c1e66c25"
+      },
+      "text": "8a55e18d09bc"
+    },
+    {
+      "doc": "docs/user/how-to/aprovar-o-plano.md",
+      "covers": [
+        "modelos/hooks/registrar-aprovacao.mjs",
+        "modelos/hooks/guardar-integracao.mjs"
+      ],
+      "seen": {
+        "modelos/hooks/guardar-integracao.mjs": "60706aba4f54",
+        "modelos/hooks/registrar-aprovacao.mjs": "a99917006c1d"
+      },
+      "text": "ef2a93acc715"
+    },
+    {
+      "doc": "docs/user/how-to/aprovar-um-pr.md",
+      "covers": [
+        "modelos/hooks/registrar-aprovacao.mjs",
+        "modelos/hooks/guardar-integracao.mjs"
+      ],
+      "seen": {
+        "modelos/hooks/guardar-integracao.mjs": "60706aba4f54",
+        "modelos/hooks/registrar-aprovacao.mjs": "a99917006c1d"
+      },
+      "text": "b034c2f78cef"
+    },
+    {
+      "doc": "docs/user/how-to/abrir-sessoes-sem-o-orca.md",
+      "covers": [
+        "modelos/prompt-builder.md",
+        "modelos/nova-tarefa.sh",
+        "modelos/agentes/lead.md"
+      ],
+      "seen": {
+        "modelos/agentes/lead.md": "fe110faf9b5b",
+        "modelos/nova-tarefa.sh": "8f99503ce71e",
+        "modelos/prompt-builder.md": "e53248c194f7"
+      },
+      "text": "f9cb30690a8c"
+    },
+    {
+      "doc": "docs/user/how-to/acompanhar-no-jira.md",
+      "covers": [
+        "modelos/agentes/lead.md",
+        "modelos/CLAUDE-projeto.md"
+      ],
+      "seen": {
+        "modelos/CLAUDE-projeto.md": "2075f6cf1c6c",
+        "modelos/agentes/lead.md": "fe110faf9b5b"
+      },
+      "text": "c5a16e9ed86a"
+    },
+    {
+      "doc": "docs/user/how-to/atualizar-um-projeto.md",
+      "covers": [
+        "skills/atualizar-projeto/SKILL.md"
+      ],
+      "seen": {
+        "skills/atualizar-projeto/SKILL.md": "bd751ead9d37"
+      },
+      "text": "e5e0dd37b3d7"
+    },
+    {
+      "doc": "docs/user/troubleshooting.md",
+      "covers": [
+        "modelos/hooks/guardar-integracao.mjs",
+        "modelos/politica-de-integracao.mjs"
+      ],
+      "seen": {
+        "modelos/hooks/guardar-integracao.mjs": "60706aba4f54",
+        "modelos/politica-de-integracao.mjs": "4d32e0c62971"
+      },
+      "text": "c1fd73b56ea0"
     }
   ]
 }

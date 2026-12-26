@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 33.1.0 (2026-12-26)
+
+O método passa pela própria `project-showcase`, com a identidade visual do portfólio da pessoa.
+
+- **Identidade:** `imagens/src/identity.json` usa o design system do portfólio, lido no FigCraft. As cores são o papel, a tinta, o laranja de sinal e os quatro bots (Lead, Designer, Builder e Revisão). A letra é a Figtree, embutida nas figuras, com a licença OFL em `imagens/src/fontes/`.
+- **Figuras:** `imagens/src/figuras.mjs` gera o banner, as cinco figuras do README e os diagramas de contexto e de contêineres, nos temas claro e escuro. A demonstração em GIF foi regravada.
+- **Documentação técnica** (`docs/technical/`): visão geral, oito regras de negócio com exemplo e prova, arquitetura com os fluxos, decisões importantes, operação e glossário. Duas regras ficam marcadas como sem verificação própria.
+- **Documentação de quem usa** (`docs/user/`): primeiros passos, cinco guias de tarefa, problemas comuns e glossário.
+- **README:** a seção Documentação e o banner novo.
+
 ## 33.0.0 (2026-12-26)
 
 A project-showcase faz três documentos, na identidade do projeto, e a documentação entra no plano ([decisão 050](decisoes/050-showcase-tres-documentos.md)).

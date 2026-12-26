@@ -21,7 +21,7 @@ O que não está em nenhum desses arquivos nem foi visto rodando vira pergunta p
 
 ## Os arquivos
 
-Ficam em `docs/technical/`, com um índice em `docs/technical/README.md`. Crie só o que tem conteúdo real.
+Ficam em `docs/technical/`, com um índice em `docs/technical/README.md`. Crie só o que tem conteúdo real. Cada página sai também em PDF, com o mesmo nome, em `docs/technical/pdf/`, gerada como em [documents.md](documents.md#pdf-da-documentação).
 
 | Arquivo | O que responde | Mídia |
 |---|---|---|

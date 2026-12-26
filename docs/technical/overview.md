@@ -4,13 +4,13 @@ O IvyAIDevelopment é um método para construir software com agentes no Claude C
 
 ![Diagrama de contexto. Você pede, responde e aprova na sessão da Lead, dentro do Claude Code com o plugin metodo. Abaixo, quatro sistemas: o GitHub, o Agent Skills, a security-audit e, por MCP, o FigCraft, o Jira e o Orca.](../../imagens/contexto.svg)
 
-## Quem usa
+## Para quem é
 
 - **A pessoa dona do produto.** Conversa só com a Lead, aprova o desenho das telas e o plano, e escreve `aprovo #N` nos PRs que saíram do plano.
 - **As sessões do Claude Code.** A Lead, o Designer, as Builders e a Auditoria leem os harnesses e as referências da cópia instalada do plugin. Os hooks do plugin conferem o que elas fazem.
 - **Quem mantém este repositório.** Muda o método por PR, com o verificador verde, como em [operations.md](operations.md).
 
-## O que o método exige de qualidade
+## Requisitos de qualidade
 
 O verificador, `node scripts/verificar.mjs`, roda no CI a cada PR. Ele e o hook da documentação conferem estes requisitos:
 

@@ -2,7 +2,7 @@
 
 O método não roda num servidor. Ele é publicado como versão do plugin, e quem o usa recebe a versão nova com `/plugin update`. Operar é levar uma mudança até a `main` sem quebrar os projetos que já o usam.
 
-## Como uma mudança entra
+## O caminho de uma mudança
 
 1. **Uma branch por mudança**, nunca um commit direto na `main`.
 2. **O teste antes do texto.** A verificação nova entra em `scripts/verificar.mjs` e falha antes da mudança.
@@ -38,17 +38,18 @@ O SHA de cada fonte fica em `fontes.json`, e todo link fixado e o `.claude-plugi
 node scripts/atualizar-fontes.mjs --verificar   # diz se o Addy ou a Cloudflare mudaram, sem tocar em nada
 ```
 
-## Figuras e demonstração
+## Figuras, PDFs e demonstração
 
 As figuras do README e desta documentação saem de [`imagens/src/`](../../imagens/src/). Quando a identidade ou o texto de uma figura muda, gere de novo e confira cada uma nos temas claro e escuro:
 
 ```bash
 node skills/project-showcase/scripts/identity.mjs imagens/src/identity.json   # identity.css
 node imagens/src/figuras.mjs                                                  # banner, figuras e diagramas
+node imagens/src/pdfs.mjs                                                     # um PDF por página, em docs/technical/pdf/ e docs/user/pdf/
 bash imagens/src/gravar.sh                                                    # a demonstração em GIF
 ```
 
-`gravar.sh` precisa de Node 22, Google Chrome e `ffmpeg`. Ele cria um projeto de teste em `tmp/`, roda a política de verdade nele e apaga a pasta no fim.
+Depois de mudar qualquer página da documentação, rode `pdfs.mjs` de novo: o verificador recusa página sem o seu PDF. `gravar.sh` precisa de Node 22, Google Chrome e `ffmpeg`. Ele cria um projeto de teste em `tmp/`, roda a política de verdade nele e apaga a pasta no fim.
 
 ## Recuperar
 

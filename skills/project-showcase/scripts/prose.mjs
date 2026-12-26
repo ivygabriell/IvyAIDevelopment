@@ -28,6 +28,14 @@ for (const f of files) {
   const line = (i) => md.slice(0, i).split('\n').length;
   const say = (kind, i, why, text) => console.log(`${kind} ${f}${i == null ? '' : `:${line(i)}`}  ${why}${text ? `  «${text.trim().replace(/\s+/g, ' ').slice(0, 90)}»` : ''}`);
   for (const [why, re] of ERRORS) for (const m of md.matchAll(re)) { errors++; say('erro ', m.index, why, m[0].length < 4 ? md.slice(Math.max(0, m.index - 25), m.index + 25) : m[0]); }
+  // As perguntas do roteiro guiam quem escreve e nunca aparecem: nenhum título é pergunta, e no README do projeto
+  // nenhum título começa por palavra de pergunta ("Como funciona", "Quem faz o quê").
+  const readme = /(?:^|\/)README\.md$/i.test(f) && !/(?:^|\/)docs\//.test(f);
+  const QUESTION = /^(?:como|quem|quanto|quantos|quantas|qual|quais|por que|porque|onde|quando|what|why|how|who|where|when)(?![\p{L}])/iu;
+  for (const m of md.matchAll(/^#{1,6}[ \t]+(.+)$/gm)) {
+    const h = m[1].trim();
+    if (h.endsWith('?') || (readme && QUESTION.test(h))) { errors++; say('erro ', m.index, 'título em forma de pergunta: diga o assunto ou a resposta', h); }
+  }
 
   const words = (md.match(/[\p{L}\p{N}]+/gu) ?? []).length;
   const links = [...md.matchAll(LINK)];

@@ -106,37 +106,19 @@ function botsDaEquipe(svg) {
 
 // O banner: o nome, a frase, os quatro bots sobre o chão e as linhas dos PRs até a main.
 function banner() {
+  // A composição segue a prévia de compartilhamento e a seção "Quem constrói" do portfólio:
+  // o nome em duas linhas, enorme, com letras nas cores dos papéis, e os bots grandes ao lado.
   const L = 1280;
-  const A = 440;
-  const papeis = [['lead', 'Lead', 'planeja'], ['designer', 'Designer', 'desenha'], ['builder', 'Builder', 'constrói'], ['review', 'Revisão', 'confere']];
-  const bots = papeis.map(([p, nome, verbo], i) => {
-    const cx = 92 + i * 132;
-    return `${bot(p, cx, 300, 34)}<text class="papel" x="${cx - 34}" y="372">${nome}</text><text class="verbo" x="${cx - 34}" y="394">${verbo}</text>`;
-  }).join('\n');
-  const prs = [
-    ['#10 filtro', 86, 'ok'],
-    ['#11 teste', 166, 'ok'],
-    ['#12 login', 246, 'espera'],
-    ['#13 texto', 326, 'ok'],
-  ];
-  const MAIN = { x: 1182, y: 206, r: 64 };
-  const linhas = prs.map(([rotulo, y, estado]) => {
-    const fim = `C 1066 ${y} 1066 ${MAIN.y} ${MAIN.x - MAIN.r - 4} ${MAIN.y}`;
-    const pilula = `<rect class="pr" x="736" y="${y - 20}" width="150" height="40" rx="20"/><text class="prt" x="811" y="${y + 7}" text-anchor="middle">${rotulo}</text>`;
-    if (estado === 'ok') return `<path class="ligada" d="M 886 ${y} H 960 ${fim}"/>${pilula}`;
-    return `<path class="ligada" d="M 886 ${y} H 900"/><path class="solta" d="M 1036 ${y} ${fim}"/>${pilula}<rect class="selo" x="900" y="${y - 22}" width="136" height="44" rx="22"/><text class="selot" x="968" y="${y + 7}" text-anchor="middle">aprovo #12</text>`;
-  }).join('\n');
+  const A = 560;
+  const bots = ['lead', 'designer', 'builder', 'review'].map((p, i) => bot(p, 778 + i * 132, 130, 58)).join('');
   const cores = (t) => `.fundo{fill:${t.bg}}.frame{fill:none;stroke:${t.line}}
 text{font-family:${FAMILIA};fill:${t.ink}}
-.nome{font-size:80px;font-weight:900;letter-spacing:-.045em}.frase{font-size:25px;fill:${t.muted}}
-.papel{font-size:19px;font-weight:700;letter-spacing:-.01em}.verbo{font-size:15px;fill:${t.muted}}
-.chao{stroke:${t.ink};stroke-width:3}
-.pr{fill:${t.card};stroke:${t.ink};stroke-width:2}.prt{font-family:${MONO};font-size:18px;font-weight:600}
-.ligada{fill:none;stroke:${t.ink};stroke-width:2.5}.solta{fill:none;stroke:${t.trace};stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round}
-.selo{fill:${t.designer};stroke:${t === D ? t.designer : t.ink};stroke-width:2}.selot{font-size:19px;font-weight:800;fill:#1B1613}
-.main{fill:${t.accent}}.maint{font-size:30px;font-weight:900;letter-spacing:-.03em;fill:#1B1613}
+.nome{font-size:168px;font-weight:900;letter-spacing:-.035em}.sinal{fill:${t.accent}}
+.v{fill:${t.designer};stroke:${t === D ? t.designer : t.ink};stroke-width:2}.p{fill:${t.builder}}.t{fill:${t.review}}
+.frase{font-size:30px;font-weight:700;letter-spacing:-.015em}.apoio{font-size:21px;fill:${t.muted}}
+.cmd{font-family:${MONO};font-size:34px;font-weight:700}.cursor{fill:${t.accent}}
 ${botCss(t)}`;
-  const desc = 'Os quatro agentes do método, Lead, Designer, Builder e Revisão, desenhados como os bots do portfólio, ficam sobre o chão. À direita, quatro PRs seguem por linhas até o disco laranja da main. O filtro, o teste e o texto chegam direto. O login para no selo amarelo aprovo #12, à espera da pessoa.';
+  const desc = 'IVYAI em laranja e DEVELOPMENT em preto, em letras enormes, com o V, o P e o T nas cores da Designer, da Builder e da Revisão. Ao lado de IVYAI, os quatro bots do método: Lead, Designer, Builder e Revisão. Embaixo, a frase do método e o comando aprovo #12, que a pessoa escreve para o PR do login entrar na main.';
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${A}" viewBox="0 0 ${L} ${A}" role="img" aria-labelledby="titulo descricao">
 <title id="titulo">IvyAIDevelopment</title>
 <desc id="descricao">${desc}</desc>
@@ -147,19 +129,33 @@ ${cores(C)}
 ${cores(D)}}
 </style>
 <rect class="fundo" width="${L}" height="${A}" rx="28"/><rect class="frame" x="0.5" y="0.5" width="${L - 1}" height="${A - 1}" rx="28"/>
-<text class="nome" x="50" y="124">IvyAIDevelopment</text>
-<text class="frase" x="54" y="174">Agentes constroem o seu produto em tarefas pequenas.</text>
-<text class="frase" x="54" y="208">O que tem impacto espera por você.</text>
-<path class="chao" d="M 52 336 H 600"/>
+<text class="nome sinal" x="44" y="194">IVYAI</text>
 ${bots}
-${linhas}
-<circle class="main" cx="${MAIN.x}" cy="${MAIN.y}" r="${MAIN.r}"/><text class="maint" x="${MAIN.x}" y="${MAIN.y + 10}" text-anchor="middle">main</text>
+<text class="nome" x="44" y="372">DE<tspan class="v">V</tspan>ELO<tspan class="p">P</tspan>MEN<tspan class="t">T</tspan></text>
+<text class="frase" x="50" y="458">Agentes constroem o seu produto em tarefas pequenas.</text>
+<text class="apoio" x="50" y="496">Só o que tem impacto espera por você.</text>
+<text class="cmd" x="1206" y="478" text-anchor="end"><tspan class="cursor">&gt;</tspan> aprovo #12</text>
+<rect class="cursor" x="1214" y="450" width="18" height="36"/>
 </svg>
 `;
   writeFileSync(join(IMAGENS, 'banner.svg'), svg);
   console.log('ok: imagens/banner.svg');
 }
 
+
+// A arte da capa dos PDFs: os quatro bots sobre o chão, sem texto, porque a capa já traz o título.
+function capa() {
+  const bots = ['lead', 'designer', 'builder', 'review'].map((p, i) => bot(p, 72 + i * 138, 90, 62)).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="170" viewBox="0 0 560 170" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Os quatro bots do método</title>
+<desc id="descricao">Lead, Designer, Builder e Revisão, desenhados como bots redondos, sobre uma linha de chão.</desc>
+<style>${botCss(C)}.chao{stroke:${C.ink};stroke-width:4}</style>
+${bots}<path class="chao" d="M 10 158 H 550"/>
+</svg>
+`;
+  writeFileSync(join(AQUI, 'capa.svg'), svg);
+  console.log('ok: imagens/src/capa.svg');
+}
 
 // Peças dos dois diagramas da documentação técnica, no mesmo vocabulário das figuras do README.
 const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -239,6 +235,7 @@ function conteineres() {
 }
 
 banner();
+capa();
 contexto();
 conteineres();
 for (const nome of ['fluxo.svg', 'caminho-do-pr.svg', 'trilhas.svg', 'aprovacao.svg']) restilizar(nome);

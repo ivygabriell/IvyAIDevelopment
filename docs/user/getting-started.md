@@ -15,7 +15,7 @@ Você precisa de:
 
 Se o produto tem telas, instale também o FigCraft, o app de desenho que o Designer usa.
 
-## 1. Instale o plugin
+## Instale o plugin
 
 No Claude Code, digite os três comandos, um de cada vez:
 
@@ -27,7 +27,7 @@ No Claude Code, digite os três comandos, um de cada vez:
 
 O `install` traz também o Agent Skills e a `security-audit`, as duas fontes de skills do método.
 
-## 2. Prepare o repositório do produto
+## Prepare o repositório do produto
 
 Abra o Claude Code na pasta do produto e digite:
 
@@ -46,7 +46,7 @@ Próximos passos:
   4. Abra a Lead com /metodo:lead (plugin metodo) e defina com ela o alvo da primeira entrega. Os hooks da política vêm do plugin.
 ```
 
-## 3. Diga onde ficam as partes sensíveis
+## Diga onde ficam as partes sensíveis
 
 Abra `processo/aprovacoes.json`. Cada área tem os caminhos de arquivo que a representam, como `**/auth/**` para o login. Ajuste os caminhos ao jeito como o seu código vai se organizar.
 
@@ -54,7 +54,7 @@ Abra `processo/aprovacoes.json`. Cada área tem os caminhos de arquivo que a rep
 
 Quando o PR toca um desses caminhos, ele espera a sua aprovação, a não ser que siga uma tarefa do plano que você já aprovou.
 
-## 4. Abra a Lead e faça o pedido
+## Abra a Lead e faça o pedido
 
 ```text
 /metodo:lead quero um site de agendamento para a minha barbearia, com login dos clientes
@@ -62,11 +62,11 @@ Quando o PR toca um desses caminhos, ele espera a sua aprovação, a não ser qu
 
 A Lead faz uma pergunta por vez, por exemplo se o cliente pode remarcar. Responda até ela fechar os requisitos. Ela também pergunta pela stack (linguagem, banco e hospedagem) e registra a escolha.
 
-## 5. Aprove as telas
+## Aprove as telas
 
 Se o produto tem telas, a Lead abre o Designer, que pede as suas referências e desenha no FigCraft. Ele mostra as telas e espera o seu aval. Só as telas aprovadas viram código.
 
-## 6. Aprove o plano
+## Aprove o plano
 
 A Lead divide o trabalho em tarefas, cada uma numa issue do GitHub, com os arquivos que ela pode tocar. O plano já traz a documentação, a auditoria de segurança e a publicação. Leia e responda, na sessão da Lead:
 
@@ -76,7 +76,7 @@ aprovo o plano
 
 A partir daí, a Lead abre uma Builder para cada tarefa pronta e integra sozinha todo PR que segue uma tarefa aprovada. Ela só volta a chamar você quando o plano muda ou quando um PR sai dele. O passo a passo está em [Aprovar o plano](how-to/aprovar-o-plano.md).
 
-## O que esperar depois
+## Depois do plano aprovado
 
 - A Lead manda um resumo a cada marco, com o que entrou e o que espera você.
 - Na lista de PRs do GitHub, a etiqueta `precisa-da-sua-aprovacao` mostra o que espera você, e `lead-integra` marca o resto.

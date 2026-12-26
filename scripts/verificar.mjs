@@ -140,7 +140,7 @@ const readme = ler('README.md');
   }
   const linhasReadme = readme.split('\n').length;
   checar('README: enxuto, com até 230 linhas', linhasReadme <= 230, `${linhasReadme} linhas`);
-  for (const sec of ['## Como funciona', '## Quanto cuidado cada tarefa recebe', '## Quem faz o quê', '## Quem aprova o quê'])
+  for (const sec of ['## Do pedido ao produto no ar', '## As três trilhas', '## Os papéis', '## A sua aprovação'])
     checar(`README: seção "${sec.slice(3)}"`, readme.includes(sec));
   checar('README: sem diagramas Mermaid (as imagens os substituem)', !readme.includes('```mermaid'));
   checar('CLAUDE.md: a estrutura cita imagens/', ler('CLAUDE.md').includes('imagens/'));
@@ -149,9 +149,9 @@ checar('README: seção dos 7 princípios', readme.includes('## Os 7 princípios
 const trechoPrincipios = readme.slice(readme.indexOf('## Os 7 princípios')).split(/\n## (?!Os 7)/)[0];
 const principios = trechoPrincipios.split('\n').filter((l) => /^[1-7]\.\s+\*\*/.test(l));
 checar('README: 7 princípios numerados', principios.length === 7, `achei ${principios.length}`);
-checar('README: adoção em um projeto novo', readme.includes('## Adotar em um projeto novo'));
+checar('README: instalação em detalhe', readme.includes('## Instalação em detalhe'));
 // Seção inteira até o próximo título de nível 2 (os ### de dentro dela continuam incluídos)
-const adocao = readme.slice(readme.indexOf('## Adotar em um projeto novo')).split(/\n## (?!Adotar)/)[0];
+const adocao = readme.slice(readme.indexOf('## Instalação em detalhe')).split(/\n## (?!Instalação)/)[0];
 checar('README: adoção manda clonar o repositório público do método', adocao.includes('Clone este repositório') && !adocao.includes('privado'));
 checar('README: adoção mantém o caminho manual', adocao.includes('scripts/novo-projeto.sh'));
 checar('README: adoção orienta sobre o Orca', adocao.includes('https://github.com/stablyai/orca'));
@@ -159,7 +159,7 @@ checar('README: adoção explica como atualizar um projeto existente', adocao.in
 // Decisão 013: Lead no Claude e ferramenta padrão por papel; --agente põe todos numa ferramenta só
 checar('README: adoção usa só o Claude Code (decisão 024)', adocao.includes('Claude Code') && !/codex/i.test(adocao));
 checar('README: adoção sem o back no Codex e o front no Claude (substituído pela decisão 010)', !adocao.includes('Para dividir o back (Codex) e o front (Claude)'));
-checar('README: como o repositório cresce', readme.includes('## Como este repositório cresce'));
+checar('README: por dentro do repositório', readme.includes('## Por dentro'));
 for (const arquivo of NUCLEO) checar(`README aponta para ${arquivo}`, readme.includes(arquivo));
 for (const pasta of ['nucleo/', 'decisoes/', 'modelos/', 'scripts/', 'planos/']) checar(`README cita ${pasta}`, readme.includes(pasta));
 
@@ -1184,10 +1184,10 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('032/034: a figura de aprovação mostra que a Lead integra o resto, mesmo fora do plano', ap.includes('mesmo fora do plano') && !ap.includes('Toca área sensível'));
   checar('032: decisão registrada', existsSync(join(RAIZ, 'decisoes/032-lead-integra-sem-impacto.md')));
   // README: como usar, passo a passo
-  const uso = (readme.split('## Como usar')[1] || '').split('\n## ')[0];
-  checar('README: seção "Como usar" antes da instalação detalhada', uso.length > 0 && readme.indexOf('## Como usar') < readme.indexOf('## Adotar em um projeto novo'));
-  for (const termo of ['/metodo:novo-projeto', '/metodo:lead', 'aprovo o plano', 'aprovo #N', 'resumo por marco', 'O que você faz', 'O que a Lead faz'])
-    checar(`README: "Como usar" mostra ${termo}`, uso.includes(termo));
+  const uso = (readme.split('## Comece aqui')[1] || '').split('\n## ')[0];
+  checar('README: seção "Comece aqui" antes da instalação detalhada', uso.length > 0 && readme.indexOf('## Comece aqui') < readme.indexOf('## Instalação em detalhe'));
+  for (const termo of ['/metodo:novo-projeto', '/metodo:lead', 'aprovo o plano', 'aprovo #N', 'resumo por marco', '| Você |', '| A Lead |'])
+    checar(`README: "Comece aqui" mostra ${termo}`, uso.includes(termo));
 }
 
 // 20.0.0 (decisão 033): as skills são carregadas de fato; um hook registra e o merge exige o registro
@@ -1232,7 +1232,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   const gen = t('scripts/novo-projeto.sh');
   checar('033/040: o gerador não copia o hook nem o script do registro (rodam do plugin)', !gen.includes('modelos/hooks/registrar-skill.mjs|') && !gen.includes('modelos/skills-carregadas.mjs|'));
   checar('033: o CLAUDE.md do projeto explica o registro das skills', t('modelos/CLAUDE-projeto.md').includes('skills-carregadas.mjs --pr'));
-  const usadas = (readme.split('### Como saber que as skills foram usadas')[1] || '').split('\n## ')[0];
+  const usadas = (readme.split('### O registro das skills')[1] || '').split('\n## ')[0];
   checar('033: o README explica como saber que as skills foram usadas', usadas.includes('skills-carregadas.mjs --pr') && usadas.includes('ferramenta Skill'));
   checar('033: decisão registrada', existsSync(join(RAIZ, 'decisoes/033-skills-carregadas-de-fato.md')));
   checar('033: VERSION é 20.0.0 ou maior', Number(versao.split('.')[0]) >= 20, versao);
@@ -1368,7 +1368,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   const lead = t('modelos/agentes/lead.md');
   checar('034: a Lead marca a etiqueta e cria as etiquetas que faltam', lead.includes('precisa-da-sua-aprovacao') && lead.includes('lead-integra') && lead.includes('gh label create'));
   checar('034: o CLAUDE.md do projeto mostra a lista e a etiqueta', t('modelos/CLAUDE-projeto.md').includes('precisa-da-sua-aprovacao') && /publicação em produção/i.test(t('modelos/CLAUDE-projeto.md')));
-  const quem = (readme.split('## Quem aprova o quê')[1] || '').split('\n## ')[0];
+  const quem = (readme.split('## A sua aprovação')[1] || '').split('\n## ')[0];
   checar('034: o README mostra a lista curta e a etiqueta', ['segurança', 'pagamentos', 'dados', 'contrato da API', 'publicação em produção', '`git revert`', 'CI e infraestrutura', 'precisa-da-sua-aprovacao', 'lead-integra'].every((x) => quem.includes(x)), quem.slice(0, 200));
   checar('034: a decisão 032 aponta a 034', t('decisoes/032-lead-integra-sem-impacto.md').includes('034'));
   checar('034: decisão registrada', existsSync(join(RAIZ, 'decisoes/034-aprovacao-so-no-que-e-maior.md')));
@@ -1752,6 +1752,41 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
 }
 
 // Resultado
+// 33.2.0: as perguntas do roteiro nunca aparecem, e cada documento sai também em PDF
+{
+  const PERGUNTA = /^#{1,4}\s+(?:como|quem|quanto|quantos|qual|quais|por que|porque|onde|quando)(?![\p{L}])|^#{1,4}\s.*\?\s*$/imu;
+  const titulos = readme.split('\n').filter((l) => PERGUNTA.test(l));
+  const ordem = ['## O problema', '## Os papéis', '## Do pedido ao produto no ar', '## O caminho de um PR', '## Conceitos e ferramentas', '## Três decisões que explicam o método', '## Comece aqui', '## Documentação', '## Por dentro', '## Limites, ajuda e contribuição'].map((h) => readme.indexOf(`\n${h}\n`));
+  checar('README: segue a ordem da skill (problema, peças, fluxos, conceitos, decisões, começo, documentação, por dentro, ajuda)', ordem.every((x, i) => x > 0 && (i === 0 || x > ordem[i - 1])), ordem.join(','));
+  const ajuda = (readme.split('## Limites, ajuda e contribuição')[1] || '');
+  checar('README: diz onde pedir ajuda e quem mantém', ajuda.includes('https://github.com/ivygabriell/IvyAIDevelopment/issues') && /mantid/.test(ajuda));
+  checar('README: nenhum título em forma de pergunta (as perguntas guiam quem escreve)', titulos.length === 0, titulos.join(' | '));
+  const comPergunta = readdirSync(join(RAIZ, 'imagens')).filter((f) => f.endsWith('.svg')).filter((f) => {
+    const svg = readFileSync(join(RAIZ, 'imagens', f), 'utf8');
+    return [...svg.matchAll(/<(?:text|title)\b[^>]*>([^<]*)<\/(?:text|title)>/g)].some(([, x]) => x.includes('?') || /^(?:como|quem|quanto|quantos|qual|quais|por que|onde|quando)(?![\p{L}])/iu.test(x.trim()));
+  });
+  checar('imagens: nenhuma figura com pergunta no título ou no texto', comPergunta.length === 0, comPergunta.join(', '));
+  for (const pasta of ['docs/technical', 'docs/user']) {
+    const mds = [];
+    const andar = (d) => { for (const e of readdirSync(join(RAIZ, d), { withFileTypes: true })) { if (e.isDirectory() && e.name !== 'pdf') andar(`${d}/${e.name}`); else if (e.name.endsWith('.md')) mds.push(`${d}/${e.name}`); } };
+    if (existsSync(join(RAIZ, pasta))) andar(pasta);
+    const faltam = mds.filter((m) => !existsSync(join(RAIZ, pasta, 'pdf', `${m.split('/').pop().replace(/\.md$/, '')}.pdf`)));
+    checar(`${pasta}: cada documento tem o seu PDF em ${pasta}/pdf/`, mds.length > 0 && faltam.length === 0, faltam.join(', '));
+  }
+  checar('imagens/src: a origem dos PDFs fica junto das figuras', existsSync(join(RAIZ, 'imagens/src/pdfs.mjs')));
+  const sk = 'skills/project-showcase';
+  checar('project-showcase: a documentação técnica sai também em PDF, em docs/technical/pdf/', ler(`${sk}/references/technical.md`).includes('docs/technical/pdf/'));
+  checar('project-showcase: a documentação de quem usa sai também em PDF, em docs/user/pdf/', ler(`${sk}/references/user.md`).includes('docs/user/pdf/'));
+  const tmp = mkdtempSync(join(tmpdir(), 'prosa-'));
+  writeFileSync(join(tmp, 'README.md'), '# Projeto\n\n## Quem faz o quê\n\nA Lead planeja.\n');
+  writeFileSync(join(tmp, 'b.md'), '# Projeto\n\n## Os papéis\n\nA Lead planeja.\n');
+  const prosa = (f) => spawnSync(process.execPath, [join(RAIZ, sk, 'scripts/prose.mjs'), join(tmp, f)], { encoding: 'utf8' });
+  const ra = prosa('README.md');
+  checar('project-showcase: prose.mjs acusa título em forma de pergunta', ra.status === 1 && /pergunta/.test(ra.stdout), ra.stdout);
+  checar('project-showcase: prose.mjs aceita título afirmativo', prosa('b.md').status === 0);
+  rmSync(tmp, { recursive: true, force: true });
+}
+
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);
   for (const f of falhas.slice(0, 40)) console.log(`  - ${f}`);

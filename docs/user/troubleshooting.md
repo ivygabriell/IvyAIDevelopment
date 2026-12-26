@@ -8,7 +8,7 @@ A mensagem começa assim:
 
 ```text
 A documentação ficou atrás do código que vai ser publicado:
-- README.md#como-funciona: mudou src/agenda/filtro.js
+- README.md#do-pedido-ao-produto-no-ar: mudou src/agenda/filtro.js
 ```
 
 O código que uma seção explica mudou, e a seção não foi conferida. Peça à sessão que atualize a documentação com a skill `metodo:project-showcase`, no modo `sync`. Ela atualiza só as seções da lista, faz o commit e repete o push.

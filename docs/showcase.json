@@ -14,7 +14,7 @@
   ],
   "sections": [
     {
-      "doc": "README.md#como-funciona",
+      "doc": "README.md#do-pedido-ao-produto-no-ar",
       "covers": [
         "nucleo/01-fluxo-de-ponta-a-ponta.md",
         "nucleo/03-skills-e-testes.md"
@@ -56,7 +56,7 @@
       "note": "o caminho do PR não mudou; a guarda só ganhou a recusa de comando destrutivo, que não faz parte do PR"
     },
     {
-      "doc": "README.md#quanto-cuidado-cada-tarefa-recebe",
+      "doc": "README.md#as-três-trilhas",
       "covers": [
         "nucleo/01-fluxo-de-ponta-a-ponta.md"
       ],
@@ -70,7 +70,7 @@
       "note": "as trilhas não mudaram"
     },
     {
-      "doc": "README.md#quem-faz-o-quê",
+      "doc": "README.md#os-papéis",
       "covers": [
         "modelos/agentes/**",
         "nucleo/02-sessoes-e-papeis.md"
@@ -90,7 +90,7 @@
       "note": "os papéis não mudaram; a Lead só planeja a issue de documentação"
     },
     {
-      "doc": "README.md#como-saber-que-as-skills-foram-usadas",
+      "doc": "README.md#o-registro-das-skills",
       "covers": [
         "modelos/skills-carregadas.mjs",
         "modelos/hooks/registrar-skill.mjs"
@@ -102,19 +102,19 @@
       "text": "c44d6d4e7446"
     },
     {
-      "doc": "README.md#como-a-documentação-acompanha-o-código",
+      "doc": "README.md#a-documentação-do-produto",
       "covers": [
         "skills/project-showcase/SKILL.md",
         "skills/project-showcase/hooks.json"
       ],
       "seen": {
-        "skills/project-showcase/SKILL.md": "1af750b05669",
+        "skills/project-showcase/SKILL.md": "e66a3a4d3b48",
         "skills/project-showcase/hooks.json": "0ee6050a6dfa"
       },
-      "text": "342313e83b32"
+      "text": "950da4c9ff18"
     },
     {
-      "doc": "README.md#quem-aprova-o-quê",
+      "doc": "README.md#a-sua-aprovação",
       "covers": [
         "modelos/aprovacoes.json",
         "nucleo/01-fluxo-de-ponta-a-ponta.md"
@@ -130,7 +130,7 @@
       "note": "a aprovação não mudou; a issue de documentação é aprovada com o plano"
     },
     {
-      "doc": "README.md#como-usar",
+      "doc": "README.md#comece-aqui",
       "covers": [
         "skills/{lead,novo-projeto}/SKILL.md",
         "modelos/prompt-*.md"
@@ -148,7 +148,7 @@
       "note": "o uso não mudou; o gerador só anota o arquivo .figcraft"
     },
     {
-      "doc": "README.md#adotar-em-um-projeto-novo",
+      "doc": "README.md#instalação-em-detalhe",
       "covers": [
         ".claude-plugin/marketplace.json",
         "fontes.json",
@@ -169,16 +169,16 @@
       "note": "a adoção não mudou; fontes.json só ganhou as fontes de system design"
     },
     {
-      "doc": "README.md#como-este-repositório-cresce",
+      "doc": "README.md#por-dentro",
       "covers": [
         "nucleo/04-referencias-e-engenharia-reversa.md",
         "CLAUDE.md"
       ],
       "seen": {
-        "CLAUDE.md": "b65c624e8922",
+        "CLAUDE.md": "e35563ff6ea9",
         "nucleo/04-referencias-e-engenharia-reversa.md": "607f2f619299"
       },
-      "text": "dc495e6ab4e1"
+      "text": "38db17c123bd"
     },
     {
       "doc": "docs/reference.md#skills",
@@ -230,9 +230,10 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "imagens/fluxo.svg": "18c11664416e"
+        "imagens/fluxo.svg": "9564ed9fc8ed"
       },
-      "text": "d9a8324332a7"
+      "text": "d9a8324332a7",
+      "note": "a fluxo.svg só trocou o rótulo Desvio? por Fora do plano; a identidade não mudou"
     },
     {
       "doc": "docs/technical/overview.md",
@@ -244,11 +245,11 @@
         "imagens/contexto.svg"
       ],
       "seen": {
-        "CLAUDE.md": "b65c624e8922",
+        "CLAUDE.md": "e35563ff6ea9",
         "fontes.json": "1b9bc6a871dc"
       },
-      "text": "b929e610c34e",
-      "note": "o CLAUDE.md só ganhou as pastas novas de docs/ na estrutura; as restrições não mudaram"
+      "text": "fad9ed7c1641",
+      "note": "o CLAUDE.md só ganhou as pastas pdf/ na estrutura"
     },
     {
       "doc": "docs/technical/business-rules.md",
@@ -290,20 +291,23 @@
         "skills/consultar/SKILL.md": "8575694867a9",
         "skills/lead/SKILL.md": "60ec8fd0fca8",
         "skills/novo-projeto/SKILL.md": "3f51c1e66c25",
-        "skills/project-showcase/SKILL.md": "1af750b05669",
+        "skills/project-showcase/SKILL.md": "e66a3a4d3b48",
         "skills/project-showcase/hooks.json": "0ee6050a6dfa"
       },
-      "text": "c806e2ff040a"
+      "text": "c806e2ff040a",
+      "note": "a skill ganhou os PDFs; os hooks e o fluxo da documentação não mudaram"
     },
     {
       "doc": "docs/technical/operations.md",
       "covers": [
-        "scripts/atualizar-fontes.mjs"
+        "scripts/atualizar-fontes.mjs",
+        "imagens/src/pdfs.mjs"
       ],
       "seen": {
+        "imagens/src/pdfs.mjs": "d64f1d518250",
         "scripts/atualizar-fontes.mjs": "37563d07743e"
       },
-      "text": "8c11c5f28421"
+      "text": "6fbf8f96a779"
     },
     {
       "doc": "docs/user/getting-started.md",
@@ -394,6 +398,18 @@
         "modelos/politica-de-integracao.mjs": "4d32e0c62971"
       },
       "text": "c1fd73b56ea0"
+    },
+    {
+      "doc": "README.md#o-código-e-a-arquitetura",
+      "covers": [
+        "modelos/agentes/builder.md",
+        "modelos/agentes/architect.md"
+      ],
+      "seen": {
+        "modelos/agentes/architect.md": "0d17cee8147a",
+        "modelos/agentes/builder.md": "93c5fd3e893c"
+      },
+      "text": "d15aaac53aee"
     }
   ]
 }

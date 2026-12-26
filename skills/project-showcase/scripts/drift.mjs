@@ -87,7 +87,7 @@ function seen(root, argv) {
   const k = argv.indexOf('--same'), same = k >= 0 ? argv.splice(k, 2)[1] : null;
   if (k >= 0 && !same?.trim()) throw new Error('--same precisa do motivo');
   const all = argv[0] === '--all', list = all ? map.sections.filter((s) => !s.seen) : argv.map((d) => map.sections.find((s) => s.doc === d) ?? (() => { throw new Error(`${d} não está em ${MAP}`); })());
-  if (!list.length && !all) throw new Error('diga a seção, por exemplo README.md#como-funciona');
+  if (!list.length && !all) throw new Error('diga a seção, por exemplo README.md#os-papéis');
   for (const s of list) {
     const text = textOf(t, s), files = covered(t, map, s);
     if (text == null) throw new Error(`${s.doc}: a seção não existe`);

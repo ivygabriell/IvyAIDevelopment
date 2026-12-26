@@ -2,6 +2,15 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 33.2.0 (2026-12-26)
+
+A documentação sai também em PDF, e o README não mostra as perguntas nem nos títulos ([decisão 051](decisoes/051-documentacao-em-pdf-e-titulos-sem-pergunta.md)).
+
+- **PDF:** cada página da documentação técnica e da de quem usa tem o seu PDF, em `docs/technical/pdf/` e `docs/user/pdf/`, gerado por `imagens/src/pdfs.mjs`. A skill passa a pedir o mesmo em todo projeto.
+- **Títulos sem pergunta:** o `prose.mjs` recusa título do README em forma de pergunta. Os títulos e as figuras deste README mudaram de acordo.
+- **README:** segue a ordem da skill, com as peças antes dos fluxos, os conceitos (princípios do código, arquitetura e stack, documentação e Jira), três decisões, a ajuda e quem mantém.
+- **Banner:** refeito na linguagem do portfólio, com IVYAI e DEVELOPMENT em letras enormes, o V, o P e o T nas cores dos papéis e os quatro bots.
+
 ## 33.1.0 (2026-12-26)
 
 O método passa pela própria `project-showcase`, com a identidade visual do portfólio da pessoa.

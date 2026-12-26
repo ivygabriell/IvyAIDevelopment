@@ -25,11 +25,11 @@ Sem argumento, faça `readme` com as imagens e a demonstração que ele pedir, e
 | Frente | Entrega | Leia antes |
 |---|---|---|
 | `readme` | `README.md` | [readme.md](references/readme.md), [writing.md](references/writing.md) e [style.md](references/style.md) |
-| `docs` | A documentação técnica, em `docs/technical/` | [technical.md](references/technical.md), [writing.md](references/writing.md) e [style.md](references/style.md) |
-| `user` | A documentação de quem usa, em `docs/user/` | [user.md](references/user.md) e [style.md](references/style.md) |
+| `docs` | A documentação técnica, em `docs/technical/`, e o PDF de cada página, em `docs/technical/pdf/` | [technical.md](references/technical.md), [writing.md](references/writing.md) e [style.md](references/style.md) |
+| `user` | A documentação de quem usa, em `docs/user/`, e o PDF de cada página, em `docs/user/pdf/` | [user.md](references/user.md) e [style.md](references/style.md) |
 | `images`, `social` | banner, diagramas, capturas, imagem de compartilhamento | [images.md](references/images.md) |
 | `demo` | GIF, MP4 e quadro parado | [motion.md](references/motion.md) |
-| `pdf`, `slides` | `docs/*.pdf` | [documents.md](references/documents.md) |
+| `pdf`, `slides` | Os PDFs das duas documentações e os slides | [documents.md](references/documents.md) |
 | `sync` | Só as seções que ficaram atrás do código | [sync.md](references/sync.md) |
 
 ## Passos

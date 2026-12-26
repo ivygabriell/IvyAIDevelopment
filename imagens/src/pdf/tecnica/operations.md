@@ -10,7 +10,7 @@ O método não roda num servidor. Ele é publicado como versão do plugin, e que
 4. **A conferência local**, com os três comandos abaixo verdes.
 5. **O PR**, com o modelo de `.github/pull_request_template.md` preenchido: o problema, o resultado esperado e como a mudança foi conferida.
 6. **O CI "Verificar o método"** roda `node scripts/verificar.mjs` em Node 22 a cada PR e a cada push na `main`.
-7. **O merge** com `gh pr merge N --merge`, só com a aprovação da pessoa e sem apagar a branch ([decisões 002](../../decisoes/002-integrar-com-commit-de-merge.md) e [003](../../decisoes/003-branches-integradas-ficam-no-github.md)).
+7. **O merge** com `gh pr merge N --merge`, só com a aprovação da pessoa e sem apagar a branch ([decisões 002](../../../../decisoes/002-integrar-com-commit-de-merge.md) e [003](../../../../decisoes/003-branches-integradas-ficam-no-github.md)).
 
 ```bash
 node scripts/verificar.mjs                          # estrutura, links, modelos, política, hooks e scripts
@@ -40,7 +40,7 @@ node scripts/atualizar-fontes.mjs --verificar   # diz se o Addy ou a Cloudflare 
 
 ## Figuras, PDFs e demonstração
 
-As figuras do README e desta documentação saem de [`imagens/src/`](../../imagens/src/). Quando a identidade ou o texto de uma figura muda, gere de novo e confira cada uma nos temas claro e escuro:
+As figuras do README e desta documentação saem de [`imagens/src/`](../..). Quando a identidade ou o texto de uma figura muda, gere de novo e confira cada uma nos temas claro e escuro:
 
 ```bash
 node skills/project-showcase/scripts/identity.mjs imagens/src/identity.json   # identity.css
@@ -49,7 +49,7 @@ node imagens/src/pdfs.mjs                                                     # 
 bash imagens/src/gravar.sh                                                    # a demonstração em GIF
 ```
 
-Depois de mudar qualquer página da documentação, rode `pdfs.mjs` de novo: cada PDF junta a apresentação do produto, em `imagens/src/pdf/`, e as páginas, um capítulo cada. `gravar.sh` precisa de Node 22, Google Chrome e `ffmpeg`. Ele cria um projeto de teste em `tmp/`, roda a política de verdade nele e apaga a pasta no fim.
+As pastas `docs/technical/` e `docs/user/` guardam só o PDF. A fonte de cada um fica em `imagens/src/pdf/tecnica/` e `imagens/src/pdf/de-quem-usa/`: a `apresentacao.md` e uma página por capítulo, na ordem que o `pdfs.mjs` define. Depois de mudar qualquer página da fonte, rode `pdfs.mjs` de novo. Uma página da fonte que não está na lista do script faz a geração falhar, para que nenhum capítulo fique de fora. `gravar.sh` precisa de Node 22, Google Chrome e `ffmpeg`. Ele cria um projeto de teste em `tmp/`, roda a política de verdade nele e apaga a pasta no fim.
 
 ## Recuperar
 

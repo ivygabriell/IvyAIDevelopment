@@ -108,10 +108,10 @@
         "skills/project-showcase/hooks.json"
       ],
       "seen": {
-        "skills/project-showcase/SKILL.md": "85cb16158fde",
+        "skills/project-showcase/SKILL.md": "ba5d5f30d622",
         "skills/project-showcase/hooks.json": "0ee6050a6dfa"
       },
-      "text": "b8209a8dadbb"
+      "text": "cf0d4bd9b493"
     },
     {
       "doc": "README.md#a-sua-aprovação",
@@ -126,8 +126,7 @@
         "modelos/aprovacoes.json": "ea5ae9af3fc2",
         "nucleo/01-fluxo-de-ponta-a-ponta.md": "a2b97ad50079"
       },
-      "text": "6197e9f4b50b",
-      "note": "a aprovação não mudou; a issue de documentação é aprovada com o plano"
+      "text": "1ce25569d1bc"
     },
     {
       "doc": "README.md#comece-aqui",
@@ -175,11 +174,10 @@
         "CLAUDE.md"
       ],
       "seen": {
-        "CLAUDE.md": "92a695d08ec7",
+        "CLAUDE.md": "3e9d6f998679",
         "nucleo/04-referencias-e-engenharia-reversa.md": "607f2f619299"
       },
-      "text": "38db17c123bd",
-      "note": "a estrutura já cita imagens/src/pdfs.mjs; só mudou a linha do CLAUDE.md"
+      "text": "3a2f5e8d88cf"
     },
     {
       "doc": "docs/reference.md#skills",
@@ -237,7 +235,7 @@
       "note": "a fluxo.svg só trocou o rótulo Desvio? por Fora do plano; a identidade não mudou"
     },
     {
-      "doc": "docs/technical/overview.md",
+      "doc": "imagens/src/pdf/tecnica/overview.md",
       "covers": [
         "fontes.json",
         "CLAUDE.md"
@@ -246,14 +244,14 @@
         "imagens/contexto.svg"
       ],
       "seen": {
-        "CLAUDE.md": "92a695d08ec7",
+        "CLAUDE.md": "3e9d6f998679",
         "fontes.json": "1b9bc6a871dc"
       },
-      "text": "fad9ed7c1641",
-      "note": "o CLAUDE.md só trocou a descrição dos PDFs na estrutura"
+      "text": "847dd009e60b",
+      "note": "o CLAUDE.md só mudou as linhas docs/ e imagens/ da estrutura; a visão geral não as cita"
     },
     {
-      "doc": "docs/technical/business-rules.md",
+      "doc": "imagens/src/pdf/tecnica/business-rules.md",
       "covers": [
         "modelos/aprovacoes.json",
         "modelos/politica-de-integracao.mjs",
@@ -272,7 +270,7 @@
       "text": "fd6ffd5615ea"
     },
     {
-      "doc": "docs/technical/architecture.md",
+      "doc": "imagens/src/pdf/tecnica/architecture.md",
       "covers": [
         "scripts/novo-projeto.sh",
         "scripts/atualizar-fontes.mjs",
@@ -292,26 +290,26 @@
         "skills/consultar/SKILL.md": "8575694867a9",
         "skills/lead/SKILL.md": "60ec8fd0fca8",
         "skills/novo-projeto/SKILL.md": "3f51c1e66c25",
-        "skills/project-showcase/SKILL.md": "85cb16158fde",
+        "skills/project-showcase/SKILL.md": "ba5d5f30d622",
         "skills/project-showcase/hooks.json": "0ee6050a6dfa"
       },
-      "text": "c806e2ff040a",
-      "note": "a skill trocou a regra do PDF e a figura só perdeu o nome barbearia; peças e fluxos iguais"
+      "text": "6bb2125ce0c2",
+      "note": "a SKILL.md só mudou os caminhos da tabela de frentes; a arquitetura não muda"
     },
     {
-      "doc": "docs/technical/operations.md",
+      "doc": "imagens/src/pdf/tecnica/operations.md",
       "covers": [
         "scripts/atualizar-fontes.mjs",
         "imagens/src/pdfs.mjs"
       ],
       "seen": {
-        "imagens/src/pdfs.mjs": "6974116ce176",
+        "imagens/src/pdfs.mjs": "e0052b933640",
         "scripts/atualizar-fontes.mjs": "37563d07743e"
       },
-      "text": "e9872811ded3"
+      "text": "3f64d06ec4aa"
     },
     {
-      "doc": "docs/user/getting-started.md",
+      "doc": "imagens/src/pdf/de-quem-usa/getting-started.md",
       "covers": [
         "scripts/novo-projeto.sh",
         "skills/{novo-projeto,lead}/SKILL.md",
@@ -329,7 +327,7 @@
       "text": "8a55e18d09bc"
     },
     {
-      "doc": "docs/user/how-to/aprovar-o-plano.md",
+      "doc": "imagens/src/pdf/de-quem-usa/how-to/aprovar-o-plano.md",
       "covers": [
         "modelos/hooks/registrar-aprovacao.mjs",
         "modelos/hooks/guardar-integracao.mjs"
@@ -341,7 +339,7 @@
       "text": "ef2a93acc715"
     },
     {
-      "doc": "docs/user/how-to/aprovar-um-pr.md",
+      "doc": "imagens/src/pdf/de-quem-usa/how-to/aprovar-um-pr.md",
       "covers": [
         "modelos/hooks/registrar-aprovacao.mjs",
         "modelos/hooks/guardar-integracao.mjs"
@@ -353,7 +351,7 @@
       "text": "b034c2f78cef"
     },
     {
-      "doc": "docs/user/how-to/abrir-sessoes-sem-o-orca.md",
+      "doc": "imagens/src/pdf/de-quem-usa/how-to/abrir-sessoes-sem-o-orca.md",
       "covers": [
         "modelos/prompt-builder.md",
         "modelos/nova-tarefa.sh",
@@ -367,7 +365,7 @@
       "text": "f9cb30690a8c"
     },
     {
-      "doc": "docs/user/how-to/acompanhar-no-jira.md",
+      "doc": "imagens/src/pdf/de-quem-usa/how-to/acompanhar-no-jira.md",
       "covers": [
         "modelos/agentes/lead.md",
         "modelos/CLAUDE-projeto.md"
@@ -379,7 +377,7 @@
       "text": "c5a16e9ed86a"
     },
     {
-      "doc": "docs/user/how-to/atualizar-um-projeto.md",
+      "doc": "imagens/src/pdf/de-quem-usa/how-to/atualizar-um-projeto.md",
       "covers": [
         "skills/atualizar-projeto/SKILL.md"
       ],
@@ -389,7 +387,7 @@
       "text": "e5e0dd37b3d7"
     },
     {
-      "doc": "docs/user/troubleshooting.md",
+      "doc": "imagens/src/pdf/de-quem-usa/troubleshooting.md",
       "covers": [
         "modelos/hooks/guardar-integracao.mjs",
         "modelos/politica-de-integracao.mjs"
@@ -411,6 +409,247 @@
         "modelos/agentes/builder.md": "93c5fd3e893c"
       },
       "text": "d15aaac53aee"
+    },
+    {
+      "doc": "imagens/src/pdf/tecnica/fluxo.md",
+      "covers": [
+        "nucleo/01-fluxo-de-ponta-a-ponta.md",
+        "modelos/agentes/lead.md"
+      ],
+      "seen": {
+        "modelos/agentes/lead.md": "fe110faf9b5b",
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "a2b97ad50079"
+      },
+      "text": "98015bcedb9c"
+    },
+    {
+      "doc": "imagens/src/pdf/tecnica/papeis.md",
+      "covers": [
+        "modelos/agentes/*.md",
+        "modelos/referencias/*.md"
+      ],
+      "seen": {
+        "modelos/agentes/architect.md": "0d17cee8147a",
+        "modelos/agentes/builder.md": "93c5fd3e893c",
+        "modelos/agentes/designer.md": "6619eaa37cee",
+        "modelos/agentes/lead.md": "fe110faf9b5b",
+        "modelos/agentes/product.md": "2b62d6f291ef",
+        "modelos/referencias/architect.md": "ca563b035f4c",
+        "modelos/referencias/builder.md": "f2ce8ad68c32",
+        "modelos/referencias/designer.md": "6be4bcb7266a",
+        "modelos/referencias/lead.md": "23d3db399005",
+        "modelos/referencias/product.md": "ba3b687df5d4"
+      },
+      "text": "c900f087bf50"
+    },
+    {
+      "doc": "imagens/src/pdf/tecnica/sessoes.md",
+      "covers": [
+        "nucleo/02-sessoes-e-papeis.md",
+        "modelos/{nova-tarefa,remover-tarefa}.sh",
+        "modelos/prompt-*.md"
+      ],
+      "seen": {
+        "modelos/nova-tarefa.sh": "8f99503ce71e",
+        "modelos/prompt-auditoria-de-referencia.md": "eba5447bec6a",
+        "modelos/prompt-builder.md": "e53248c194f7",
+        "modelos/prompt-lead-orca.md": "d7955ba1f8c8",
+        "modelos/prompt-lead.md": "20e0762c21fd",
+        "modelos/prompt-sessao-do-metodo.md": "798012d23e00",
+        "modelos/remover-tarefa.sh": "8197d00832e2",
+        "nucleo/02-sessoes-e-papeis.md": "6fda7b5c5266"
+      },
+      "text": "fedf4db63898"
+    },
+    {
+      "doc": "imagens/src/pdf/tecnica/skills-e-testes.md",
+      "covers": [
+        "nucleo/03-skills-e-testes.md",
+        "modelos/papeis.json",
+        "modelos/hooks/registrar-skill.mjs"
+      ],
+      "seen": {
+        "modelos/hooks/registrar-skill.mjs": "4ae7d0b2b8db",
+        "nucleo/03-skills-e-testes.md": "6a9ee7a22c93"
+      },
+      "text": "57b28f281a5c"
+    },
+    {
+      "doc": "imagens/src/pdf/tecnica/politica-e-hooks.md",
+      "covers": [
+        "modelos/aprovacoes.json",
+        "modelos/politica-de-integracao.mjs",
+        "modelos/hooks/*.mjs",
+        "modelos/hooks/hooks.json",
+        "modelos/ci-*.yml"
+      ],
+      "seen": {
+        "modelos/aprovacoes.json": "ea5ae9af3fc2",
+        "modelos/ci-node.yml": "d7876c2e5bbe",
+        "modelos/ci-politica.yml": "8e36d9bd06d2",
+        "modelos/hooks/guardar-integracao.mjs": "60706aba4f54",
+        "modelos/hooks/hooks.json": "44a3aefd268e",
+        "modelos/hooks/registrar-aprovacao.mjs": "a99917006c1d",
+        "modelos/hooks/registrar-skill.mjs": "4ae7d0b2b8db",
+        "modelos/hooks/registro.mjs": "a09169874a36",
+        "modelos/politica-de-integracao.mjs": "4d32e0c62971"
+      },
+      "text": "831e4374d9cb"
+    },
+    {
+      "doc": "imagens/src/pdf/tecnica/git-e-ci.md",
+      "covers": [
+        "nucleo/05-git-github-e-ci.md",
+        "modelos/pull_request_template.md",
+        "modelos/issue-*.yml"
+      ],
+      "seen": {
+        "modelos/issue-bug.yml": "f03229b963fa",
+        "modelos/issue-config.yml": "190ceaeeb200",
+        "modelos/issue-tarefa.yml": "0626d38ce4aa",
+        "modelos/pull_request_template.md": "5300c0cb9573",
+        "nucleo/05-git-github-e-ci.md": "56a429e877f8"
+      },
+      "text": "8fde7f8713ba"
+    },
+    {
+      "doc": "imagens/src/pdf/tecnica/referencias-e-engenharia-reversa.md",
+      "covers": [
+        "nucleo/04-referencias-e-engenharia-reversa.md",
+        "modelos/prompt-auditoria-de-referencia.md"
+      ],
+      "seen": {
+        "modelos/prompt-auditoria-de-referencia.md": "eba5447bec6a",
+        "nucleo/04-referencias-e-engenharia-reversa.md": "607f2f619299"
+      },
+      "text": "ccdde8e14d0d"
+    },
+    {
+      "doc": "imagens/src/pdf/tecnica/plugin-e-gerador.md",
+      "covers": [
+        ".claude-plugin/*.json",
+        "fontes.json",
+        "scripts/novo-projeto.sh",
+        "scripts/atualizar-fontes.mjs",
+        "skills/*/SKILL.md",
+        "modelos/CLAUDE-projeto.md"
+      ],
+      "seen": {
+        ".claude-plugin/marketplace.json": "f6fa95d6b672",
+        "fontes.json": "1b9bc6a871dc",
+        "modelos/CLAUDE-projeto.md": "2075f6cf1c6c",
+        "scripts/atualizar-fontes.mjs": "37563d07743e",
+        "scripts/novo-projeto.sh": "5eb08129c8f3",
+        "skills/atualizar-projeto/SKILL.md": "bd751ead9d37",
+        "skills/consultar/SKILL.md": "8575694867a9",
+        "skills/lead/SKILL.md": "60ec8fd0fca8",
+        "skills/novo-projeto/SKILL.md": "3f51c1e66c25",
+        "skills/project-showcase/SKILL.md": "ba5d5f30d622"
+      },
+      "text": "f47ad0e6457b"
+    },
+    {
+      "doc": "imagens/src/pdf/tecnica/documentacao-do-produto.md",
+      "covers": [
+        "skills/project-showcase/SKILL.md",
+        "skills/project-showcase/references/*.md",
+        "skills/project-showcase/scripts/*.mjs",
+        "skills/project-showcase/hooks.json"
+      ],
+      "seen": {
+        "skills/project-showcase/SKILL.md": "ba5d5f30d622",
+        "skills/project-showcase/hooks.json": "0ee6050a6dfa"
+      },
+      "text": "1357bd5897fd"
+    },
+    {
+      "doc": "imagens/src/pdf/tecnica/decisions.md",
+      "covers": [
+        "decisoes/*.md"
+      ],
+      "seen": {
+        "decisoes/001-sessoes-divididas-integradora-e-trabalhadoras.md": "8390ff1d9f8a",
+        "decisoes/002-integrar-com-commit-de-merge.md": "1aa7c5b718b1",
+        "decisoes/003-branches-integradas-ficam-no-github.md": "b29aa0ffd23d",
+        "decisoes/004-repositorio-do-metodo-em-camadas.md": "b1596fcadb35",
+        "decisoes/005-iniciar-projeto-com-uma-skill.md": "f7b61d124216",
+        "decisoes/006-desenvolvimento-orquestrado-com-o-orca.md": "ee9804032497",
+        "decisoes/007-back-com-codex-e-front-com-claude.md": "356dcfc11378",
+        "decisoes/008-agentes-especialistas.md": "cf36654e1729",
+        "decisoes/009-skills-por-agente.md": "3802c61e84cc",
+        "decisoes/010-um-agente-principal-por-projeto.md": "f4b174adf56f",
+        "decisoes/011-sem-rascunho-fora-dos-cenarios.md": "506fcc093205",
+        "decisoes/012-revalidacao-de-lacunas-e-ponytail.md": "ce3e851b705a",
+        "decisoes/013-lead-e-builders-com-codex-e-claude.md": "78a4c34b3187",
+        "decisoes/014-fluxo-de-correcao-de-bugs.md": "5cb743cf55a7",
+        "decisoes/015-requisitos-e-telas-antes-do-codigo.md": "8ebe7bf364f1",
+        "decisoes/016-processo-fora-da-raiz.md": "ac41cf6f91f7",
+        "decisoes/017-agente-designer.md": "9c992c986d51",
+        "decisoes/018-reduzir-skills-e-plugins.md": "1ebdac9e4c1e",
+        "decisoes/019-fluxo-por-impacto.md": "6f7696f0dbf3",
+        "decisoes/020-harnesses-agent-skills.md": "63432b648f95",
+        "decisoes/021-agent-skills-como-base.md": "bc8d8c267df7",
+        "decisoes/022-integracao-direta-por-impacto.md": "0a4da769b40d",
+        "decisoes/023-addy-e-cloudflare-como-fontes.md": "9b613a8ad7ea",
+        "decisoes/024-so-claude-code.md": "63e3f7864e57",
+        "decisoes/025-agentes-como-personas.md": "70f527e83c06",
+        "decisoes/026-matriz-de-verificacao-e-aprovacao.md": "e5c70548b711",
+        "decisoes/027-politica-de-integracao.md": "59793909ff75",
+        "decisoes/028-agentes-enxutos-e-penpot.md": "a6d5d7393aa2",
+        "decisoes/029-alinhamento-dos-agentes.md": "5440ff01ac98",
+        "decisoes/030-metodo-como-plugin.md": "157304e5c2d5",
+        "decisoes/031-builder-por-issue-e-issues-como-lista.md": "35b6c6693e66",
+        "decisoes/032-lead-integra-sem-impacto.md": "f1e068751203",
+        "decisoes/033-skills-carregadas-de-fato.md": "0540041cb91e",
+        "decisoes/034-aprovacao-so-no-que-e-maior.md": "ce32932da68e",
+        "decisoes/035-project-showcase-no-metodo.md": "ac1ab4c14180",
+        "decisoes/036-auditoria-por-unidades.md": "c6163c9a8a0c",
+        "decisoes/037-modelo-pela-complexidade.md": "002765800ad7",
+        "decisoes/038-um-claude-md-por-projeto.md": "2bd250bf1fbf",
+        "decisoes/039-sessoes-em-paralelo.md": "43f1d3856b67",
+        "decisoes/040-repo-limpo.md": "4bd47020f409",
+        "decisoes/041-aprovacao-pelo-plano.md": "b722440306d9",
+        "decisoes/042-roteiro-da-tarefa.md": "6690c755f641",
+        "decisoes/043-fases-enxutas.md": "623fdee4bcfc",
+        "decisoes/044-jira-como-espelho.md": "303c40d45daf",
+        "decisoes/045-figcraft-no-designer.md": "f06c006bae58",
+        "decisoes/046-principios-de-codigo.md": "24f893ede886",
+        "decisoes/047-system-design-e-stack.md": "28047dda7038",
+        "decisoes/048-clean-code-e-clean-architecture.md": "9b0e635bc689",
+        "decisoes/049-papeis-e-sessoes.md": "71d770753adc",
+        "decisoes/050-showcase-tres-documentos.md": "8d18ee3dee27",
+        "decisoes/051-documentacao-em-pdf-e-titulos-sem-pergunta.md": "47973315ead5",
+        "decisoes/052-readme-sem-historia-e-pdf-unico.md": "ab57b9272b22",
+        "decisoes/053-documentacao-so-em-pdf-e-completa.md": "65d21079b8f9",
+        "decisoes/_modelo-decisao.md": "08fc16e503ac"
+      },
+      "text": "90210b850753"
+    },
+    {
+      "doc": "imagens/src/pdf/de-quem-usa/etapas.md",
+      "covers": [
+        "nucleo/01-fluxo-de-ponta-a-ponta.md"
+      ],
+      "seen": {
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "a2b97ad50079"
+      },
+      "text": "f211baaebb1e"
+    },
+    {
+      "doc": "imagens/src/pdf/de-quem-usa/comandos-e-frases.md",
+      "covers": [
+        "modelos/hooks/registrar-aprovacao.mjs",
+        "skills/*/SKILL.md"
+      ],
+      "seen": {
+        "modelos/hooks/registrar-aprovacao.mjs": "a99917006c1d",
+        "skills/atualizar-projeto/SKILL.md": "bd751ead9d37",
+        "skills/consultar/SKILL.md": "8575694867a9",
+        "skills/lead/SKILL.md": "60ec8fd0fca8",
+        "skills/novo-projeto/SKILL.md": "3f51c1e66c25",
+        "skills/project-showcase/SKILL.md": "ba5d5f30d622"
+      },
+      "text": "283461d4ae3d"
     }
   ]
 }

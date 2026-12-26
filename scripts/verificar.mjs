@@ -372,7 +372,7 @@ checar('agentes/lead: merge sem gatilho não vai mais à pessoa (parte 8)', !ler
 checar('CLAUDE.md do projeto: integrar PR sem gatilho não pede confirmação', !ler('modelos/CLAUDE-projeto.md').includes('push, abrir ou integrar PR, deploy') && ler('modelos/CLAUDE-projeto.md').includes('gatilho'));
 for (const p of ['modelos/agentes/architect.md'])
   checar(`${p}: mudança aditiva no contrato fica com a Lead; a que quebra, com a pessoa`, ler(p).includes('aditiva') && ler(p).includes('quebra'));
-checar('A documentação técnica aponta para a decisão de usar só o Claude Code', ler('docs/technical/decisions.md').includes('decisoes/024-so-claude-code.md'));
+checar('A documentação técnica aponta para a decisão de usar só o Claude Code', ler('imagens/src/pdf/tecnica/decisions.md').includes('decisoes/024-so-claude-code.md'));
 const issueReq = ler('modelos/issue-tarefa.yml').split('  - type:');
 for (const id of ['impacto'])
   checar(`issue: campo ${id} obrigatório`, issueReq.some((b) => b.includes(`id: ${id}\n`) && b.includes('required: true')));
@@ -1150,7 +1150,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('038: /metodo:atualizar-projeto migra o DESENVOLVIMENTO.md antigo para a seção Este projeto e apaga o arquivo', ['processo/DESENVOLVIMENTO.md', 'Este projeto', 'apague'].every((x) => t('skills/atualizar-projeto/SKILL.md').includes(x)));
   // Segunda passada da revisão
   checar('031: o núcleo 01 diz que a Lead abre a sessão da próxima issue', t('nucleo/01-fluxo-de-ponta-a-ponta.md').includes('abre a sessão da próxima issue') && !t('nucleo/01-fluxo-de-ponta-a-ponta.md').includes('entrega a próxima tarefa à Builder'));
-  checar('031: o README mostra uma sessão de Builder por issue, e a documentação técnica cita a decisão', /\| \*\*Builder\*\* \| Sessão, uma por issue/.test(readme) && ler('docs/technical/decisions.md').includes('decisoes/031-builder-por-issue-e-issues-como-lista.md'));
+  checar('031: o README mostra uma sessão de Builder por issue, e a documentação técnica cita a decisão', /\| \*\*Builder\*\* \| Sessão, uma por issue/.test(readme) && ler('imagens/src/pdf/tecnica/decisions.md').includes('decisoes/031-builder-por-issue-e-issues-como-lista.md'));
   checar('031: a figura da equipe mostra uma sessão por issue', t('imagens/equipe.svg').includes('Uma sessão por issue') && !t('imagens/equipe.svg').includes('uma tarefa por vez'));
   checar('031: o CLAUDE.md do projeto fala em uma issue por sessão', t('modelos/CLAUDE-projeto.md').includes('para uma issue, numa sessão') && !t('modelos/CLAUDE-projeto.md').includes('uma tarefa por vez'));
   checar('030: referência do Designer: shipping-and-launch é do Builder e da Lead', /`shipping-and-launch` \| Builder e Lead/.test(t('modelos/referencias/designer.md')));
@@ -1766,13 +1766,6 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
     return [...svg.matchAll(/<(?:text|title)\b[^>]*>([^<]*)<\/(?:text|title)>/g)].some(([, x]) => x.includes('?') || /^(?:como|quem|quanto|quantos|qual|quais|por que|onde|quando)(?![\p{L}])/iu.test(x.trim()));
   });
   checar('imagens: nenhuma figura com pergunta no título ou no texto', comPergunta.length === 0, comPergunta.join(', '));
-  // 33.3.0 (decisão 052): um PDF único por documentação, escrito como documento sobre o produto
-  for (const [pasta, pdf] of [['docs/technical', 'documentacao-tecnica.pdf'], ['docs/user', 'documentacao-de-quem-usa.pdf']]) {
-    checar(`${pasta}: um PDF único da documentação, ${pasta}/${pdf}`, existsSync(join(RAIZ, pasta, pdf)));
-    checar(`${pasta}: sem a pasta de PDFs por página`, !existsSync(join(RAIZ, pasta, 'pdf')));
-  }
-  const geraPdf = existsSync(join(RAIZ, 'imagens/src/pdfs.mjs')) ? ler('imagens/src/pdfs.mjs') : '';
-  checar('pdfs.mjs: monta cada PDF com a apresentação do produto e todas as páginas da documentação', ['apresentacao-tecnica.md', 'apresentacao-de-quem-usa.md'].every((f) => geraPdf.includes(f) && existsSync(join(RAIZ, 'imagens/src/pdf', f))) && ['overview.md', 'business-rules.md', 'architecture.md', 'decisions.md', 'operations.md', 'glossary.md', 'getting-started.md', 'troubleshooting.md'].every((f) => geraPdf.includes(f)));
   checar('README: sem história nem passado (sem cena de problema, sem decisões e sem links para decisões)', !/\n## (?:O problema|Três decisões|Decisões)/.test(readme) && !/\]\(decisoes\/\d{3}-/.test(readme) && !/\b(?:Antes|Hoje|Antigamente)\b[^.]*\b(?:era|eram|citavam|ficava|tinha)\b/.test(readme));
   checar('imagens/src: a origem dos PDFs fica junto das figuras', existsSync(join(RAIZ, 'imagens/src/pdfs.mjs')));
   const sk = 'skills/project-showcase';
@@ -1788,6 +1781,46 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('project-showcase: prose.mjs acusa título em forma de pergunta', ra.status === 1 && /pergunta/.test(ra.stdout), ra.stdout);
   checar('project-showcase: prose.mjs aceita título afirmativo', prosa('b.md').status === 0);
   rmSync(tmp, { recursive: true, force: true });
+}
+
+// 33.4.0 (decisão 053): as pastas da documentação guardam só o PDF, e a fonte cobre cada agente, fluxo e skill
+{
+  const DOC = { 'docs/technical': 'documentacao-tecnica.pdf', 'docs/user': 'documentacao-de-quem-usa.pdf' };
+  for (const [pasta, pdf] of Object.entries(DOC)) {
+    const itens = existsSync(join(RAIZ, pasta)) ? readdirSync(join(RAIZ, pasta)) : [];
+    checar(`${pasta}: guarda só o PDF da documentação`, itens.length === 1 && itens[0] === pdf, itens.join(', '));
+  }
+  const fonte = (d) => {
+    const out = [];
+    const andar = (x) => { if (!existsSync(join(RAIZ, x))) return; for (const e of readdirSync(join(RAIZ, x), { withFileTypes: true })) { if (e.isDirectory()) andar(`${x}/${e.name}`); else if (e.name.endsWith('.md')) out.push(`${x}/${e.name}`); } };
+    andar(d);
+    return out;
+  };
+  const tec = fonte('imagens/src/pdf/tecnica'), usu = fonte('imagens/src/pdf/de-quem-usa');
+  const textoTec = tec.map((f) => ler(f)).join('\n'), textoUsu = usu.map((f) => ler(f)).join('\n');
+  checar('fonte da documentação técnica em imagens/src/pdf/tecnica/', ['apresentacao.md', 'overview.md', 'fluxo.md', 'papeis.md', 'sessoes.md', 'skills-e-testes.md', 'politica-e-hooks.md', 'git-e-ci.md', 'referencias-e-engenharia-reversa.md', 'business-rules.md', 'architecture.md', 'plugin-e-gerador.md', 'documentacao-do-produto.md', 'decisions.md', 'operations.md', 'glossary.md'].every((f) => tec.some((x) => x.endsWith(`/${f}`))), tec.join(', '));
+  checar('fonte da documentação de quem usa em imagens/src/pdf/de-quem-usa/', ['apresentacao.md', 'getting-started.md', 'etapas.md', 'comandos-e-frases.md', 'troubleshooting.md', 'glossary.md'].every((f) => usu.some((x) => x.endsWith(`/${f}`))) && usu.filter((x) => x.includes('/how-to/')).length >= 5, usu.join(', '));
+  const geraPdf = existsSync(join(RAIZ, 'imagens/src/pdfs.mjs')) ? ler('imagens/src/pdfs.mjs') : '';
+  checar('pdfs.mjs: lê as fontes em imagens/src/pdf/ e põe toda página da fonte no PDF', geraPdf.includes('src/pdf') || geraPdf.includes("'pdf'"));
+  // Completude: todo agente, fase, skill, hook e decisão aparece na documentação técnica.
+  const papeis = ['Lead', 'Designer', 'Builder', 'Product', 'Architect', 'Auditoria'];
+  const fases = Array.from({ length: 10 }, (_, i) => `Fase ${i}`);
+  const skillsPlugin = ['novo-projeto', 'metodo:lead', 'atualizar-projeto', 'metodo:consultar', 'project-showcase'];
+  const hooks = ['guardar-integracao.mjs', 'registrar-aprovacao.mjs', 'registrar-skill.mjs', 'registro.mjs', 'skills-carregadas.mjs', 'politica-de-integracao.mjs', 'drift.mjs'];
+  const decisoes = readdirSync(join(RAIZ, 'decisoes')).filter((f) => /^\d{3}-/.test(f)).map((f) => f.slice(0, 3));
+  const faltaTec = [...papeis, ...fases, ...skillsPlugin, ...SKILLS_ADDY, 'security-audit', ...hooks].filter((x) => !textoTec.includes(x));
+  checar('documentação técnica: cita cada papel, cada fase, cada skill do plugin e das fontes e cada hook', faltaTec.length === 0, faltaTec.join(', '));
+  // 007, 010, 012 e 013 tratam de ferramentas que o método tirou e não podem ter link: valem pela linha da tabela.
+  const faltaDec = decisoes.filter((n) => !new RegExp(`decisoes/${n}-|^\\| ${n} \\|`, 'm').test(textoTec));
+  checar('documentação técnica: cita cada decisão de decisoes/', faltaDec.length === 0, faltaDec.join(', '));
+  const faltaUsu = [...fases, 'aprovo o plano', 'aprovo #', '/metodo:novo-projeto', '/metodo:lead', '/metodo:atualizar-projeto', '/metodo:project-showcase', 'Designer', 'Builder'].filter((x) => !textoUsu.includes(x));
+  checar('documentação de quem usa: cita cada fase, cada comando e cada frase de aprovação', faltaUsu.length === 0, faltaUsu.join(', '));
+  const tituloPergunta = [...tec, ...usu].flatMap((f) => { let cerca = false; return ler(f).split('\n').filter((l) => { if (/^\s*(```|~~~)/.test(l)) cerca = !cerca; return !cerca && /^#{1,6} /.test(l) && (/\?\s*$/.test(l) || /^#{1,6} (como|quem|quanto|qual|quais|por que|onde|quando)\b/i.test(l)); }).map((l) => `${f}: ${l}`); });
+  checar('fonte dos PDFs: nenhum título em forma de pergunta', tituloPergunta.length === 0, tituloPergunta.slice(0, 3).join(' | '));
+  checar('README: leva aos dois PDFs da documentação, e não às páginas', readme.includes('](docs/technical/documentacao-tecnica.pdf)') && readme.includes('](docs/user/documentacao-de-quem-usa.pdf)') && !/\]\(docs\/(?:technical|user)\/[^)]*\.md/.test(readme));
+  const sk2 = 'skills/project-showcase/references';
+  checar('project-showcase: a pasta da documentação guarda só o PDF, e o Markdown é a fonte', ['technical.md', 'user.md', 'documents.md'].every((f) => ler(`${sk2}/${f}`).includes('docs/assets/src/documentacao/')));
+  checar('project-showcase: a documentação técnica cobre cada agente, fluxo, skill e regra, sem omitir ponto', /todos os pontos/.test(ler(`${sk2}/technical.md`)) && /todos os pontos/.test(ler(`${sk2}/user.md`)));
 }
 
 if (falhas.length) {

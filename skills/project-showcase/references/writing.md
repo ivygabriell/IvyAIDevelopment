@@ -43,7 +43,7 @@ Um fluxo é o caminho de uma ação até o resultado. Para cada um dos 1 a 3 pri
 3. **Os mesmos números em texto.** Cada passo diz o que acontece, o termo técnico envolvido, o motivo do passo e o arquivo.
 4. **A falha mais provável** e o que o projeto faz, contada como continuação do fluxo ("Se a praia não existe, …"), sem rótulo.
 
-Os números, os nomes e a ordem são iguais no diagrama, no texto e no código. Fluxos secundários vão para `docs/technical/architecture.md`.
+Os números, os nomes e a ordem são iguais no diagrama, no texto e no código. Fluxos secundários vão para o capítulo de arquitetura da documentação técnica.
 
 ## Conferir a explicação
 

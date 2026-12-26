@@ -46,7 +46,7 @@ A ordem parte do [Standard Readme](https://github.com/RichardLitt/standard-readm
 5. **Tecnologias e conceitos.** Os termos que as peças e os fluxos não cobriram, em parágrafos curtos, cada um com o uso no projeto.
 6. **Comece aqui.** Requisitos com versão, comandos testados e o que deve aparecer na tela.
 7. **Uso.** As ações do dia a dia, com o comando e o resultado de cada uma.
-8. **Documentação.** Uma linha para cada documento: a documentação técnica e, quando existir, a de quem usa o produto, com o PDF de cada uma.
+8. **Documentação.** Uma linha para cada PDF: a documentação técnica e, quando existir, a de quem usa o produto. O link leva direto ao PDF.
 9. **Por dentro.** Pastas comentadas.
 10. **Testes, limites, ajuda, contribuição e licença**, conforme existirem.
 

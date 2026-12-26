@@ -2,16 +2,16 @@
 
 ## PDF da documentação
 
-Cada documentação sai num **PDF único**, escrito como documento sobre o produto: `docs/technical/documentacao-tecnica.pdf` e, quando existe, `docs/user/documentacao-de-quem-usa.pdf`. Ninguém recebe uma pilha de páginas soltas.
+Cada documentação sai num **PDF único**, escrito como documento sobre o produto: `docs/technical/documentacao-tecnica.pdf` e, quando existe, `docs/user/documentacao-de-quem-usa.pdf`. As pastas `docs/technical/` e `docs/user/` guardam só o PDF. As páginas em Markdown são a fonte e ficam em `docs/assets/src/documentacao/tecnica/` e `docs/assets/src/documentacao/de-quem-usa/`, cada pasta com a sua `apresentacao.md`. Ninguém recebe uma pilha de páginas soltas.
 
 O documento tem, nesta ordem:
 
 1. **Capa**, com o nome do produto, o título do documento ("Documentação técnica", "Documentação de quem usa"), a frase do produto e a arte do motivo, sem texto.
 2. **Sumário**, com um item por capítulo.
-3. **Apresentação do produto**, o primeiro capítulo: o que o produto é, para quem, o que faz e o que este documento cobre, em dois ou três parágrafos. É um texto próprio do PDF, guardado junto das outras fontes (por exemplo, `docs/assets/src/pdf/apresentacao-tecnica.md`), porque o índice `README.md` da pasta só lista arquivos.
+3. **Apresentação do produto**, o primeiro capítulo: o que o produto é, para quem, o que faz e o que este documento cobre, em dois ou três parágrafos. É um texto próprio do PDF, a `apresentacao.md` da pasta de fonte.
 4. **Um capítulo por página** da documentação, cada um começando numa página nova, na ordem de leitura. Na técnica: visão geral, regras de negócio, arquitetura, decisões, operação, referência e glossário. Na de quem usa: primeiros passos, um capítulo por tarefa, problemas comuns e glossário.
 
-Um script do projeto monta o Markdown de entrega a partir das páginas, sem colar à mão: o título de cada página vira capítulo, os títulos internos descem um nível, a ligação para outra página do mesmo documento vira ligação interna para o capítulo, a ligação para outro arquivo vira o endereço completo no repositório e a imagem vira o caminho do arquivo. Depois roda o `pdf.mjs`. Assim, quando uma página muda, gera-se de novo o PDF inteiro. Releia as transições: uma frase como "nesta página" ou "veja a página X" vira "neste capítulo" ou "veja o capítulo X".
+Um script do projeto monta o Markdown de entrega a partir das páginas da fonte, sem colar à mão: o título de cada página vira capítulo, os títulos internos descem um nível, a ligação para outra página do mesmo documento vira ligação interna para o capítulo, a ligação para a outra documentação vira o PDF dela, a ligação para outro arquivo vira o endereço completo no repositório e a imagem vira o caminho do arquivo. Depois roda o `pdf.mjs`. Assim, quando uma página muda, gera-se de novo o PDF inteiro. Releia as transições: uma frase como "nesta página" ou "veja a página X" vira "neste capítulo" ou "veja o capítulo X".
 
 ```bash
 node scripts/pdf.mjs <entrega>.md docs/technical/documentacao-tecnica.pdf \

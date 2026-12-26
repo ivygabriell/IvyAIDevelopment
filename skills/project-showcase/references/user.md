@@ -13,7 +13,9 @@ Biblioteca, API sem interface e ferramenta interna de quem a escreveu ficam só 
 
 ## Os arquivos
 
-Ficam em `docs/user/`, com um índice em `docs/user/README.md`. A documentação inteira sai também num PDF único, `docs/user/documentacao-de-quem-usa.pdf`, com capa, sumário, a apresentação do produto e um capítulo por página, como em [documents.md](documents.md#pdf-da-documentação), para quem prefere ler ou imprimir fora do repositório. A divisão segue o [Diátaxis](https://diataxis.fr/), que separa o que o leitor precisa naquele momento:
+A entrega é o PDF único `docs/user/documentacao-de-quem-usa.pdf`, e a pasta `docs/user/` guarda só ele. O PDF tem capa, sumário, a apresentação do produto e um capítulo por arquivo, como em [documents.md](documents.md#pdf-da-documentação). Os arquivos abaixo são a fonte do PDF e ficam em `docs/assets/src/documentacao/de-quem-usa/`, junto da apresentação.
+
+**A documentação de quem usa cobre todos os pontos em que a pessoa age:** cada etapa do produto, cada tela, cada comando, cada decisão que ela toma e cada mensagem de erro que ela pode ver, cada uma com o que fazer. A divisão segue o [Diátaxis](https://diataxis.fr/), que separa o que o leitor precisa naquele momento:
 
 | Arquivo | Para quê | Base |
 |---|---|---|

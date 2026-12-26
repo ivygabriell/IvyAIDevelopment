@@ -25,8 +25,8 @@ Sem argumento, faça `readme` com as imagens e a demonstração que ele pedir, e
 | Frente | Entrega | Leia antes |
 |---|---|---|
 | `readme` | `README.md` | [readme.md](references/readme.md), [writing.md](references/writing.md) e [style.md](references/style.md) |
-| `docs` | A documentação técnica, em `docs/technical/`, e o PDF único dela, `docs/technical/documentacao-tecnica.pdf` | [technical.md](references/technical.md), [writing.md](references/writing.md) e [style.md](references/style.md) |
-| `user` | A documentação de quem usa, em `docs/user/`, e o PDF único dela, `docs/user/documentacao-de-quem-usa.pdf` | [user.md](references/user.md) e [style.md](references/style.md) |
+| `docs` | A documentação técnica: o PDF `docs/technical/documentacao-tecnica.pdf`, gerado da fonte em `docs/assets/src/documentacao/tecnica/` | [technical.md](references/technical.md), [writing.md](references/writing.md) e [style.md](references/style.md) |
+| `user` | A documentação de quem usa: o PDF `docs/user/documentacao-de-quem-usa.pdf`, gerado da fonte em `docs/assets/src/documentacao/de-quem-usa/` | [user.md](references/user.md) e [style.md](references/style.md) |
 | `images`, `social` | banner, diagramas, capturas, imagem de compartilhamento | [images.md](references/images.md) |
 | `demo` | GIF, MP4 e quadro parado | [motion.md](references/motion.md) |
 | `pdf`, `slides` | O PDF único de cada documentação e os slides | [documents.md](references/documents.md) |

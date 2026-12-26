@@ -12,4 +12,4 @@ Esta pasta é para quem vai manter o método, revisar uma mudança nele ou enten
 | [Referência](../reference.md) | As tabelas de skills, personas, papéis e o que o gerador cria |
 | [Glossário](glossary.md) | Os termos do método, cada um numa frase |
 
-As figuras seguem a identidade visual do portfólio da pessoa. Elas são geradas por [`imagens/src/figuras.mjs`](../../imagens/src/figuras.mjs), a partir de [`imagens/src/identity.json`](../../imagens/src/identity.json). Cada página também está em PDF, em [`pdf/`](pdf/), gerada por [`imagens/src/pdfs.mjs`](../../imagens/src/pdfs.mjs).
+As figuras seguem a identidade visual do portfólio da pessoa. Elas são geradas por [`imagens/src/figuras.mjs`](../../imagens/src/figuras.mjs), a partir de [`imagens/src/identity.json`](../../imagens/src/identity.json). A documentação inteira também está num PDF único, [`documentacao-tecnica.pdf`](documentacao-tecnica.pdf), gerado por [`imagens/src/pdfs.mjs`](../../imagens/src/pdfs.mjs).

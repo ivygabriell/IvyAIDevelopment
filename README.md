@@ -4,17 +4,11 @@
 
 Um método para construir software com agentes no Claude Code. Você conta o que quer, os agentes constroem em tarefas pequenas, cada uma com o seu teste, e só o que tem impacto espera a sua aprovação.
 
-[O problema](#o-problema) · [Os papéis](#os-papéis) · [Do pedido ao produto](#do-pedido-ao-produto-no-ar) · [O caminho de um PR](#o-caminho-de-um-pr) · [Comece aqui](#comece-aqui) · [Documentação](#documentação) · [Consulta](docs/reference.md)
+[Os papéis](#os-papéis) · [Do pedido ao produto](#do-pedido-ao-produto-no-ar) · [O caminho de um PR](#o-caminho-de-um-pr) · [Comece aqui](#comece-aqui) · [Documentação](#documentação) · [Consulta](docs/reference.md)
 
-Na gravação, o projeto de uma barbearia recebe duas mudanças. A regra do método lê os arquivos de cada uma e decide quem autoriza.
+Na gravação, a política do método avalia duas mudanças num projeto de teste. Ela lê os arquivos de cada uma e decide quem autoriza.
 
 ![No terminal, a política avalia duas mudanças. O arquivo src/agenda/filtro.js não toca área sensível, e a Lead integra. O arquivo src/auth/login.js toca autenticação, e a saída diz que a aprovação da pessoa é necessária.](imagens/demonstracao.gif)
-
-## O problema
-
-O dono de uma barbearia pede a um agente um site de agendamento com login dos clientes. Uma sessão sozinha escreve o login, roda os testes que ela mesma escreveu e diz que está pronto. Os testes passam, e isso não prova que a coisa certa foi feita. Ninguém de fora conferiu, e duas tarefas abertas ao mesmo tempo mexem nos mesmos arquivos ([decisão 001](decisoes/001-sessoes-divididas-integradora-e-trabalhadoras.md)).
-
-O oposto também falha. Quando toda mudança espera o dono, forma-se uma fila. Um ajuste no CI fica parado à espera dele, mesmo já revisado ([decisão 034](decisoes/034-aprovacao-so-no-que-e-maior.md)). O método separa quem constrói de quem confere e reserva a pessoa para o que é caro errar.
 
 ## Os papéis
 
@@ -26,24 +20,24 @@ Uma **sessão** é uma conversa com o agente no Claude Code, com memória própr
 |---|---|---|
 | **Lead** | Sessão principal, do pedido à publicação. É a única que fala com você | [lead](modelos/agentes/lead.md) |
 | **Designer** | Sessão, quando o produto tem tela | [designer](modelos/agentes/designer.md) |
-| **Builder** | Sessão, uma por issue ([decisão 031](decisoes/031-builder-por-issue-e-issues-como-lista.md)) | [builder](modelos/agentes/builder.md) |
+| **Builder** | Sessão, uma por issue | [builder](modelos/agentes/builder.md) |
 | **Product** e **Architect** | Guias que a Lead aplica na conversa com você | [product](modelos/agentes/product.md), [architect](modelos/agentes/architect.md) |
 | **Personas** | Revisoras de código, testes e segurança, chamadas pela Lead | [consulta](docs/reference.md#skills) |
 
-Não há número fixo de sessões. A Lead abre ao mesmo tempo uma Builder para cada issue pronta que não toca os arquivos de outra tarefa aberta e para no primeiro aviso de limite de uso ([decisão 039](decisoes/039-sessoes-em-paralelo.md)). A Lead usa o Opus 5.6. As outras sessões escolhem o modelo pela trilha: o Sonnet 5.6 no trabalho simples, o Opus 5.6 no que pede mais e o Haiku 5.5 na busca ([decisão 037](decisoes/037-modelo-pela-complexidade.md)).
+Não há número fixo de sessões. A Lead abre ao mesmo tempo uma Builder para cada issue pronta que não toca os arquivos de outra tarefa aberta e para no primeiro aviso de limite de uso. A Lead usa o Opus 5.6. As outras sessões escolhem o modelo pela trilha: o Sonnet 5.6 no trabalho simples, o Opus 5.6 no que pede mais e o Haiku 5.5 na busca.
 
-Com o [Orca](https://github.com/stablyai/orca), um gerenciador de sessões, a Lead abre as outras sozinha. Sem ele, você abre cada sessão com o [prompt da Builder](modelos/prompt-builder.md), e as sessões falam com a Lead por comentários na issue ([decisão 049](decisoes/049-papeis-e-sessoes.md)). [Sessões e papéis](nucleo/02-sessoes-e-papeis.md)
+Com o [Orca](https://github.com/stablyai/orca), um gerenciador de sessões, a Lead abre as outras sozinha. Sem ele, você abre cada sessão com o [prompt da Builder](modelos/prompt-builder.md), e as sessões falam com a Lead por comentários na issue. [Sessões e papéis](nucleo/02-sessoes-e-papeis.md)
 
 ## Do pedido ao produto no ar
 
-O pedido da barbearia percorre oito passos, e os selos amarelos marcam onde o dono decide.
+Um pedido percorre oito passos, e os selos amarelos marcam onde você decide. No exemplo, o pedido é um site de agendamento com login dos clientes.
 
 ![Oito passos: você pede, a Lead entende, o desenho sai no FigCraft, a Lead monta o plano, a Builder constrói, as personas revisam, a Lead integra e o produto é publicado. Você aprova o desenho e o plano, que já traz a publicação. Só o PR que sai do plano espera o seu aprovo #N.](imagens/fluxo.svg)
 
 1. **Você pede.** O pedido é escrito na sessão da Lead.
-2. **A Lead entende.** Ela faz uma pergunta por vez, por exemplo se o cliente pode remarcar, e escreve os requisitos com os **critérios de aceite**, as condições que dizem quando cada um está pronto. Num projeto novo, ela compara duas ou três formas de montar o sistema e a stack e mostra a escolha junto da especificação ([decisão 047](decisoes/047-system-design-e-stack.md)).
-3. **Desenho.** O Designer pede as suas referências e desenha as telas no FigCraft, um app de desenho instalado na máquina. As telas aprovadas ficam em `processo/telas/` antes de existir código. Deixá-las crescer junto com o código tirava da pessoa a decisão sobre quase todas ([decisão 015](decisoes/015-requisitos-e-telas-antes-do-codigo.md)).
-4. **Plano.** A Lead divide o site em tarefas. Cada uma vira uma **issue**, um item na lista de tarefas do GitHub, com os arquivos permitidos e o resultado esperado. O plano já traz a publicação, a documentação e, antes da primeira publicação, uma auditoria completa de segurança com a estimativa de custo ([decisão 043](decisoes/043-fases-enxutas.md)).
+2. **A Lead entende.** Ela faz uma pergunta por vez, por exemplo se o cliente pode remarcar, e escreve os requisitos com os **critérios de aceite**, as condições que dizem quando cada um está pronto. Num projeto novo, ela compara duas ou três formas de montar o sistema e a stack e mostra a escolha junto da especificação.
+3. **Desenho.** O Designer pede as suas referências e desenha as telas no FigCraft, um app de desenho instalado na máquina. As telas aprovadas ficam em `processo/telas/` antes de existir código, para que você decida cada tela antes de alguém programá-la.
+4. **Plano.** A Lead divide o site em tarefas. Cada uma vira uma **issue**, um item na lista de tarefas do GitHub, com os arquivos permitidos e o resultado esperado. O plano já traz a publicação, a documentação e, antes da primeira publicação, uma auditoria completa de segurança com a estimativa de custo.
 5. **Builder constrói.** Cada issue ganha uma Builder, que trabalha numa **worktree**, uma pasta separada do mesmo repositório, para não pisar nos arquivos de outra sessão. O teste vem primeiro e precisa falhar antes do código, porque um teste que já passava não mostra que o código novo funciona.
 6. **Revisão.** As personas revisam sem ter visto a conversa de quem construiu.
 7. **Integra.** A Lead junta os pareceres e leva a mudança para a `main`, a versão oficial do projeto.
@@ -53,7 +47,7 @@ Se a tarefa revela algo que o plano não cobre, a Builder para e pergunta à Lea
 
 ## O caminho de um PR
 
-Um **pull request** (PR) é uma mudança proposta, que pode ser lida e testada antes de entrar na `main`. Na barbearia, o PR #10 cria o filtro da agenda e o #12 cria o login dos clientes.
+Um **pull request** (PR) é uma mudança proposta, que pode ser lida e testada antes de entrar na `main`. No exemplo, o PR #10 cria o filtro da agenda e o #12 cria o login dos clientes.
 
 ![Cinco passos. A Builder abre o PR, o CI confere a política e as personas revisam. Depois os caminhos se separam: o #10 filtro recebe a etiqueta lead-integra e segue; o #12 login recebe precisa-da-sua-aprovacao e espera a frase aprovo #12. No fim, o hook confere e o merge leva o PR para a main.](imagens/caminho-do-pr.svg)
 
@@ -63,7 +57,7 @@ Um **pull request** (PR) é uma mudança proposta, que pode ser lida e testada a
 4. **Os caminhos se separam.** A Lead integra o #10. O #12 espera até você escrever `aprovo #12` na sessão dela. A aprovação vale para aquele commit, e uma alteração posterior pede outra. Se o #12 fechar uma issue que você já aprovou no plano e só tocar os arquivos dela, segue direto.
 5. **O hook confere e o merge acontece.** Um **hook** é um comando que o próprio Claude Code executa num momento fixo, aqui antes do merge. O [`guardar-integracao.mjs`](modelos/hooks/guardar-integracao.mjs) compara o commit, as skills usadas, as revisões e a aprovação. Faltando qualquer um, ele recusa o merge e diz o motivo.
 
-Um comentário no GitHub não serve como aprovação. Os agentes usam a conta da pessoa, e o texto deles ficaria igual ao dela ([decisão 027](decisoes/027-politica-de-integracao.md)). O mesmo hook recusa, em qualquer sessão, o comando que apaga trabalho ainda fora de um commit, como `git reset --hard`. Quando for mesmo preciso, você o roda com `!` na frente.
+Um comentário no GitHub não serve como aprovação. Os agentes usam a conta da pessoa, e o texto deles ficaria igual ao dela. O mesmo hook recusa, em qualquer sessão, o comando que apaga trabalho ainda fora de um commit, como `git reset --hard`. Quando for mesmo preciso, você o roda com `!` na frente.
 
 ## As três trilhas
 
@@ -81,37 +75,29 @@ Um PR fora do plano espera o seu `aprovo #N` quando toca uma destas áreas. São
 
 O resto a Lead integra depois da revisão da trilha, inclusive CI e infraestrutura, e lista no resumo por marco. Você pode reverter qualquer item. Na lista de PRs do GitHub, a etiqueta `precisa-da-sua-aprovacao` mostra quais esperam por você, e `lead-integra` marca os outros.
 
-O que segue o escopo aprovado é automático. Você escreve `aprovo o plano` uma vez, e a Lead integra em loop todo PR que segue uma issue aprovada, até nas áreas da lista. O guarda confere que o PR só toca os arquivos que a issue permite. Ela só chama você quando o plano muda, quando falta descoberta ou para aprovar as telas ([decisão 041](decisoes/041-aprovacao-pelo-plano.md)). [Portões de aprovação](nucleo/01-fluxo-de-ponta-a-ponta.md#portões-de-aprovação)
+O que segue o escopo aprovado é automático. Você escreve `aprovo o plano` uma vez, e a Lead integra em loop todo PR que segue uma issue aprovada, até nas áreas da lista. O guarda confere que o PR só toca os arquivos que a issue permite. Ela só chama você quando o plano muda, quando falta descoberta ou para aprovar as telas. [Portões de aprovação](nucleo/01-fluxo-de-ponta-a-ponta.md#portões-de-aprovação)
 
-## Conceitos e ferramentas
+## Tecnologias e conceitos
 
 ### O registro das skills
 
-Uma **skill** é um guia de trabalho que o agente carrega na hora, como o de escrever o teste antes do código. O método usa as do [Agent Skills](https://github.com/addyosmani/agent-skills), do Addy Osmani, e a [`security-audit`](https://github.com/cloudflare/security-audit-skill), da Cloudflare ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)).
+Uma **skill** é um guia de trabalho que o agente carrega na hora, como o de escrever o teste antes do código. O método usa as do [Agent Skills](https://github.com/addyosmani/agent-skills), do Addy Osmani, e a [`security-audit`](https://github.com/cloudflare/security-audit-skill), da Cloudflare.
 
-Os harnesses citavam as skills sem mandar carregá-las, e uma contagem em 165 conversas não achou nenhuma skill do Agent Skills carregada ([decisão 033](decisoes/033-skills-carregadas-de-fato.md)). Hoje a sessão carrega cada uma pela ferramenta Skill, um hook anota a carga, e o PR mostra o registro com `skills-carregadas.mjs --pr N`, um script do plugin. Sem ele, o merge não passa. [Todas as skills e personas](docs/reference.md#skills)
+A sessão carrega cada skill pela ferramenta Skill, um hook anota a carga, e o PR mostra o registro com `skills-carregadas.mjs --pr N`, um script do plugin. Sem ele, o merge não passa. [Todas as skills e personas](docs/reference.md#skills)
 
 ### O código e a arquitetura
 
-A Builder escreve pelo *Clean Code*, de Robert C. Martin, com nomes que dizem a intenção, funções pequenas, nenhum efeito escondido, erro explícito e nada de código morto. Depois vêm o SOLID, a orientação a objetos quando há entidades com regras que variam por tipo e os padrões de projeto só quando o problema já tem a forma deles. Ela confere o próprio diff por essa lista antes do PR ([decisão 046](decisoes/046-principios-de-codigo.md)).
+A Builder escreve pelo *Clean Code*, de Robert C. Martin, com nomes que dizem a intenção, funções pequenas, nenhum efeito escondido, erro explícito e nada de código morto. Depois vêm o SOLID, a orientação a objetos quando há entidades com regras que variam por tipo e os padrões de projeto só quando o problema já tem a forma deles. Ela confere o próprio diff por essa lista antes do PR.
 
-Todo projeto parte da **Clean Architecture**. A regra de negócio fica no centro e não importa framework, banco nem tela, e o que é de fora entra por um adaptador. Como distribuir o sistema (monolito modular, microsserviços, fila e worker) e a stack, cada projeto decide num ADR, o registro curto de uma decisão de arquitetura ([decisão 048](decisoes/048-clean-code-e-clean-architecture.md)).
+Todo projeto parte da **Clean Architecture**. A regra de negócio fica no centro e não importa framework, banco nem tela, e o que é de fora entra por um adaptador. Como distribuir o sistema (monolito modular, microsserviços, fila e worker) e a stack, cada projeto decide num ADR, o registro curto de uma decisão de arquitetura.
 
 ### A documentação do produto
 
-A `metodo:project-showcase` faz três documentos do produto, na identidade visual dele: o README, a documentação técnica e, quando há alguém usando uma interface, a documentação de quem usa, cada página também em PDF. Eles nascem numa issue do plano, antes da primeira publicação ([decisão 050](decisoes/050-showcase-tres-documentos.md)). O arquivo `docs/showcase.json` liga cada seção ao código que ela explica, e um hook recusa o `git push` quando o código muda e o texto não. Este README segue a mesma regra.
+A `metodo:project-showcase` faz três documentos do produto, na identidade visual dele: o README, a documentação técnica e, quando há alguém usando uma interface, a documentação de quem usa, cada uma também num PDF único. Eles nascem numa issue do plano, antes da primeira publicação. O arquivo `docs/showcase.json` liga cada seção ao código que ela explica, e um hook recusa o `git push` quando o código muda e o texto não. Este README segue a mesma regra.
 
 ### Jira, opcional
 
-Se você quiser, a Lead espelha o plano no Jira, com um ticket por issue e uma sprint aberta no `aprovo o plano`. O Jira nunca vale como aprovação, e uma falha nele não para o trabalho ([decisão 044](decisoes/044-jira-como-espelho.md)).
-
-## Três decisões que explicam o método
-
-**A aprovação vale pelo plano, não por PR.** Antes, todo PR de área sensível esperava a pessoa, mesmo quando a issue já dizia exatamente o que fazer. Hoje o `aprovo o plano` cobre os PRs que seguem cada issue, e o guarda confere os arquivos. Perde-se a leitura de cada PR antes do merge. A pessoa acompanha pelo resumo por marco e pode reverter ([decisão 041](decisoes/041-aprovacao-pelo-plano.md)).
-
-**Só o Claude Code.** O método já dividiu os papéis entre o Claude Code e outra ferramenta de agente, para repartir o consumo entre duas assinaturas. Isso pedia dois arquivos de regras e passagens entre ferramentas. Com uma ferramenta só, a revisão perdeu o olhar de outro modelo, e a independência passou a vir do contexto limpo de cada persona ([decisão 024](decisoes/024-so-claude-code.md)).
-
-**Duas fontes de skills, em versão fixa.** O plugin instala o Agent Skills e a `security-audit` no commit que o método fixou em `fontes.json`. Uma mudança delas só chega por um PR semanal, que a pessoa lê antes de aprovar. Perde-se a novidade no dia em que sai ([decisão 030](decisoes/030-metodo-como-plugin.md)).
+Se você quiser, a Lead espelha o plano no Jira, com um ticket por issue e uma sprint aberta no `aprovo o plano`. O Jira nunca vale como aprovação, e uma falha nele não para o trabalho.
 
 ## Os 7 princípios
 
@@ -183,8 +169,8 @@ claude --plugin-dir ./IvyAIDevelopment   # testa o plugin local, sem instalar
 
 ## Documentação
 
-- [Guia de quem usa](docs/user/README.md): os primeiros passos, do plugin ao plano aprovado, uma página por tarefa e os problemas comuns. Em PDF: [`docs/user/pdf/`](docs/user/pdf/).
-- [Documentação técnica](docs/technical/README.md): as regras de negócio com exemplo e prova, a arquitetura, as decisões importantes e a operação. Em PDF: [`docs/technical/pdf/`](docs/technical/pdf/).
+- [Guia de quem usa](docs/user/README.md): os primeiros passos, do plugin ao plano aprovado, uma página por tarefa e os problemas comuns. Em PDF: [documentação de quem usa](docs/user/documentacao-de-quem-usa.pdf).
+- [Documentação técnica](docs/technical/README.md): as regras de negócio com exemplo e prova, a arquitetura, as decisões importantes e a operação. Em PDF: [documentação técnica](docs/technical/documentacao-tecnica.pdf).
 - [Consulta](docs/reference.md): as tabelas de skills, personas e papéis e o que o gerador cria.
 
 ## Por dentro

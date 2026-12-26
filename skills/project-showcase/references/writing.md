@@ -2,7 +2,7 @@
 
 O README ([readme.md](readme.md)), a documentação técnica ([technical.md](technical.md)) e a de quem usa ([user.md](user.md)) seguem estas regras de texto. A documentação de quem usa troca o termo técnico pela linguagem simples, e o resto vale igual.
 
-No README e na documentação técnica, o mesmo texto serve a dois leitores. Quem **aprende** precisa do problema antes da solução, de um exemplo concreto e do termo explicado. Quem **avalia** procura os termos certos, os motivos e os limites. Não simplifique tirando o termo técnico: cite-o e explique-o.
+No README e na documentação técnica, o mesmo texto serve a dois leitores. Quem **aprende** precisa da necessidade antes do nome, de um exemplo concreto e do termo explicado. Quem **avalia** procura os termos certos, os motivos e os limites. Não simplifique tirando o termo técnico: cite-o e explique-o.
 
 O [README desta skill](../README.md) segue estas regras e serve de modelo de forma: copie a estrutura da explicação, nunca o visual nem as frases.
 
@@ -23,14 +23,14 @@ No inventário, que é anotação sua e não vai para o projeto, responda para c
 
 No README:
 
-- **Explique na hora em que ele aparece**, dentro da história: primeiro a necessidade, depois o nome. "Duas pessoas podem reservar a mesma vaga no mesmo instante. Para a segunda ser recusada, a reserva roda em uma **transação**: ou tudo é gravado, ou nada é."
+- **Explique na hora em que ele aparece**, dentro da explicação: primeiro a necessidade, depois o nome. "Duas pessoas podem reservar a mesma vaga no mesmo instante. Para a segunda ser recusada, a reserva roda em uma **transação**: ou tudo é gravado, ou nada é."
 - **Costure as respostas.** Definição, papel, motivo e limite cabem em duas ou três frases ligadas por causa e consequência.
 
   | Com as perguntas à mostra | Costurado |
   |---|---|
   | **O que é:** banco em memória. **O que faz aqui:** guarda as marés. **Por que:** evita consultas. | A tábua de marés só muda uma vez por dia. Por isso, depois da primeira busca, o resultado fica no **Redis**, um banco que guarda dados na memória, e as buscas seguintes nem chegam ao serviço externo. |
 
-- **Reúna depois**, na seção de tecnologias e conceitos, só o que a história não cobriu: um parágrafo curto por termo, começando pelo nome em negrito e com ligação para o arquivo. Se a história já explicou todos, a seção não existe.
+- **Reúna depois**, na seção de tecnologias e conceitos, só o que as peças e os fluxos não cobriram: um parágrafo curto por termo, começando pelo nome em negrito e com ligação para o arquivo. Se a explicação já cobriu todos, a seção não existe.
 - Só entram os termos que ajudam a entender este projeto. Ferramenta de formatação e dependência secundária ficam fora.
 - Comparação com o dia a dia só quando ela não ensina algo errado, e sempre seguida do termo real.
 
@@ -41,7 +41,7 @@ Um fluxo é o caminho de uma ação até o resultado. Para cada um dos 1 a 3 pri
 1. **A situação**, em uma frase: quem faz o quê, no exemplo do README.
 2. **O diagrama**, com os passos numerados (veja [images.md](images.md)). Se o movimento na tela importa, também o GIF.
 3. **Os mesmos números em texto.** Cada passo diz o que acontece, o termo técnico envolvido, o motivo do passo e o arquivo.
-4. **A falha mais provável** e o que o projeto faz, contada como continuação da história ("Se a praia não existe, …"), sem rótulo.
+4. **A falha mais provável** e o que o projeto faz, contada como continuação do fluxo ("Se a praia não existe, …"), sem rótulo.
 
 Os números, os nomes e a ordem são iguais no diagrama, no texto e no código. Fluxos secundários vão para `docs/technical/architecture.md`.
 

@@ -108,10 +108,10 @@
         "skills/project-showcase/hooks.json"
       ],
       "seen": {
-        "skills/project-showcase/SKILL.md": "e66a3a4d3b48",
+        "skills/project-showcase/SKILL.md": "85cb16158fde",
         "skills/project-showcase/hooks.json": "0ee6050a6dfa"
       },
-      "text": "950da4c9ff18"
+      "text": "b8209a8dadbb"
     },
     {
       "doc": "README.md#a-sua-aprovação",
@@ -175,10 +175,11 @@
         "CLAUDE.md"
       ],
       "seen": {
-        "CLAUDE.md": "e35563ff6ea9",
+        "CLAUDE.md": "92a695d08ec7",
         "nucleo/04-referencias-e-engenharia-reversa.md": "607f2f619299"
       },
-      "text": "38db17c123bd"
+      "text": "38db17c123bd",
+      "note": "a estrutura já cita imagens/src/pdfs.mjs; só mudou a linha do CLAUDE.md"
     },
     {
       "doc": "docs/reference.md#skills",
@@ -245,11 +246,11 @@
         "imagens/contexto.svg"
       ],
       "seen": {
-        "CLAUDE.md": "e35563ff6ea9",
+        "CLAUDE.md": "92a695d08ec7",
         "fontes.json": "1b9bc6a871dc"
       },
       "text": "fad9ed7c1641",
-      "note": "o CLAUDE.md só ganhou as pastas pdf/ na estrutura"
+      "note": "o CLAUDE.md só trocou a descrição dos PDFs na estrutura"
     },
     {
       "doc": "docs/technical/business-rules.md",
@@ -291,11 +292,11 @@
         "skills/consultar/SKILL.md": "8575694867a9",
         "skills/lead/SKILL.md": "60ec8fd0fca8",
         "skills/novo-projeto/SKILL.md": "3f51c1e66c25",
-        "skills/project-showcase/SKILL.md": "e66a3a4d3b48",
+        "skills/project-showcase/SKILL.md": "85cb16158fde",
         "skills/project-showcase/hooks.json": "0ee6050a6dfa"
       },
       "text": "c806e2ff040a",
-      "note": "a skill ganhou os PDFs; os hooks e o fluxo da documentação não mudaram"
+      "note": "a skill trocou a regra do PDF e a figura só perdeu o nome barbearia; peças e fluxos iguais"
     },
     {
       "doc": "docs/technical/operations.md",
@@ -304,10 +305,10 @@
         "imagens/src/pdfs.mjs"
       ],
       "seen": {
-        "imagens/src/pdfs.mjs": "d64f1d518250",
+        "imagens/src/pdfs.mjs": "6974116ce176",
         "scripts/atualizar-fontes.mjs": "37563d07743e"
       },
-      "text": "6fbf8f96a779"
+      "text": "e9872811ded3"
     },
     {
       "doc": "docs/user/getting-started.md",

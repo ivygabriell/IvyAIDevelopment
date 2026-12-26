@@ -32,7 +32,7 @@ node scripts/record.mjs docs/assets/src/tour.json docs/assets/tour --only mp4   
 ## A cena
 
 - **GIF:** uma ação e seu resultado, 4 a 15 s. Termine com 1,5 s parado no resultado. Mire em menos de 5 MB.
-- **Vídeo:** a história inteira, 30 a 90 s: o problema, o caminho, o resultado. Não tem som, então as legendas contam tudo.
+- **Vídeo:** a demonstração completa, 30 a 90 s: o ponto de partida, o caminho e o resultado. Não tem som, então as legendas contam tudo.
 - **Legenda:** até 7 palavras, uma ideia, na tela tempo suficiente para ler duas vezes. Ela não pode cobrir o que está sendo mostrado.
 - **`poster`:** marque o quadro que explica a cena sozinho. Ele substitui o movimento no PDF, nos slides e para quem não vê animação.
 - O README precisa fazer sentido sem o GIF. Nada que pisque.

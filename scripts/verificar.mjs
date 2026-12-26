@@ -372,7 +372,7 @@ checar('agentes/lead: merge sem gatilho não vai mais à pessoa (parte 8)', !ler
 checar('CLAUDE.md do projeto: integrar PR sem gatilho não pede confirmação', !ler('modelos/CLAUDE-projeto.md').includes('push, abrir ou integrar PR, deploy') && ler('modelos/CLAUDE-projeto.md').includes('gatilho'));
 for (const p of ['modelos/agentes/architect.md'])
   checar(`${p}: mudança aditiva no contrato fica com a Lead; a que quebra, com a pessoa`, ler(p).includes('aditiva') && ler(p).includes('quebra'));
-checar('README: aponta para a decisão de usar só o Claude Code', readme.includes('decisoes/024-so-claude-code.md'));
+checar('A documentação técnica aponta para a decisão de usar só o Claude Code', ler('docs/technical/decisions.md').includes('decisoes/024-so-claude-code.md'));
 const issueReq = ler('modelos/issue-tarefa.yml').split('  - type:');
 for (const id of ['impacto'])
   checar(`issue: campo ${id} obrigatório`, issueReq.some((b) => b.includes(`id: ${id}\n`) && b.includes('required: true')));
@@ -1150,7 +1150,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('038: /metodo:atualizar-projeto migra o DESENVOLVIMENTO.md antigo para a seção Este projeto e apaga o arquivo', ['processo/DESENVOLVIMENTO.md', 'Este projeto', 'apague'].every((x) => t('skills/atualizar-projeto/SKILL.md').includes(x)));
   // Segunda passada da revisão
   checar('031: o núcleo 01 diz que a Lead abre a sessão da próxima issue', t('nucleo/01-fluxo-de-ponta-a-ponta.md').includes('abre a sessão da próxima issue') && !t('nucleo/01-fluxo-de-ponta-a-ponta.md').includes('entrega a próxima tarefa à Builder'));
-  checar('031: o README mostra uma sessão de Builder por issue e cita a decisão', /\| \*\*Builder\*\* \| Sessão, uma por issue/.test(readme) && readme.includes('decisoes/031-builder-por-issue-e-issues-como-lista.md'));
+  checar('031: o README mostra uma sessão de Builder por issue, e a documentação técnica cita a decisão', /\| \*\*Builder\*\* \| Sessão, uma por issue/.test(readme) && ler('docs/technical/decisions.md').includes('decisoes/031-builder-por-issue-e-issues-como-lista.md'));
   checar('031: a figura da equipe mostra uma sessão por issue', t('imagens/equipe.svg').includes('Uma sessão por issue') && !t('imagens/equipe.svg').includes('uma tarefa por vez'));
   checar('031: o CLAUDE.md do projeto fala em uma issue por sessão', t('modelos/CLAUDE-projeto.md').includes('para uma issue, numa sessão') && !t('modelos/CLAUDE-projeto.md').includes('uma tarefa por vez'));
   checar('030: referência do Designer: shipping-and-launch é do Builder e da Lead', /`shipping-and-launch` \| Builder e Lead/.test(t('modelos/referencias/designer.md')));
@@ -1756,8 +1756,8 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
 {
   const PERGUNTA = /^#{1,4}\s+(?:como|quem|quanto|quantos|qual|quais|por que|porque|onde|quando)(?![\p{L}])|^#{1,4}\s.*\?\s*$/imu;
   const titulos = readme.split('\n').filter((l) => PERGUNTA.test(l));
-  const ordem = ['## O problema', '## Os papéis', '## Do pedido ao produto no ar', '## O caminho de um PR', '## Conceitos e ferramentas', '## Três decisões que explicam o método', '## Comece aqui', '## Documentação', '## Por dentro', '## Limites, ajuda e contribuição'].map((h) => readme.indexOf(`\n${h}\n`));
-  checar('README: segue a ordem da skill (problema, peças, fluxos, conceitos, decisões, começo, documentação, por dentro, ajuda)', ordem.every((x, i) => x > 0 && (i === 0 || x > ordem[i - 1])), ordem.join(','));
+  const ordem = ['## Os papéis', '## Do pedido ao produto no ar', '## O caminho de um PR', '## Tecnologias e conceitos', '## Comece aqui', '## Documentação', '## Por dentro', '## Limites, ajuda e contribuição'].map((h) => readme.indexOf(`\n${h}\n`));
+  checar('README: segue a ordem da skill (peças, fluxos, conceitos, começo, documentação, por dentro, ajuda)', ordem.every((x, i) => x > 0 && (i === 0 || x > ordem[i - 1])), ordem.join(','));
   const ajuda = (readme.split('## Limites, ajuda e contribuição')[1] || '');
   checar('README: diz onde pedir ajuda e quem mantém', ajuda.includes('https://github.com/ivygabriell/IvyAIDevelopment/issues') && /mantid/.test(ajuda));
   checar('README: nenhum título em forma de pergunta (as perguntas guiam quem escreve)', titulos.length === 0, titulos.join(' | '));
@@ -1766,17 +1766,20 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
     return [...svg.matchAll(/<(?:text|title)\b[^>]*>([^<]*)<\/(?:text|title)>/g)].some(([, x]) => x.includes('?') || /^(?:como|quem|quanto|quantos|qual|quais|por que|onde|quando)(?![\p{L}])/iu.test(x.trim()));
   });
   checar('imagens: nenhuma figura com pergunta no título ou no texto', comPergunta.length === 0, comPergunta.join(', '));
-  for (const pasta of ['docs/technical', 'docs/user']) {
-    const mds = [];
-    const andar = (d) => { for (const e of readdirSync(join(RAIZ, d), { withFileTypes: true })) { if (e.isDirectory() && e.name !== 'pdf') andar(`${d}/${e.name}`); else if (e.name.endsWith('.md')) mds.push(`${d}/${e.name}`); } };
-    if (existsSync(join(RAIZ, pasta))) andar(pasta);
-    const faltam = mds.filter((m) => !existsSync(join(RAIZ, pasta, 'pdf', `${m.split('/').pop().replace(/\.md$/, '')}.pdf`)));
-    checar(`${pasta}: cada documento tem o seu PDF em ${pasta}/pdf/`, mds.length > 0 && faltam.length === 0, faltam.join(', '));
+  // 33.3.0 (decisão 052): um PDF único por documentação, escrito como documento sobre o produto
+  for (const [pasta, pdf] of [['docs/technical', 'documentacao-tecnica.pdf'], ['docs/user', 'documentacao-de-quem-usa.pdf']]) {
+    checar(`${pasta}: um PDF único da documentação, ${pasta}/${pdf}`, existsSync(join(RAIZ, pasta, pdf)));
+    checar(`${pasta}: sem a pasta de PDFs por página`, !existsSync(join(RAIZ, pasta, 'pdf')));
   }
+  const geraPdf = existsSync(join(RAIZ, 'imagens/src/pdfs.mjs')) ? ler('imagens/src/pdfs.mjs') : '';
+  checar('pdfs.mjs: monta cada PDF com a apresentação do produto e todas as páginas da documentação', ['apresentacao-tecnica.md', 'apresentacao-de-quem-usa.md'].every((f) => geraPdf.includes(f) && existsSync(join(RAIZ, 'imagens/src/pdf', f))) && ['overview.md', 'business-rules.md', 'architecture.md', 'decisions.md', 'operations.md', 'glossary.md', 'getting-started.md', 'troubleshooting.md'].every((f) => geraPdf.includes(f)));
+  checar('README: sem história nem passado (sem cena de problema, sem decisões e sem links para decisões)', !/\n## (?:O problema|Três decisões|Decisões)/.test(readme) && !/\]\(decisoes\/\d{3}-/.test(readme) && !/\b(?:Antes|Hoje|Antigamente)\b[^.]*\b(?:era|eram|citavam|ficava|tinha)\b/.test(readme));
   checar('imagens/src: a origem dos PDFs fica junto das figuras', existsSync(join(RAIZ, 'imagens/src/pdfs.mjs')));
   const sk = 'skills/project-showcase';
-  checar('project-showcase: a documentação técnica sai também em PDF, em docs/technical/pdf/', ler(`${sk}/references/technical.md`).includes('docs/technical/pdf/'));
-  checar('project-showcase: a documentação de quem usa sai também em PDF, em docs/user/pdf/', ler(`${sk}/references/user.md`).includes('docs/user/pdf/'));
+  checar('project-showcase: a documentação técnica sai também num PDF único, docs/technical/documentacao-tecnica.pdf', ler(`${sk}/references/technical.md`).includes('docs/technical/documentacao-tecnica.pdf') && ler(`${sk}/references/documents.md`).includes('Apresentação do produto'));
+  checar('project-showcase: a documentação de quem usa sai também num PDF único, docs/user/documentacao-de-quem-usa.pdf', ler(`${sk}/references/user.md`).includes('docs/user/documentacao-de-quem-usa.pdf'));
+  const rdm = ler(`${sk}/references/readme.md`);
+  checar('project-showcase: o README mostra como foi feito e como usar, sem história nem passado', rdm.includes('sem história') && !rdm.includes('**O problema.**') && !rdm.includes('**Decisões técnicas.**'));
   const tmp = mkdtempSync(join(tmpdir(), 'prosa-'));
   writeFileSync(join(tmp, 'README.md'), '# Projeto\n\n## Quem faz o quê\n\nA Lead planeja.\n');
   writeFileSync(join(tmp, 'b.md'), '# Projeto\n\n## Os papéis\n\nA Lead planeja.\n');

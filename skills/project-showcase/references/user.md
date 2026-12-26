@@ -13,7 +13,7 @@ Biblioteca, API sem interface e ferramenta interna de quem a escreveu ficam só 
 
 ## Os arquivos
 
-Ficam em `docs/user/`, com um índice em `docs/user/README.md`. Cada página sai também em PDF, com o mesmo nome, em `docs/user/pdf/`, gerada como em [documents.md](documents.md#pdf-da-documentação), para quem prefere ler ou imprimir fora do repositório. A divisão segue o [Diátaxis](https://diataxis.fr/), que separa o que o leitor precisa naquele momento:
+Ficam em `docs/user/`, com um índice em `docs/user/README.md`. A documentação inteira sai também num PDF único, `docs/user/documentacao-de-quem-usa.pdf`, com capa, sumário, a apresentação do produto e um capítulo por página, como em [documents.md](documents.md#pdf-da-documentação), para quem prefere ler ou imprimir fora do repositório. A divisão segue o [Diátaxis](https://diataxis.fr/), que separa o que o leitor precisa naquele momento:
 
 | Arquivo | Para quê | Base |
 |---|---|---|

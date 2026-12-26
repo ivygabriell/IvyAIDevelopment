@@ -14,7 +14,7 @@ A skill faz três documentos, todos na identidade visual do próprio projeto: o 
 
 Essas respostas vêm **embutidas na explicação**: as perguntas guiam quem escreve e nunca aparecem no README.
 
-Tudo isso em duas linguagens, a **verbal** (texto) e a **não verbal** (diagrama, captura, GIF, vídeo). Cada uma se sustenta sozinha, as duas contam a mesma história, com a cara do projeto, e o que afirmam está no código.
+Tudo isso em duas linguagens, a **verbal** (texto) e a **não verbal** (diagrama, captura, GIF, vídeo). Cada uma se sustenta sozinha, as duas mostram o mesmo, com a cara do projeto, e o que afirmam está no código.
 
 Os scripts ficam em `scripts/`, nesta pasta, e precisam de Node 22+, Chrome e `ffmpeg` (só para GIF e vídeo). Se faltar algum, diga qual e peça o aval antes de instalar.
 
@@ -25,11 +25,11 @@ Sem argumento, faça `readme` com as imagens e a demonstração que ele pedir, e
 | Frente | Entrega | Leia antes |
 |---|---|---|
 | `readme` | `README.md` | [readme.md](references/readme.md), [writing.md](references/writing.md) e [style.md](references/style.md) |
-| `docs` | A documentação técnica, em `docs/technical/`, e o PDF de cada página, em `docs/technical/pdf/` | [technical.md](references/technical.md), [writing.md](references/writing.md) e [style.md](references/style.md) |
-| `user` | A documentação de quem usa, em `docs/user/`, e o PDF de cada página, em `docs/user/pdf/` | [user.md](references/user.md) e [style.md](references/style.md) |
+| `docs` | A documentação técnica, em `docs/technical/`, e o PDF único dela, `docs/technical/documentacao-tecnica.pdf` | [technical.md](references/technical.md), [writing.md](references/writing.md) e [style.md](references/style.md) |
+| `user` | A documentação de quem usa, em `docs/user/`, e o PDF único dela, `docs/user/documentacao-de-quem-usa.pdf` | [user.md](references/user.md) e [style.md](references/style.md) |
 | `images`, `social` | banner, diagramas, capturas, imagem de compartilhamento | [images.md](references/images.md) |
 | `demo` | GIF, MP4 e quadro parado | [motion.md](references/motion.md) |
-| `pdf`, `slides` | Os PDFs das duas documentações e os slides | [documents.md](references/documents.md) |
+| `pdf`, `slides` | O PDF único de cada documentação e os slides | [documents.md](references/documents.md) |
 | `sync` | Só as seções que ficaram atrás do código | [sync.md](references/sync.md) |
 
 ## Passos
@@ -38,7 +38,7 @@ Sem argumento, faça `readme` com as imagens e a demonstração que ele pedir, e
 
 2. **Fixar a identidade.** Siga [identity.md](references/identity.md): tire cores, fontes, logo, tom e motivo do próprio projeto, escreva `docs/assets/src/identity.json` e rode `identity.mjs`. *Pronto quando o script aceita e toda escolha diz de onde veio.*
 
-3. **Planejar a história.** Liste as seções, os termos que cada uma apresenta e os fluxos. Todo fluxo principal leva o par: diagrama numerado e texto com os mesmos números. Para o resto, escolha o formato que responde melhor à pergunta da seção:
+3. **Planejar as seções.** Liste as seções, os termos que cada uma apresenta e os fluxos. Todo fluxo principal leva o par: diagrama numerado e texto com os mesmos números. Para o resto, escolha o formato que responde melhor à pergunta da seção:
 
    | O que mostrar | Formato |
    |---|---|

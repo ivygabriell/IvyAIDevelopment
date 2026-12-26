@@ -19,4 +19,4 @@ Estas páginas ensinam a usar o método num produto seu, do primeiro comando ao 
 - [Problemas comuns](troubleshooting.md): comando recusado, CI vermelho, plugin que não carrega.
 - [Glossário](glossary.md): as palavras que aparecem na conversa com a Lead.
 
-Cada página também está em PDF, em [`pdf/`](pdf/), para ler ou imprimir fora do GitHub.
+A documentação inteira também está num PDF único, [`documentacao-de-quem-usa.pdf`](documentacao-de-quem-usa.pdf), para ler ou imprimir fora do GitHub.

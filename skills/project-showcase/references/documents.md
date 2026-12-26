@@ -2,22 +2,29 @@
 
 ## PDF da documentação
 
-Cada página da documentação técnica e da de quem usa ganha o seu PDF, com o mesmo nome, numa pasta `pdf/` dentro da documentação: `docs/technical/pdf/` e `docs/user/pdf/`. Um guia de tarefa em `docs/user/how-to/` também vai para `docs/user/pdf/`. Gere todos por um script do projeto, guardado junto das outras fontes, que roda o comando abaixo para cada página. Assim, quando um texto muda, gera-se de novo.
+Cada documentação sai num **PDF único**, escrito como documento sobre o produto: `docs/technical/documentacao-tecnica.pdf` e, quando existe, `docs/user/documentacao-de-quem-usa.pdf`. Ninguém recebe uma pilha de páginas soltas.
+
+O documento tem, nesta ordem:
+
+1. **Capa**, com o nome do produto, o título do documento ("Documentação técnica", "Documentação de quem usa"), a frase do produto e a arte do motivo, sem texto.
+2. **Sumário**, com um item por capítulo.
+3. **Apresentação do produto**, o primeiro capítulo: o que o produto é, para quem, o que faz e o que este documento cobre, em dois ou três parágrafos. É um texto próprio do PDF, guardado junto das outras fontes (por exemplo, `docs/assets/src/pdf/apresentacao-tecnica.md`), porque o índice `README.md` da pasta só lista arquivos.
+4. **Um capítulo por página** da documentação, cada um começando numa página nova, na ordem de leitura. Na técnica: visão geral, regras de negócio, arquitetura, decisões, operação, referência e glossário. Na de quem usa: primeiros passos, um capítulo por tarefa, problemas comuns e glossário.
+
+Um script do projeto monta o Markdown de entrega a partir das páginas, sem colar à mão: o título de cada página vira capítulo, os títulos internos descem um nível, a ligação para outra página do mesmo documento vira ligação interna para o capítulo, a ligação para outro arquivo vira o endereço completo no repositório e a imagem vira o caminho do arquivo. Depois roda o `pdf.mjs`. Assim, quando uma página muda, gera-se de novo o PDF inteiro. Releia as transições: uma frase como "nesta página" ou "veja a página X" vira "neste capítulo" ou "veja o capítulo X".
 
 ```bash
-node scripts/pdf.mjs docs/technical/architecture.md docs/technical/pdf/architecture.pdf \
+node scripts/pdf.mjs <entrega>.md docs/technical/documentacao-tecnica.pdf \
   --identity docs/assets/src/identity.json --art docs/assets/cover.png \
-  --base https://github.com/<dono>/<repo>/blob/main
+  --title "Documentação técnica" --subtitle "<a frase do produto>"
 ```
 
 O script monta capa, sumário, páginas numeradas e marcadores na identidade do projeto. GIF e vídeo viram o `-poster.png` de mesmo nome; sem ele, o script para e diz qual falta.
 
 - `--art`: o motivo sem texto, porque a capa já traz o título. Gere a imagem com `shot.mjs`, no tema claro.
-- `--base`: endereço da pasta do Markdown no repositório, para as ligações abrirem fora dele. Sem `--base`, ligação para arquivo vira texto.
-- `--title` e `--subtitle` trocam os textos da capa. `--no-cover` tira capa e sumário, bom para 1 ou 2 páginas.
+- `--base`: endereço da pasta do Markdown no repositório, para as ligações que sobrarem abrirem fora dele. Sem `--base`, ligação para arquivo vira texto.
+- `--title` e `--subtitle` trocam os textos da capa. `--no-cover` tira capa e sumário; não use nos dois PDFs da documentação.
 - O conversor de Markdown (`marked`, versão fixada no script) é baixado pelo `npx` no primeiro uso.
-
-Para juntar vários documentos, escreva um Markdown de entrega com a ordem de leitura, em vez de colar os arquivos: transições e repetições precisam de ajuste.
 
 Documento de uma página, pôster ou layout próprio: faça o HTML com `identity.css` e `@page`, e passe o `.html` ao mesmo script.
 
@@ -51,8 +58,8 @@ Página do projeto, texto de portfólio, notas de versão, post: partem da mesma
 Transforme as páginas em imagem e olhe todas, de 6 em 6:
 
 ```bash
-swift scripts/pdf-preview.swift docs/technical/pdf/architecture.pdf <pasta temporária>/paginas.png 1 6   # macOS
-pdftoppm -r 60 -png docs/technical/pdf/architecture.pdf <pasta temporária>/pagina                       # com poppler
+swift scripts/pdf-preview.swift docs/technical/documentacao-tecnica.pdf <pasta temporária>/paginas.png 1 6   # macOS
+pdftoppm -r 60 -png docs/technical/documentacao-tecnica.pdf <pasta temporária>/pagina                       # com poppler
 ```
 
-Procure página quase vazia, título no pé da página, tabela cortada e imagem ilegível. O número de páginas que o script informa deve bater com o esperado; nos slides, com o número de `<section>`.
+Procure página quase vazia, título no pé da página, tabela cortada, imagem ilegível e ligação interna que não leva ao capítulo. O número de páginas que o script informa deve bater com o esperado; nos slides, com o número de `<section>`.

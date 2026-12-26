@@ -45,11 +45,11 @@ As figuras do README e desta documentação saem de [`imagens/src/`](../../image
 ```bash
 node skills/project-showcase/scripts/identity.mjs imagens/src/identity.json   # identity.css
 node imagens/src/figuras.mjs                                                  # banner, figuras e diagramas
-node imagens/src/pdfs.mjs                                                     # um PDF por página, em docs/technical/pdf/ e docs/user/pdf/
+node imagens/src/pdfs.mjs                                                     # o PDF único de cada documentação
 bash imagens/src/gravar.sh                                                    # a demonstração em GIF
 ```
 
-Depois de mudar qualquer página da documentação, rode `pdfs.mjs` de novo: o verificador recusa página sem o seu PDF. `gravar.sh` precisa de Node 22, Google Chrome e `ffmpeg`. Ele cria um projeto de teste em `tmp/`, roda a política de verdade nele e apaga a pasta no fim.
+Depois de mudar qualquer página da documentação, rode `pdfs.mjs` de novo: cada PDF junta a apresentação do produto, em `imagens/src/pdf/`, e as páginas, um capítulo cada. `gravar.sh` precisa de Node 22, Google Chrome e `ffmpeg`. Ele cria um projeto de teste em `tmp/`, roda a política de verdade nele e apaga a pasta no fim.
 
 ## Recuperar
 

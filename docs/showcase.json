@@ -46,13 +46,14 @@
       "seen": {
         "modelos/aprovacoes.json": "ea5ae9af3fc2",
         "modelos/ci-politica.yml": "8e36d9bd06d2",
-        "modelos/hooks/guardar-integracao.mjs": "c0b7ca7f4a98",
+        "modelos/hooks/guardar-integracao.mjs": "60706aba4f54",
         "modelos/hooks/registrar-aprovacao.mjs": "a99917006c1d",
         "modelos/hooks/registro.mjs": "a09169874a36",
         "modelos/politica-de-integracao.mjs": "4d32e0c62971",
         "nucleo/05-git-github-e-ci.md": "56a429e877f8"
       },
-      "text": "aa891a54a653"
+      "text": "aa891a54a653",
+      "note": "o caminho do PR não mudou; a guarda só ganhou a recusa de comando destrutivo, que não faz parte do PR"
     },
     {
       "doc": "README.md#quanto-cuidado-cada-tarefa-recebe",
@@ -78,15 +79,15 @@
         "imagens/equipe.svg"
       ],
       "seen": {
-        "modelos/agentes/architect.md": "0f9527b031e5",
-        "modelos/agentes/builder.md": "452cfa5a4d66",
-        "modelos/agentes/designer.md": "8816af81b3c6",
-        "modelos/agentes/lead.md": "8badc2c906cd",
-        "modelos/agentes/product.md": "1aa819fa93eb",
-        "nucleo/02-sessoes-e-papeis.md": "8906099ac802"
+        "modelos/agentes/architect.md": "0d17cee8147a",
+        "modelos/agentes/builder.md": "93c5fd3e893c",
+        "modelos/agentes/designer.md": "6619eaa37cee",
+        "modelos/agentes/lead.md": "fb6f40e4fb89",
+        "modelos/agentes/product.md": "2b62d6f291ef",
+        "nucleo/02-sessoes-e-papeis.md": "6fda7b5c5266"
       },
       "text": "07d9a3beb19a",
-      "note": "os papéis não mudaram; só o texto do Clean Code da Builder"
+      "note": "os papéis não mudaram; os harnesses só ganharam o caminho sem o Orca"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",

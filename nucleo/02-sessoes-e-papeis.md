@@ -2,24 +2,16 @@
 
 Uma sessão **Lead** define, valida e integra. Sessões **Builders** constroem tarefas isoladas quando o trabalho pede divisão. A [trilha de impacto](01-fluxo-de-ponta-a-ponta.md#impacto-da-tarefa) determina a profundidade da validação.
 
-## Quando dividir
+## Quando abrir uma Builder
 
-Divida em várias sessões quando **todas** estas condições forem verdadeiras:
+A Lead abre uma Builder para cada **issue pronta** que não colide com outra aberta, sem número fixo, até o primeiro aviso de cota ([Limites e custo](#limites-e-custo), [decisão 039](../decisoes/039-sessoes-em-paralelo.md)).
 
-- Há **tarefas independentes**, que não precisam dos mesmos arquivos ao mesmo tempo (por exemplo, uma revisão do mobile e o preparo do deploy).
-- Cada tarefa leva **mais de 20 a 30 minutos**, o que paga o custo de coordenar.
-- Existe **CI** e um modelo de Pull Request, para a validação não depender da memória de ninguém.
-- Você aguenta o consumo: cada sessão gasta o seu próprio limite de uso.
+Não abra uma Builder quando:
 
-Sinais de que dividir ajuda: a mesma sessão está construindo e conferindo o próprio trabalho; os erros só aparecem quando você abre o resultado; há uma fila de tarefas esperando.
-
-## Quando NÃO dividir
-
-- Tarefa Básico: a Lead pode fazer direto em uma branch e conferir o resultado em uma passagem separada.
-- Tarefas que **mexem nos mesmos arquivos**: rode em sequência numa sessão só.
-- Projeto sem testes nem CI: monte isso primeiro; dividir sem rede de segurança multiplica os erros.
-- Conta com limite apertado de uso: o paralelo esgota o limite mais rápido.
-- O alvo ainda não está definido: dividir antes de saber o que construir só espalha a confusão.
+- a tarefa é Básico: a Lead faz direto numa branch e confere o resultado numa passagem separada;
+- a tarefa mexe nos mesmos arquivos de outra aberta: ela espera a outra ser integrada;
+- o projeto não tem testes nem CI: monte isso primeiro, porque dividir sem rede de segurança multiplica os erros;
+- o alvo ainda não foi aprovado: dividir antes de saber o que construir só espalha a confusão.
 
 ## Papéis
 
@@ -97,7 +89,7 @@ Uma **worktree** é uma segunda pasta do mesmo repositório, em outra branch, se
 | A Builder perguntou à pessoa | Prompt sem a regra | O [prompt](../modelos/prompt-builder.md) manda subir a dúvida para a Lead |
 | "CI verde" aceito como prova | Validação superficial | O checklist da Lead exige abrir o navegador e comparar com os critérios |
 | A Lead virou gargalo | Valida demais, relê tudo | Foco no que mudou; critérios de aceite objetivos desde a issue |
-| Fase B começou sem o alvo aprovado | Faltou o ponto de controle | A issue manda parar ao fim da Fase A |
+| A construção começou sem o alvo aprovado | Faltou o ponto de controle | A Lead só abre a Builder de uma issue que está no plano aprovado |
 | Sessão apagada com trabalho dentro | Limpeza sem listar antes | Listar, mostrar o que será apagado e só então confirmar |
 
 ## Com o Orca
@@ -163,6 +155,8 @@ Cada papel tem um harness, e o harness é a fonte de regras do papel: os prompts
 - **Worktrees e visibilidade:** a pessoa vê cada agente no Orca, na sua worktree, sempre **filha da worktree principal**. O Designer, a Auditoria ou um guia em sessão própria fica na worktree do papel (`worker-start --worktree new-child --name <papel>`). Cada Builder fica numa worktree por issue (`builder-12-login`, branch `builder/12-login`: o Orca tira a branch do `--name`). **Nome da Builder:** `Builder #<issue> · <resumo>` no `--display-name` (por exemplo, `Builder #12 · login`). A issue é a identidade única (leva à issue, à branch e ao PR), e o resumo dá o assunto. O mesmo nome vai no título do PR e nos comentários da issue. As outras sessões aparecem só com o nome do papel (`--display-name Designer`). Sem o Orca, a branch segue o `nova-tarefa.sh` (`feat/12-login`) e o nome vai na issue e no PR. Quem só revisa lê a worktree do trabalho; numa worktree, só a dona da tarefa escreve. Testado no Orca 1.4.241.
 - **Limite de sessões:** o mesmo de [Limites e custo](#limites-e-custo): sem número fixo, uma Builder por issue pronta que não colide, até o primeiro aviso de cota.
 - **Arquivos comuns têm dono:** a Lead escreve, com os guias do Product e do Architect, o `SPEC.md`, o contrato da API, o `processo/seguranca.md`, o `tasks/` e o `CONSTRAINTS.md`, que a pessoa aprova. Uma Builder de CI e publicação põe as metas no CI. A Lead fica também com as dependências da raiz e a memória do projeto. As outras sessões mandam as notas da memória e das referências à Lead (`orca orchestration send --type status`), e ela grava.
+- **Sem o Orca** ([decisão 049](../decisoes/049-papeis-e-sessoes.md)): a pessoa abre cada sessão com o [prompt da Builder](../modelos/prompt-builder.md), e a worktree vem do `nova-tarefa.sh`. As sessões falam com a Lead por comentários na issue da tarefa, e a Lead acompanha as issues e os PRs pelo `gh`.
+- **Comando que apaga trabalho não roda** ([decisão 049](../decisoes/049-papeis-e-sessoes.md)): a guarda do projeto (`guardar-integracao.mjs`) recusa, em qualquer sessão e nas personas, `git reset --hard`, `git clean -f`, `git checkout --` e `git restore` sem `--staged`. Quando for mesmo preciso, a pessoa roda o comando com `!`.
 - **Integração:** só a Lead integra, fala com a pessoa e resolve portões. Padrão e Profundo têm revisão independente. O Básico tem verificação focada.
 
 **O que observar no primeiro projeto:** quantas sessões a cota aguentou; se a Lead virou gargalo aplicando os guias do Product e do Architect na própria sessão; se Builders em paralelo cruzaram arquivos; se o `security-auditor` e a auditoria da Cloudflare acharam o que a Lead não acharia; se o MCP do FigCraft ficou estável; se cada agente leu e seguiu o harness; o consumo por tarefa.

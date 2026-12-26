@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 32.0.0 (2026-12-26)
+
+Papéis e sessões revisados no ponto 4 da revisão ([decisão 049](decisoes/049-papeis-e-sessoes.md)).
+
+- **Quando abrir uma Builder:** substitui "Quando dividir" e "Quando NÃO dividir", que ainda pediam tarefas de mais de 20 a 30 minutos e falavam em aguentar o consumo, contra a decisão 039. Agora é uma Builder por issue pronta que não colide, até o primeiro aviso de cota, com os quatro casos em que não se abre.
+- **Sem o Orca:** a Builder, o Designer, o Product e o Architect falam com a Lead por comentários na issue e param depois de uma dúvida; a Lead acompanha com `gh issue view` e `gh pr list`. O Orca segue como o caminho principal.
+- **Guarda contra comando destrutivo:** `guardar-integracao.mjs` recusa, em qualquer sessão e nas personas, `git reset --hard`, `git clean -f`, `git checkout --` e `git restore` sem `--staged`. A pessoa roda com `!` quando for preciso.
+- **Modos de falha:** a linha que falava em "Fase A/B" passa a falar da construção sem o alvo aprovado.
+- **Versão maior:** muda uma regra do núcleo 02 e o comportamento da guarda instalada nos projetos.
+
 ## 31.3.0 (2026-12-25)
 
 Clean Code como princípio principal e Clean Architecture como base de toda arquitetura ([decisão 048](decisoes/048-clean-code-e-clean-architecture.md)).

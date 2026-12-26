@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Hook PreToolUse do Claude Code (decisão 027 do método).
-// Bloqueia merge e push fora da política de integração. Código 2 bloqueia a ação e devolve o motivo à sessão.
+// Bloqueia merge e push fora da política de integração, e o comando que apaga trabalho não commitado (decisão 049). Código 2 bloqueia a ação e devolve o motivo à sessão.
 // Decisão 033: o merge também exige o registro das skills e das personas que a política pede.
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,6 +32,19 @@ if (cmd.includes(NOME_REGISTRO)) bloquear('o registro de aprovações só é esc
 if (cmd.includes(NOME_SKILLS)) bloquear(`o registro de skills só é escrito pelo hook. Para ler, use node "${RELATORIO}".`);
 if (/\baprovo\s+#\d+/i.test(cmd)) bloquear('só a pessoa escreve "aprovo #N". Nenhuma sessão passa essa frase adiante.');
 if (/\baprovo\s+(o\s+plano|as?\s+issues?\s+#\d+)/i.test(cmd)) bloquear('só a pessoa aprova o plano ou uma issue. Nenhuma sessão passa essa frase adiante.');
+
+// Decisão 049: comando que apaga trabalho não commitado não roda em nenhuma sessão, nem nas personas.
+const DESTRUTIVO = 'comando que apaga trabalho não commitado (git reset --hard, git clean -f, git checkout -- e git restore sem --staged). Pergunte à Lead; se for mesmo preciso, a pessoa roda com "!".';
+for (const trecho of cmd.split(/&&|\|\||;|\n|\|/)) {
+  const g = trecho.match(/\bgit((?:\s+-[cC]\s+\S+|\s+--?[\w-]+(?:=\S+)?)*)\s+(reset|clean|checkout|restore)\b(.*)/);
+  if (!g) continue;
+  const [, , sub, resto] = g;
+  const args = ` ${resto} `;
+  if (sub === 'reset' && /\s--hard\s/.test(args)) bloquear(DESTRUTIVO);
+  if (sub === 'clean' && (/\s-[a-zA-Z]*f[a-zA-Z]*\s/.test(args) || /\s--force\s/.test(args))) bloquear(DESTRUTIVO);
+  if (sub === 'checkout' && /\s(--|\.)\s/.test(args)) bloquear(DESTRUTIVO);
+  if (sub === 'restore' && (!/\s(--staged|-S)\s/.test(args) || /\s(--worktree|-W)\s/.test(args))) bloquear(DESTRUTIVO);
+}
 
 for (const trecho of cmd.split(/&&|\|\||;|\n|\|/)) {
   if (!/\bgit\s+push\b/.test(trecho)) continue;

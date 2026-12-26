@@ -23,11 +23,11 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "6d372f72c9f3",
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "a2b97ad50079",
         "nucleo/03-skills-e-testes.md": "6a9ee7a22c93"
       },
       "text": "bd76d9476889",
-      "note": "o passo do desenho continua certo"
+      "note": "o desenho do fluxo não mudou; a documentação só virou uma issue do plano"
     },
     {
       "doc": "README.md#o-caminho-de-um-pr",
@@ -64,7 +64,7 @@
         "imagens/trilhas.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "6d372f72c9f3"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "a2b97ad50079"
       },
       "text": "8f285f0e6cab",
       "note": "as trilhas não mudaram"
@@ -82,12 +82,12 @@
         "modelos/agentes/architect.md": "0d17cee8147a",
         "modelos/agentes/builder.md": "93c5fd3e893c",
         "modelos/agentes/designer.md": "6619eaa37cee",
-        "modelos/agentes/lead.md": "fb6f40e4fb89",
+        "modelos/agentes/lead.md": "fe110faf9b5b",
         "modelos/agentes/product.md": "2b62d6f291ef",
         "nucleo/02-sessoes-e-papeis.md": "6fda7b5c5266"
       },
-      "text": "07d9a3beb19a",
-      "note": "os papéis não mudaram; os harnesses só ganharam o caminho sem o Orca"
+      "text": "2c3062df4005",
+      "note": "os papéis não mudaram; a Lead só planeja a issue de documentação"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",
@@ -108,10 +108,10 @@
         "skills/project-showcase/hooks.json"
       ],
       "seen": {
-        "skills/project-showcase/SKILL.md": "b88dce1bb878",
+        "skills/project-showcase/SKILL.md": "1af750b05669",
         "skills/project-showcase/hooks.json": "0ee6050a6dfa"
       },
-      "text": "c6a0e042f008"
+      "text": "342313e83b32"
     },
     {
       "doc": "README.md#quem-aprova-o-quê",
@@ -124,10 +124,10 @@
       ],
       "seen": {
         "modelos/aprovacoes.json": "ea5ae9af3fc2",
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "6d372f72c9f3"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "a2b97ad50079"
       },
       "text": "6197e9f4b50b",
-      "note": "a aprovação não mudou"
+      "note": "a aprovação não mudou; a issue de documentação é aprovada com o plano"
     },
     {
       "doc": "README.md#como-usar",
@@ -206,7 +206,7 @@
         "modelos/hooks/hooks.json"
       ],
       "seen": {
-        "modelos/CLAUDE-projeto.md": "83a59a84dff0",
+        "modelos/CLAUDE-projeto.md": "2075f6cf1c6c",
         "modelos/ci-node.yml": "d7876c2e5bbe",
         "modelos/ci-politica.yml": "8e36d9bd06d2",
         "modelos/hooks/hooks.json": "44a3aefd268e",
@@ -221,7 +221,8 @@
         "modelos/remover-tarefa.sh": "8197d00832e2",
         "scripts/novo-projeto.sh": "5eb08129c8f3"
       },
-      "text": "82a7ab7508df"
+      "text": "82a7ab7508df",
+      "note": "o gerador cria os mesmos arquivos; só a linha do CLAUDE.md sobre documentação mudou"
     },
     {
       "doc": "imagens/src/identity.json",

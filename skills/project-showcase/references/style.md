@@ -42,7 +42,7 @@ Neutra, direta e consistente. O texto informa o que o projeto faz e deixa o julg
 ## Conferir
 
 ```bash
-node scripts/prose.mjs README.md docs/*.md
+node scripts/prose.mjs README.md $(find docs -name '*.md')
 ```
 
 `erro` precisa ser corrigido. `aviso` pede releitura: um trio pode ter mesmo três itens. O script não percebe repetição de ideia, exemplo vago nem frase genérica. Para esses, leia cada parágrafo e verifique o que se perde sem ele. Se nada se perde, corte. Ao corrigir um vício, reescreva a frase inteira, porque trocar só o travessão por vírgula mantém o problema.

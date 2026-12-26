@@ -1,6 +1,8 @@
-# README e documentação
+# O que vale nos três documentos
 
-O mesmo texto serve a dois leitores. Quem **aprende** precisa do problema antes da solução, de um exemplo concreto e do termo explicado. Quem **avalia** procura os termos certos, os motivos e os limites. Não simplifique tirando o termo técnico: cite-o e explique-o.
+O README ([readme.md](readme.md)), a documentação técnica ([technical.md](technical.md)) e a de quem usa ([user.md](user.md)) seguem estas regras de texto. A documentação de quem usa troca o termo técnico pela linguagem simples, e o resto vale igual.
+
+No README e na documentação técnica, o mesmo texto serve a dois leitores. Quem **aprende** precisa do problema antes da solução, de um exemplo concreto e do termo explicado. Quem **avalia** procura os termos certos, os motivos e os limites. Não simplifique tirando o termo técnico: cite-o e explique-o.
 
 O [README desta skill](../README.md) segue estas regras e serve de modelo de forma: copie a estrutura da explicação, nunca o visual nem as frases.
 
@@ -41,24 +43,7 @@ Um fluxo é o caminho de uma ação até o resultado. Para cada um dos 1 a 3 pri
 3. **Os mesmos números em texto.** Cada passo diz o que acontece, o termo técnico envolvido, o motivo do passo e o arquivo.
 4. **A falha mais provável** e o que o projeto faz, contada como continuação da história ("Se a praia não existe, …"), sem rótulo.
 
-Os números, os nomes e a ordem são iguais no diagrama, no texto e no código. Fluxos secundários vão para `docs/how-it-works.md`.
-
-## Ordem do README
-
-Use as seções que o projeto sustenta:
-
-1. **Banner**, nome e uma frase que diz o que faz e para quem, sem termo técnico.
-2. **Veja funcionando.** O GIF ou a captura do fluxo principal.
-3. **O problema.** Uma situação real, com nomes e valores, e o que dá errado sem o projeto.
-4. **Como funciona.** O diagrama geral e o papel de cada peça, uma frase para cada.
-5. **Os fluxos**, um por um, no formato acima.
-6. **Tecnologias e conceitos.** Os termos que a história não cobriu, em parágrafos curtos.
-7. **Decisões técnicas.** As escolhas difíceis, cada uma em um parágrafo que passa pela alternativa e pelo que se perdeu. Aponte para os registros.
-8. **Comece aqui.** Requisitos com versão, comandos testados e o que deve aparecer na tela.
-9. **Por dentro.** Pastas comentadas e ligação para cada documento.
-10. **Testes, limites, contribuição e licença**, conforme existirem.
-
-Se o README for longo, ponha um índice depois do GIF e uma ligação direta para "Comece aqui". Corte repetição e detalhe de referência, nunca a explicação de um termo ou de um fluxo principal.
+Os números, os nomes e a ordem são iguais no diagrama, no texto e no código. Fluxos secundários vão para `docs/technical/architecture.md`.
 
 ## Conferir a explicação
 
@@ -70,23 +55,9 @@ Se o README for longo, ponha um índice depois do GIF e uma ligação direta par
 - [ ] **Só o texto:** sem as mídias, nada se perde.
 - [ ] Faça você as perguntas "o que é?", "por que isso e não outra coisa?" e "e se falhar?" para cada peça do diagrama geral: o texto já respondeu todas.
 
-## Documentação técnica
-
-Crie só o que tem conteúdo real. A pergunta da tabela orienta você; a página abre direto com a resposta.
-
-| Arquivo | Pergunta | Mídia que costuma ajudar |
-|---|---|---|
-| `docs/architecture.md` | Quais são as peças e por que estão separadas assim? | Mapa geral e um diagrama por fluxo |
-| `docs/how-it-works.md` | O que acontece, passo a passo, com um exemplo? | Sequência numerada, GIF |
-| `docs/guide.md` | Como faço a tarefa X? | Captura do resultado |
-| `docs/reference.md` | Qual comando, rota, opção ou erro? | Tabelas, sem imagem |
-| `docs/operations.md` | Como publico, observo e recupero? | Diagrama do caminho até produção |
-
-Se o projeto já registra decisões (ADR), aponte para elas em vez de repetir.
-
 ## Texto
 
-A linguagem segue [style.md](style.md). No README e na documentação:
+A linguagem segue [style.md](style.md). Nos três documentos:
 
 - **Um exemplo só** do começo ao fim, o mesmo nas imagens, na demonstração e nos comandos.
 - O título diz o conteúdo: "Uma busca devolve o dia inteiro" em vez de "Funcionalidades".

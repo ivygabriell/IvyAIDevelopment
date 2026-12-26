@@ -1630,6 +1630,29 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('047: decisão registrada e VERSION 31.2.0 ou maior', existsSync(join(RAIZ, 'decisoes/047-system-design-e-stack.md')) && (v[0] > 31 || (v[0] === 31 && v[1] >= 2)), versao);
 }
 
+// 33.0.0 (decisão 050): a project-showcase faz três documentos (README, documentação técnica e a de quem usa), na identidade do projeto, e a documentação entra no plano
+{
+  const B = 'skills/project-showcase';
+  const t50 = (p) => (existsSync(join(RAIZ, p)) ? ler(p) : '');
+  const sk = t50(`${B}/SKILL.md`), rd = t50(`${B}/references/readme.md`), tc = t50(`${B}/references/technical.md`), us = t50(`${B}/references/user.md`), wr = t50(`${B}/references/writing.md`);
+  checar('050: a skill tem uma referência por documento (readme, technical e user)', rd !== '' && tc !== '' && us !== '');
+  checar('050: o escopo da skill tem a frente user e aponta para as três referências', /\| `user` \|/.test(sk) && ['references/readme.md', 'references/technical.md', 'references/user.md'].every((r) => sk.includes(r)) && /argument-hint: .*\buser\b/.test(sk));
+  checar('050: o README segue as perguntas do GitHub e a ordem do Standard Readme', rd.includes('https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes') && rd.includes('https://github.com/RichardLitt/standard-readme') && rd.includes('## Ordem do README'));
+  checar('050: o README responde as perguntas sem deixá-las explícitas', /nunca aparecem no README/.test(rd) && /título, rótulo/.test(rd));
+  checar('050: o README mantém imagens, GIFs e vídeos', ['## Imagens, GIFs e vídeos', 'GIF', 'vídeo', 'diagrama', 'captura'].every((t) => rd.includes(t)) && rd.includes('motion.md') && rd.includes('images.md'));
+  checar('050: a documentação técnica traz regras de negócio, arquitetura e decisões importantes', ['## Regras de negócio', '## Arquitetura', '## Decisões importantes'].every((h) => tc.includes(h)));
+  checar('050: a documentação técnica cita arc42, C4, ADR e as regras com exemplo', ['https://arc42.org/overview', 'https://c4model.com/', 'https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions', 'https://martinfowler.com/bliki/UbiquitousLanguage.html', 'https://martinfowler.com/bliki/SpecificationByExample.html'].every((u) => tc.includes(u)));
+  checar('050: a documentação de quem usa só existe quando faz sentido', /## Quando existe/.test(us) && us.includes('https://www.nngroup.com/articles/help-and-documentation/'));
+  checar('050: a documentação de quem usa ensina pelo Diátaxis (primeiros passos e tarefas) em linguagem simples', ['https://diataxis.fr/tutorials/', 'https://diataxis.fr/how-to-guides/', 'https://www.plainlanguage.gov/guidelines/'].every((u) => us.includes(u)));
+  checar('050: os três documentos seguem a identidade do projeto', [rd, tc, us].every((x) => x.includes('identity.md')));
+  checar('050: o writing.md fica com o que é comum (termos, fluxos, texto) e sem a ordem do README nem a tabela técnica', wr.includes('## Termos técnicos') && wr.includes('## Fluxos') && !wr.includes('## Ordem do README') && !wr.includes('## Documentação técnica'));
+  const doc50 = (ler('nucleo/01-fluxo-de-ponta-a-ponta.md').split('### Documentação do produto')[1] || '').split('\n## ')[0];
+  checar('050: o núcleo põe a documentação no plano, com os três documentos', /issue do plano/.test(doc50) && ['README', 'documentação técnica', 'documentação de quem usa'].every((x) => doc50.includes(x)));
+  checar('050: a Lead planeja a issue de documentação e decide se há a de quem usa', /issue de documentação/.test(ler('modelos/agentes/lead.md')) && ler('modelos/agentes/lead.md').includes('documentação de quem usa'));
+  const v = versao.split('.').map(Number);
+  checar('050: decisão registrada e VERSION 33.0.0 ou maior', existsSync(join(RAIZ, 'decisoes/050-showcase-tres-documentos.md')) && v[0] >= 33, versao);
+}
+
 // 32.0.0 (decisão 049): papéis e sessões coerentes com as sessões em paralelo, caminho sem o Orca e a guarda contra comando destrutivo
 {
   const s49 = ler('nucleo/02-sessoes-e-papeis.md');

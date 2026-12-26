@@ -214,9 +214,15 @@ Ao mudar o commit ou a base, confirme de novo as verificações e revisões afet
 
 ### Documentação do produto
 
-O README e a pasta `docs/` explicam o produto em texto e em imagem, com a skill `metodo:project-showcase` ([decisão 035](../decisoes/035-project-showcase-no-metodo.md)). As decisões técnicas continuam em ADR, com `documentation-and-adrs`.
+A skill `metodo:project-showcase` faz três documentos, todos na identidade visual do projeto ([decisões 035](../decisoes/035-project-showcase-no-metodo.md) e [050](../decisoes/050-showcase-tres-documentos.md)):
 
-1. **Primeira versão.** Depois da primeira entrega integrada, a Lead abre uma issue de documentação, na trilha Básico. O PR traz o README, os diagramas, as demonstrações que fizerem sentido e o mapa `docs/showcase.json`, que liga cada seção ao código que ela explica. Com interface, a identidade visual vem de `processo/telas/`.
+- o **README**, que explica o projeto: o que faz, os termos técnicos, os fluxos e como começar;
+- a **documentação técnica**, em `docs/technical/`: as regras de negócio com exemplos, a arquitetura, a operação e as decisões importantes, que apontam para os ADRs;
+- a **documentação de quem usa**, em `docs/user/`, só quando o produto tem alguém usando uma interface: primeiros passos, uma página por tarefa e problemas comuns, em linguagem simples.
+
+As decisões técnicas continuam em ADR, com `documentation-and-adrs`.
+
+1. **Primeira versão.** A documentação é uma issue do plano, na trilha Básico, depois da primeira entrega que ela explica e antes da primeira publicação. A Lead diz no plano quais dos três documentos o projeto terá; aprovar o plano autoriza a issue. O PR traz os documentos, os diagramas, as demonstrações que fizerem sentido e o mapa `docs/showcase.json`, que liga cada seção ao código que ela explica. Com interface, a identidade visual e as capturas vêm de `processo/telas/`.
 2. **Atualização.** Os hooks do plugin `metodo` leem o mapa. No início da sessão, informam as seções atrasadas. No `git push` e no `gh pr create`, recusam o comando até a seção ser conferida. Quem mudou o código atualiza a seção no mesmo PR, com a skill no modo `sync`.
 3. **Limite.** O hook sabe que o código mudou, não se o texto está certo. A revisão do PR confere o texto. Publicar com a documentação atrasada é decisão da pessoa.
 

@@ -5,7 +5,7 @@
 
 # project-showcase
 
-Skill do Claude Code que escreve o README e a documentação técnica de um projeto. O texto explica os termos e os fluxos, e as imagens contam a mesma história.
+Skill do Claude Code que escreve o README e a documentação técnica de um projeto. O texto explica os termos e os fluxos, e as imagens mostram o mesmo.
 
 ## Uma busca gravada pela skill
 
@@ -14,12 +14,6 @@ O Maré é um site de exemplo que mostra os horários de maré de uma praia. O c
 ![Uma pessoa digita Praia do Forte, clica em Ver marés e recebe três horários; a legenda acompanha cada ação](examples/mare/docs/assets/consulta.gif)
 
 A instalação e os comandos estão em [Comece aqui](#comece-aqui).
-
-## O que o código não conta
-
-A pasta do Maré tem uma página HTML, um comando de terminal e nenhum texto. Quem a abre pela primeira vez não descobre que o site responde com os horários do dia, nem o que acontece depois do clique em "Ver marés".
-
-Um GIF resolve a segunda parte, porque mostra a tela mudando. O motivo de cada tecnologia só cabe em texto. A skill produz os dois a partir do mesmo levantamento.
 
 ## Do projeto ao README
 
@@ -70,15 +64,15 @@ O comando `node mare.mjs "Praia do Forte"` responde "Marés em Praia do Forte". 
 
 O [drift.mjs](scripts/drift.mjs) compara o conteúdo dos arquivos pelo identificador que o Git calcula para cada um. Trocar de branch ou refazer o histórico não gera aviso falso. Se a mudança não afeta quem lê, o Claude registra o motivo no mapa e segue.
 
-## Decisões técnicas
+## Detalhes técnicos
 
 ### O Chrome abre com o dobro de pontos
 
-A primeira versão simulava essa resolução pelo CDP. Depois de uma troca de página, um clique mirado em 576 px chegava em 288 px e caía fora do campo de busca. O Chrome passou a abrir já com o dobro de pontos, definido em [chrome.mjs](scripts/chrome.mjs). A resolução ficou fixa durante toda a gravação.
+O Chrome abre já com o dobro de pontos, definido em [chrome.mjs](scripts/chrome.mjs), e a resolução fica fixa durante toda a gravação. Assim, um clique mirado em 576 px chega em 576 px, mesmo depois de uma troca de página.
 
 ### A navegação espera a foto terminar
 
-Uma foto pedida no momento em que a página troca fica sem resposta, e a gravação parava ali. As duas ações agora entram em fila. O vídeo perde alguns quadros nesse instante.
+A foto da tela e a troca de página entram em fila, porque uma foto pedida no instante da troca ficaria sem resposta. O vídeo perde alguns quadros nesse instante.
 
 ### O conversor de Markdown tem versão fixa
 
@@ -91,7 +85,7 @@ A skill precisa do Node 22 ou mais novo, do Google Chrome e do `ffmpeg`. No Clau
 ```text
 /metodo:project-showcase          README, imagens e demonstração
 /metodo:project-showcase demo     só GIF e vídeo
-/metodo:project-showcase pdf      só o PDF
+/metodo:project-showcase pdf      só os PDFs da documentação
 /metodo:project-showcase sync     só as seções que ficaram para trás
 ```
 

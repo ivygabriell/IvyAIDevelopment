@@ -2,6 +2,13 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 33.3.0 (2026-12-26)
+
+O README mostra como o produto foi feito e como usar, sem história, e cada documentação sai num PDF único ([decisão 052](decisoes/052-readme-sem-historia-e-pdf-unico.md)).
+
+- **README sem história:** a skill tira do README a cena do problema, o passado e as decisões com as alternativas, que ficam na documentação técnica. A ordem nova vai das peças e dos fluxos às tecnologias, ao começo e ao uso. O README deste repositório segue a regra.
+- **PDF único:** `docs/technical/documentacao-tecnica.pdf` e `docs/user/documentacao-de-quem-usa.pdf`, com capa, sumário, a apresentação do produto e um capítulo por página. Os PDFs por página saem.
+
 ## 33.2.0 (2026-12-26)
 
 A documentação sai também em PDF, e o README não mostra as perguntas nem nos títulos ([decisão 051](decisoes/051-documentacao-em-pdf-e-titulos-sem-pergunta.md)).

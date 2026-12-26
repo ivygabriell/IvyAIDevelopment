@@ -1,10 +1,10 @@
 # IvyAIDevelopment
 
-![Quatro PRs seguem por linhas paralelas até a main. O filtro, o teste e o texto chegam direto. O login para num selo amarelo, aprovo #12, à espera da pessoa.](imagens/banner.svg)
+![Os quatro agentes do método, Lead, Designer, Builder e Revisão, desenhados como bots redondos, ficam sobre o chão. À direita, quatro PRs seguem por linhas até o disco laranja da main. O filtro, o teste e o texto chegam direto. O login para no selo amarelo aprovo #12, à espera da pessoa.](imagens/banner.svg)
 
 Um método para construir software com agentes no Claude Code. Você conta o que quer, os agentes constroem em tarefas pequenas, cada uma com o seu teste, e só o que tem impacto espera a sua aprovação.
 
-[O problema](#o-problema) · [Como funciona](#como-funciona) · [O caminho de um PR](#o-caminho-de-um-pr) · [Como usar](#como-usar) · [Instalar](#adotar-em-um-projeto-novo) · [Consulta](docs/reference.md)
+[O problema](#o-problema) · [Como funciona](#como-funciona) · [O caminho de um PR](#o-caminho-de-um-pr) · [Como usar](#como-usar) · [Instalar](#adotar-em-um-projeto-novo) · [Documentação](#documentação) · [Consulta](docs/reference.md)
 
 Na gravação, o projeto de uma barbearia recebe duas mudanças. A regra do método lê os arquivos de cada uma e decide quem autoriza.
 
@@ -148,6 +148,12 @@ IvyAIDevelopment/scripts/novo-projeto.sh /caminho/do/projeto
 claude --plugin-dir ./IvyAIDevelopment   # testa o plugin local, sem instalar
 ```
 
+## Documentação
+
+- [Como usar o método](docs/user/README.md): os primeiros passos, do plugin ao plano aprovado, e uma página por tarefa, como aprovar um PR ou atualizar um projeto.
+- [Documentação técnica](docs/technical/README.md): as regras de negócio com exemplo e prova, a arquitetura, as decisões importantes e a operação.
+- [Consulta](docs/reference.md): as tabelas de skills, personas e papéis e o que o gerador cria.
+
 ## Os 7 princípios
 
 1. **Alvo claro.** Defina o resultado e o aceite antes de construir.
@@ -170,7 +176,7 @@ O método roda só no Claude Code ([decisão 024](decisoes/024-so-claude-code.md
 | [`nucleo/`](nucleo/) | [Fluxo](nucleo/01-fluxo-de-ponta-a-ponta.md), [sessões](nucleo/02-sessoes-e-papeis.md), [testes](nucleo/03-skills-e-testes.md), [referências](nucleo/04-referencias-e-engenharia-reversa.md) e [Git e CI](nucleo/05-git-github-e-ci.md) |
 | [`modelos/`](modelos/) | Os harnesses, as referências e os hooks, que as sessões usam da cópia do método, e os arquivos que o gerador copia para o projeto |
 | [`decisoes/`](decisoes/) | Por que cada regra mudou |
-| [`planos/`](planos/), [`scripts/`](scripts/) e [`imagens/`](imagens/) | Planos de mudança, gerador, verificador e atualizador das fontes, figuras deste README |
-| [`docs/`](docs/) | As [tabelas de consulta](docs/reference.md) e o mapa que liga este README ao código |
+| [`planos/`](planos/), [`scripts/`](scripts/) e [`imagens/`](imagens/) | Planos de mudança, gerador, verificador e atualizador das fontes, e as figuras, geradas por `imagens/src/figuras.mjs` na identidade visual do portfólio |
+| [`docs/`](docs/) | A [documentação de quem usa](docs/user/README.md), a [técnica](docs/technical/README.md), as [tabelas de consulta](docs/reference.md) e o mapa que liga a documentação ao código |
 
 Uma mudança no método entra por PR, com `node scripts/verificar.mjs` e `claude plugin validate .` verdes. [Instruções da sessão do método](CLAUDE.md)

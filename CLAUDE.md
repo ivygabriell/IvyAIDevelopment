@@ -29,8 +29,8 @@ decisoes/    por que uma regra do método mudou (NNN-slug.md)
 modelos/     o que se copia para um projeto: issue, PR, CI, CLAUDE.md do projeto, scripts de worktree, prompts, gabaritos
 planos/      os planos de implementação das mudanças do método (AAAA-MM-DD-slug.md)
 scripts/     verificar.mjs, novo-projeto.sh, atualizar-fontes.mjs
-docs/        as tabelas de consulta (reference.md) e o mapa que liga o README ao código (showcase.json)
-imagens/     as figuras do README (SVG, tema claro e escuro) e a gravação; as origens ficam em imagens/src/
+docs/        a documentação de quem usa (user/), a técnica (technical/), as tabelas de consulta (reference.md) e o mapa que liga a documentação ao código (showcase.json)
+imagens/     as figuras do README e da documentação (SVG, tema claro e escuro) e a gravação; as origens ficam em imagens/src/ (figuras.mjs)
 fontes.json  o SHA fixado das duas fontes de skills (Agent Skills e security-audit), o mesmo do marketplace
 CHANGELOG.md e VERSION   versão do método (semver)
 ```

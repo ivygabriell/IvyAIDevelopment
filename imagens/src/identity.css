@@ -1,29 +1,46 @@
 /* Gerado por identity.mjs a partir de identity.json. Não edite aqui. */
+@font-face { font-family: "Figtree"; font-weight: 300 900; src: url("fontes/figtree.woff2"); }
 :root {
-  --bg: #ffffff;
-  --surface: #f6f8fa;
-  --ink: #1f2328;
-  --muted: #59636e;
-  --line: #d0d7de;
-  --accent: #5b6bd5;
-  --on-accent: #ffffff;
-  --gate: #fff4cf;
-  --gate-line: #93741d;
-  --basic: #318458;
-  --font-heading: -apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
-  --font-body: -apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+  --bg: #FBF7F0;
+  --surface: #F4EDE2;
+  --ink: #1B1613;
+  --muted: #655A51;
+  --line: #E8DECF;
+  --accent: #F24A1D;
+  --on-accent: #1B1613;
+  --card: #FFFFFF;
+  --trace: #8A7E73;
+  --accent-text: #A82C0B;
+  --lead: #1B1613;
+  --designer: #F0B323;
+  --builder: #2D4FD1;
+  --review: #1E7A57;
+  --basic-bg: #D5EDE2;
+  --standard-bg: #DCE3FB;
+  --deep-bg: #FFE2D6;
+  --gate-bg: #FCEFCB;
+  --font-heading: Figtree, system-ui, sans-serif;
+  --font-body: Figtree, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --radius: 12px;
+  --radius: 18px;
 }
 @media screen and (prefers-color-scheme: dark) { :root {
-  --bg: #0d1117;
-  --surface: #161b22;
-  --ink: #e6edf3;
-  --muted: #9198a1;
-  --line: #30363d;
-  --accent: #8c9bff;
-  --on-accent: #0d1117;
-  --gate: #332a0a;
-  --gate-line: #d4a72c;
-  --basic: #3fb96f;
+  --bg: #1B1613;
+  --surface: #26201B;
+  --ink: #FBF7F0;
+  --muted: #CBBCA9;
+  --line: #3B332D;
+  --accent: #F24A1D;
+  --on-accent: #1B1613;
+  --card: #26201B;
+  --trace: #8A7E73;
+  --accent-text: #F24A1D;
+  --lead: #1B1613;
+  --designer: #F0B323;
+  --builder: #2D4FD1;
+  --review: #1E7A57;
+  --basic-bg: #1B3A2E;
+  --standard-bg: #1F2A55;
+  --deep-bg: #4A2114;
+  --gate-bg: #47360B;
 } }

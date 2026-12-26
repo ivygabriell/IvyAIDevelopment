@@ -109,7 +109,7 @@ Política de integração: push --force só com a confirmação explícita da pe
 Política de integração: nada vai direto para a main. Abra um PR.
 ```
 
-O envio forçado reescreve o histórico e é decisão sua. O envio direto na `main` não se faz: toda mudança entra por PR. A exceção é o primeiro envio, logo depois do `/metodo:novo-projeto`, que você roda com `! git push -u origin main`, como em [Primeiros passos](getting-started.md#faça-o-primeiro-envio).
+O envio forçado reescreve o histórico e é decisão sua. O envio direto na `main` não se faz: toda mudança entra por PR. A exceção é o primeiro envio, logo depois do `/metodo:novo-projeto`, quando o GitHub ainda não tem a `main`: esse a guarda deixa passar. Se a recusa apareceu no primeiro envio, o GitHub já tem uma `main` (por exemplo, um README criado junto com o repositório) ou a guarda não conseguiu falar com ele. Veja [Primeiros passos](getting-started.md#faça-o-primeiro-envio).
 
 ### Um merge fora do jeito combinado
 

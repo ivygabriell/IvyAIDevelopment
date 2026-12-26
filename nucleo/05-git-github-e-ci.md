@@ -78,7 +78,7 @@ Notas: troque `"Testes, tipos e build"` pelo nome do seu job e acrescente `"Pol�
 
 ## Etiquetas e issues
 
-- Crie etiquetas por tipo e por estado: `tarefa`, `precisa-validação`, `bloqueada` e uma por área (`mobile`, `desempenho`, `conteúdo`, `deploy`).
+- Crie etiquetas por tipo e por estado: `tarefa`, `bug` (que o formulário de bug aplica), `precisa-validação`, `bloqueada` e uma por área (`mobile`, `desempenho`, `conteúdo`, `deploy`).
 - `gh label create tarefa --color 1f4fff --description "Tarefa para uma sessão Builder" --force`
 - O formulário de tarefa ([issue-tarefa.yml](../modelos/issue-tarefa.yml)) e o de bug ([issue-bug.yml](../modelos/issue-bug.yml)) vão em `.github/ISSUE_TEMPLATE/`, junto com o [`config.yml`](../modelos/issue-config.yml) que desliga a issue em branco (`blank_issues_enabled: false`). O `novo-projeto.sh` copia os três.
 - Abra tarefas pelo terminal com `gh issue create --label tarefa --body-file corpo.md`.
@@ -93,11 +93,11 @@ SPEC.md  SPEC-<mudança>.md        (a spec, pelo spec-driven-development)
 CONSTRAINTS.md                    (as metas de qualidade, pelo constraint-driven-development)
 tasks/                            (plan.md, pelo planning-and-task-breakdown; as tarefas são issues)
 .github/                          (CI, formulários de issue e modelo de PR)
-processo/                         (memoria-do-projeto.md, requisitos.md, contrato-api.md, seguranca.md, decisoes/, telas/, agentes/, referencias/, scripts/...)
+processo/                         (memoria-do-projeto.md, requisitos.md, contrato-api.md, seguranca.md, aprovacoes.json, decisoes/, telas/)
 src/ ...                          (o código)
 ```
 
-A pasta `docs/` fica livre para a documentação do produto. Tudo continua versionado e sobe junto para o GitHub, para que as worktrees e os agentes enxerguem o processo.
+Os harnesses, as referências, os hooks e os scripts de worktree não entram no projeto: vêm da cópia do plugin ([decisão 040](../decisoes/040-repo-limpo.md)). A pasta `docs/` fica livre para a documentação do produto. Tudo continua versionado e sobe junto para o GitHub, para que as worktrees e os agentes enxerguem o processo.
 
 ## Worktrees
 

@@ -1,7 +1,7 @@
 # 035 · A project-showcase entra no método, com os hooks da documentação
 
 **Data:** 2026-12-15
-**Status:** aceita por pedido explícito da pessoa. Ajusta a [decisão 030](030-metodo-como-plugin.md), que limitava o plugin a quatro skills e deixava todos os hooks no projeto.
+**Status:** aceita por pedido explícito da pessoa. Ajusta a [decisão 030](030-metodo-como-plugin.md), que limitava o plugin a quatro skills e deixava todos os hooks no projeto. Depois, a [decisão 040](040-repo-limpo.md) levou os hooks da política para o plugin, e a [decisão 050](050-showcase-tres-documentos.md) pôs a primeira documentação numa issue do plano, antes da primeira publicação.
 
 ## Contexto
 

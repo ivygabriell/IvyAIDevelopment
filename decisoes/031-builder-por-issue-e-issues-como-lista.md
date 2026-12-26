@@ -1,7 +1,7 @@
 # 031 · Uma sessão de Builder por issue, e as issues como lista de tarefas
 
 **Data:** 2026-11-28
-**Status:** aceita pela pessoa, a partir da revisão independente da 18.0.0, sem caso real.
+**Status:** aceita pela pessoa, a partir da revisão independente da 18.0.0, sem caso real. A [decisão 039](039-sessoes-em-paralelo.md) tirou o limite de uma Builder por vez: as Builders correm em paralelo quando as issues estão prontas.
 
 ## Contexto
 

@@ -11,7 +11,7 @@ A guarda é um hook do plugin, o [`guardar-integracao.mjs`](../../../../../model
 | `git checkout -- <arquivo>` ou `git checkout .` | Descarta as mudanças de um arquivo ou da pasta | Apaga trabalho não salvo |
 | `git restore <arquivo>` sem `--staged` | Descarta as mudanças de um arquivo | Apaga trabalho não salvo |
 | `git push --force` (ou `-f`, `--force-with-lease`) | Substitui o histórico do GitHub pelo da sua máquina | Reescreve o histórico, o que não se desfaz |
-| `git push origin main` (o primeiro envio da `main`) | Envia direto para a `main` | Nada vai direto para a `main` por uma sessão |
+| `git push origin main` (com a `main` já no GitHub) | Envia direto para a `main` | Nada vai direto para a `main` por uma sessão |
 
 A mensagem da recusa começa com `Política de integração:`, por exemplo:
 
@@ -43,13 +43,7 @@ Política de integração: comando que apaga trabalho não commitado (git reset 
 
 ## O primeiro envio da main
 
-Logo depois do `/metodo:novo-projeto`, a `main` precisa ir ao GitHub uma vez, para o CI rodar. A guarda recusa esse envio quando ele vem de uma sessão, com a mensagem "nada vai direto para a main. Abra um PR.". Rode você:
-
-```text
-! git push -u origin main
-```
-
-Depois disso, toda mudança entra por branch e PR.
+Logo depois do `/metodo:novo-projeto`, a `main` precisa ir ao GitHub uma vez, para o CI rodar. A guarda deixa a Lead fazer esse envio enquanto o repositório do GitHub não tem a `main`. Se ela recusou com "nada vai direto para a main. Abra um PR.", o GitHub já tem uma `main`, criada junto com o repositório (um README ou uma licença). Nesse caso, não force: peça à Lead que ponha o primeiro commit numa branch, sobre a `main` do GitHub, e abra um PR. Depois disso, toda mudança entra por branch e PR.
 
 ## Bom saber
 

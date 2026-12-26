@@ -27,7 +27,7 @@ Auditoria das 26 skills do Agent Skills e da `security-audit` da Cloudflare para
 
 | Skill | Papel |
 |---|---|
-| `planning-and-task-breakdown`, `context-engineering`, `constraint-driven-development`, `doubt-driven-development`, `git-workflow-and-versioning`, `documentation-and-adrs`, `code-review-and-quality` | Lead. O Product entrega os R-xx que o plano cita, no tamanho que a `planning-and-task-breakdown` pede, e os requisitos de qualidade que viram metas no `CONSTRAINTS.md`. |
+| `context-engineering`, `constraint-driven-development`, `doubt-driven-development`, `git-workflow-and-versioning`, `documentation-and-adrs`, `code-review-and-quality` | Lead. O Product entrega os R-xx que o plano cita e os requisitos de qualidade que viram metas no `CONSTRAINTS.md`. A `planning-and-task-breakdown` é dos dois: a Lead monta o plano com ela, e o Product a carrega para medir o tamanho de cada requisito. |
 | `source-driven-development`, `api-and-interface-design`, `deprecation-and-migration` | Architect |
 | `frontend-ui-engineering`, `accessibility-engineering` | Designer e Builder |
 | `incremental-implementation`, `test-driven-development`, `debugging-and-error-recovery`, `browser-testing-with-devtools`, `performance-optimization`, `code-simplification` | Builder. Cada critério de sucesso vira um teste dela. |

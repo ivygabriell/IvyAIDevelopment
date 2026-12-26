@@ -346,9 +346,9 @@ Em cada trecho com `git push`:
 | Condição | Mensagem |
 |---|---|
 | Tem `--force`, `--force-with-lease` ou `-f` | `push --force só com a confirmação explícita da pessoa, e quem roda é ela.` |
-| O destino é `main` ou `master`, sozinho ou depois de `:` (`origin main`, `HEAD:main`, `+feat:main`) | `nada vai direto para a main. Abra um PR.` |
+| O destino é `main` ou `master`, sozinho ou depois de `:` (`origin main`, `HEAD:main`, `+feat:main`), e o remoto já tem a `main` | `nada vai direto para a main. Abra um PR.` |
 
-O `git push -u origin feat/12-login` passa. O guarda lê o texto do comando, então um `git push` sem destino, rodado com a `main` como branch atual, não aparece nele.
+O `git push -u origin feat/12-login` passa. O primeiro push de um repositório vazio também passa: antes de recusar, o guarda roda `git ls-remote --heads <remoto> main master` na pasta do projeto, com o remoto do comando (ou `origin`), e só recusa quando a resposta traz a `main` ou quando não consegue perguntar. O guarda lê o texto do comando, então um `git push` sem destino, rodado com a `main` como branch atual, não aparece nele.
 
 #### O merge
 

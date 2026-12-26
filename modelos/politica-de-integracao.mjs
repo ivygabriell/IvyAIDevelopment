@@ -118,7 +118,7 @@ const papeisDoProjeto = () => Object.keys(papeisJson().papeis || {});
 const skillsDoPapel = (papel) => papeisJson().papeis?.[papel]?.skills || [];
 const mapaDeCenarios = () => papeisJson().cenarios || [];
 
-// As personas da tabela "Quanto verificar" do núcleo 01
+// As personas do passo "5. Revisar" do roteiro da tarefa, no núcleo 01 (decisão 042)
 function personasDaTrilha(trilha, arquivos, linhas) {
   if (trilha === 'Profundo') return ['code-reviewer', 'test-engineer', 'security-auditor'];
   if (trilha !== 'Padrão') return [];
@@ -172,7 +172,9 @@ function lerIssue(numero) {
   let dados;
   try { dados = JSON.parse(r.stdout); } catch { return { issue: Number(numero), falha: 'resposta inválida do gh' }; }
   const vazio = (l) => !l || /^_no response_$/i.test(l);
-  const arquivos = secaoDaIssue(dados.body, 'Arquivos que a tarefa PODE tocar').split('\n')
+  // A issue de tarefa diz "a tarefa"; a de bug, "a correção". As duas listam os arquivos permitidos.
+  const permitidos = secaoDaIssue(dados.body, 'Arquivos que a tarefa PODE tocar') || secaoDaIssue(dados.body, 'Arquivos que a correção PODE tocar');
+  const arquivos = permitidos.split('\n')
     .map((l) => l.replace(/^\s*[-*]\s*/, '').replace(/`/g, '').trim()).filter((l) => !vazio(l))
     .map((l) => (l.endsWith('/') ? `${l}**` : l));
   const efeito = secaoDaIssue(dados.body, 'O merge publica ou faz algo sem volta').split('\n')[0].trim();

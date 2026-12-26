@@ -850,6 +850,19 @@ checar('026: VERSION é 14.0.0 ou maior', Number(versao.split('.')[0]) >= 14, ve
     checar('027: o hook bloqueia o Write no registro de aprovações', r.status === 2, r.stderr);
     for (const cmd of ['git push -u origin feat/12-login', 'ls -la', 'gh pr create --base main --head feat/x'])
       checar(`027: o hook deixa passar "${cmd}"`, bash(cmd, prBasico).status === 0);
+    // 33.5.0: o primeiro push de um repositório vazio é a única exceção à regra de nunca enviar direto para a main
+    const remoto = join(base, 'remoto.git');
+    execFileSync('git', ['init', '-q', '--bare', remoto]);
+    execFileSync('git', ['-C', proj, 'remote', 'add', 'origin', remoto]);
+    r = bash('git push -u origin main', prBasico);
+    checar('027: o primeiro push da main passa quando o remoto ainda não tem a main', r.status === 0, r.stderr);
+    execFileSync('git', ['-C', proj, '-c', 'user.name=t', '-c', 'user.email=t@exemplo.com', 'commit', '-q', '--allow-empty', '-m', 'primeiro']);
+    execFileSync('git', ['-C', proj, 'push', '-q', 'origin', 'HEAD:refs/heads/main']);
+    for (const cmd of ['git push -u origin main', 'git push origin main', 'git add . && git push origin HEAD:main']) {
+      r = bash(cmd, prBasico);
+      checar(`027: com a main no remoto, o hook bloqueia "${cmd}"`, r.status === 2 && r.stderr.includes('direto para a main'), r.stderr);
+    }
+    execFileSync('git', ['-C', proj, 'remote', 'remove', 'origin']);
     // 32.0.0 (decisão 049): a guarda recusa, em qualquer sessão, o comando que apaga trabalho não commitado
     for (const cmd of ['git reset --hard', 'git reset --hard origin/main', 'git -C ../wt reset --hard HEAD~1', 'git clean -fd', 'git clean -xdf', 'git clean --force', 'git checkout -- .', 'git checkout -- src/app.ts', 'git checkout .', 'git restore .', 'git restore src/app.ts', 'git add . && git restore --worktree src/a.ts', 'cd x; git reset --hard']) {
       r = bash(cmd, prBasico);
@@ -1089,6 +1102,9 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('README: aponta para as tabelas de consulta', readme.includes('](docs/reference.md)'));
   checar('README: mostra a demonstração gravada, com o quadro parado e a origem', readme.includes('](imagens/demonstracao.gif)') && ['imagens/demonstracao.gif', 'imagens/demonstracao-poster.png', 'imagens/src/gravar.sh'].every((f) => existsSync(join(RAIZ, f))));
   const mapaDoc = existsSync(join(RAIZ, 'docs/showcase.json')) ? JSON.parse(ler('docs/showcase.json')) : { sections: [] };
+  // 33.5.0: o CI também confere que nenhuma seção ficou atrás do código, não só o hook no git push
+  const emDia = spawnSync(process.execPath, [join(RAIZ, 'skills/project-showcase/scripts/drift.mjs'), 'status'], { cwd: RAIZ, encoding: 'utf8' });
+  checar('035: nenhuma seção da documentação deste repositório ficou atrás do código (drift.mjs status)', emDia.status === 0, (emDia.stdout + emDia.stderr).trim().split('\n').slice(0, 3).join(' | '));
   checar('035: o README deste repositório está ligado ao código, e toda seção do mapa foi conferida', mapaDoc.sections.some((s) => s.doc.startsWith('README.md#')) && mapaDoc.sections.every((s) => existsSync(join(RAIZ, s.doc.split('#')[0])) && s.seen));
   // README técnico: instalação pelo plugin e as fontes
   for (const t of ['/plugin marketplace add ivygabriell/IvyAIDevelopment', '/plugin install metodo@metodo-de-desenvolvimento', '/metodo:novo-projeto', '/metodo:lead', '/metodo:atualizar-projeto', 'metodo:consultar', 'https://code.claude.com/docs/en/plugins', 'git clone https://github.com/ivygabriell/IvyAIDevelopment'])
@@ -1109,7 +1125,8 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('030: sessões: a Lead abre com /metodo:lead', ler('nucleo/02-sessoes-e-papeis.md').includes('/metodo:lead'));
   checar('030: modelo de PR do método pede o claude plugin validate', ler('.github/pull_request_template.md').includes('claude plugin validate .'));
   checar('030: prompt da sessão do método valida o plugin', ler('modelos/prompt-sessao-do-metodo.md').includes('claude plugin validate .'));
-  checar('030: o processo/ do núcleo 05 explica o que vem do gerador', /processo\/[^\n]*agentes\/[^\n]*referencias\//.test(ler('nucleo/05-git-github-e-ci.md')));
+  // Decisão 040: o processo/ do projeto guarda só o conhecimento dele; harnesses, referências e scripts vêm do plugin
+  checar('030/040: o processo/ do núcleo 05 não lista agentes/, referencias/ nem scripts/ e diz que vêm do plugin', !/^processo\/[^\n]*(agentes|referencias|scripts)\//m.test(ler('nucleo/05-git-github-e-ci.md')) && ler('nucleo/05-git-github-e-ci.md').includes('vêm da cópia do plugin'));
 }
 
 // 030: segunda revisão independente (achados 1 a 20, menos a licença)
@@ -1504,6 +1521,10 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
     r = pol(pr(), issue({ efeito: 'Publica em produção' }));
     checar('041: a issue que declara a publicação a cobre', r.status === 0 && json(r).requer_aprovacao === false && json(r).plano?.issue === 7, r.stdout);
     writeFileSync(apProj, original);
+    // 33.5.0: a issue de bug chama o campo de "Arquivos que a correção PODE tocar" e também cobre o PR
+    const issueBug = JSON.stringify({ number: 7, state: 'OPEN', body: '### O que aconteceu\n\nO login expira.\n\n### Arquivos que a correção PODE tocar (a Lead preenche antes de entregar)\n\n- src/auth/**\n- test/auth/**\n\n### Arquivos que a correção NÃO pode tocar (a Lead preenche antes de entregar)\n\n- src/pagamentos/**\n' });
+    r = pol(pr(), issueBug);
+    checar('041: a issue de bug, com "Arquivos que a correção PODE tocar", cobre o PR pelo plano', r.status === 0 && json(r).requer_aprovacao === false && json(r).plano?.issue === 7, r.stdout + r.stderr);
     const so = spawnSync(process.execPath, [join(proj, '.github/scripts/politica-de-integracao.mjs'), '--issue', '7'], { encoding: 'utf8', env: env(pr()) });
     checar('041: --issue dá a assinatura que a política usa', so.status === 0 && json(so).hash === json(pol(pr())).plano?.hash, so.stdout + so.stderr);
 

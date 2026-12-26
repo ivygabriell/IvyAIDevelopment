@@ -79,7 +79,7 @@ O `/agent-skills:build auto`, que junta o plano inteiro numa branch só, não se
 | Comando | Efeito | Quando usar |
 |---|---|---|
 | `gh auth login` | Faz o login na GitHub CLI | Uma vez, antes de começar |
-| `git push -u origin main` | Envia a `main` ao GitHub pela primeira vez | Uma vez, depois do `/metodo:novo-projeto`. A guarda recusa esse envio quando vem de uma sessão, então rode você, com `!` ou num terminal comum |
+| `git push -u origin main` | Envia a `main` ao GitHub pela primeira vez | Uma vez, depois do `/metodo:novo-projeto`, com a sua autorização. A guarda deixa passar só enquanto o GitHub ainda não tem a `main` |
 | `claude mcp add --transport http --scope user atlassian https://mcp.atlassian.com/v2/mcp` | Conecta o Jira ao Claude Code | Uma vez, se usar o Jira |
 | `claude mcp list` | Lista os servidores MCP conectados | Para conferir se o FigCraft está conectado |
 | `gh pr list` | Lista os PRs abertos | Para acompanhar sem abrir o site do GitHub |

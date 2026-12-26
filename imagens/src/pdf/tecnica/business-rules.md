@@ -201,15 +201,16 @@ Provada pelas verificações "027: o hook bloqueia sem --match-head-commit", "02
 
 ## RN-16 · Nada vai direto para a main
 
-Toda mudança entra por PR. O guarda recusa o `git push` cujo destino é `main` ou `master`, inclusive na forma `HEAD:main` ([decisão 027](../../../../decisoes/027-politica-de-integracao.md) e [núcleo 05](../../../../nucleo/05-git-github-e-ci.md#branches-e-commits)).
+Toda mudança entra por PR. O guarda recusa o `git push` cujo destino é `main` ou `master`, inclusive na forma `HEAD:main`. A única exceção é o primeiro push de um repositório vazio: o guarda pergunta ao remoto (`git ls-remote`) e deixa passar quando ele ainda não tem a `main`. Se não consegue perguntar, recusa ([decisão 027](../../../../decisoes/027-politica-de-integracao.md) e [núcleo 05](../../../../nucleo/05-git-github-e-ci.md#branches-e-commits)).
 
 | Comando | O guarda |
 |---|---|
-| `git push origin main` | Recusa: "nada vai direto para a main. Abra um PR." |
+| `git push origin main`, com a `main` já no remoto | Recusa: "nada vai direto para a main. Abra um PR." |
+| `git push -u origin main`, com o remoto vazio | Passa: é o primeiro push |
 | `git push -u origin feat/12-login` | Passa |
 | `gh pr create --base main --head feat/x` | Passa: não é um `git push` |
 
-Provada pelas verificações "027: o hook bloqueia push para a main", "027: o hook deixa passar "git push -u origin feat/12-login"" e "027: o hook deixa passar "gh pr create --base main --head feat/x"".
+Provada pelas verificações "027: o hook bloqueia push para a main", "027: o primeiro push da main passa quando o remoto ainda não tem a main", "027: com a main no remoto, o hook bloqueia "git push origin main"", "027: o hook deixa passar "git push -u origin feat/12-login"" e "027: o hook deixa passar "gh pr create --base main --head feat/x"".
 
 ## RN-17 · Só a pessoa roda push --force
 
@@ -277,15 +278,16 @@ Provada pelas verificações "041: a issue editada depois da aprovação perde a
 
 ## RN-22 · A issue só cobre o que ela lista
 
-A cobertura pelo plano exige que a issue liste os arquivos permitidos, em globs, no campo "Arquivos que a tarefa PODE tocar". Uma issue sem essa lista não cobre nenhum PR ([decisão 041](../../../../decisoes/041-aprovacao-pelo-plano.md)). O formulário de bug chama a seção de "Arquivos que a correção PODE tocar", e a política não a lê como lista permitida.
+A cobertura pelo plano exige que a issue liste os arquivos permitidos, em globs, no campo "Arquivos que a tarefa PODE tocar" ou, na issue de bug, "Arquivos que a correção PODE tocar". Uma issue sem essa lista não cobre nenhum PR ([decisão 041](../../../../decisoes/041-aprovacao-pelo-plano.md)).
 
 | A issue #7 | PR que fecha a #7 e toca `src/auth/login.js` |
 |---|---|
 | Lista `src/auth/**` e `test/auth/` | Coberto pelo plano. A entrada `test/auth/` vale como `test/auth/**` |
+| É uma issue de bug que lista `src/auth/**` em "Arquivos que a correção PODE tocar" | Coberto pelo plano |
 | Sem o campo, ou com `_No response_` | **PRECISA**: "a issue #7 não lista os arquivos que a tarefa pode tocar" |
 | O `gh` não consegue ler a issue | **PRECISA**: "não consegui ler a issue #7: <erro>" |
 
-**Não verificada.** O verificador não tem verificação própria para a issue sem a lista nem para a issue ilegível; os casos seguem o código da política. A leitura dos globs, com `test/auth/` entre crases, é exercitada pela verificação "041: o PR dentro dos arquivos da issue não pede a pessoa e cita a issue".
+**Não verificada.** O verificador não tem verificação própria para a issue sem a lista nem para a issue ilegível; os casos seguem o código da política. A leitura dos globs, com `test/auth/` entre crases, é exercitada pela verificação "041: o PR dentro dos arquivos da issue não pede a pessoa e cita a issue", e a issue de bug, por "041: a issue de bug, com "Arquivos que a correção PODE tocar", cobre o PR pelo plano".
 
 ## RN-23 · O que não pede a pessoa não depende de issue nem de plano
 

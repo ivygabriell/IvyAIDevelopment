@@ -60,7 +60,7 @@ No fim, o comando mostra os próximos passos:
 ```text
 Projeto preparado em: /caminho/da/barbearia (método <versão>, Claude Code)
 Próximos passos:
-  1. Faça o primeiro push da main, deixe o CI rodar e só depois ative a proteção da main.
+  1. Faça o primeiro push da main com o repositório do GitHub ainda vazio (a guarda só deixa passar esse), deixe o CI rodar e só depois ative a proteção da main.
   2. Preencha a seção Este projeto do CLAUDE.md (telas e comandos) e processo/memoria-do-projeto.md.
   3. Ajuste os caminhos das áreas sensíveis em processo/aprovacoes.json à stack, e torne obrigatório o check Política de integração.
   4. Abra a Lead com /metodo:lead (plugin metodo) e defina com ela o alvo da primeira entrega. Os hooks da política vêm do plugin.
@@ -72,11 +72,7 @@ Os harnesses (os documentos que dizem o que cada papel faz), os hooks e os scrip
 
 Antes do primeiro envio de um repositório público, confira que nenhum e-mail pessoal, telefone, token ou chave está nos arquivos.
 
-Faça o primeiro commit com os arquivos criados e envie a `main` ao GitHub. A guarda do método recusa esse envio quando vem de uma sessão, porque nada vai direto para a `main` por uma sessão. Rode você, com `!` na frente, ou num terminal comum:
-
-```text
-! git push -u origin main
-```
+Autorize a Lead a fazer o primeiro commit com os arquivos criados e a enviar a `main` ao GitHub (`git push -u origin main`). É o único envio direto na `main`: a guarda do método deixa passar porque o repositório do GitHub ainda está vazio. Crie o repositório vazio, sem README nem licença, para que esse envio seja de fato o primeiro.
 
 O CI roda sozinho no GitHub. Espere ele terminar verde. Daí em diante, toda mudança entra por uma branch e um PR.
 

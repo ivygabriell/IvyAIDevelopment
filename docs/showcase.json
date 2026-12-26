@@ -46,14 +46,14 @@
       "seen": {
         "modelos/aprovacoes.json": "ea5ae9af3fc2",
         "modelos/ci-politica.yml": "8e36d9bd06d2",
-        "modelos/hooks/guardar-integracao.mjs": "60706aba4f54",
+        "modelos/hooks/guardar-integracao.mjs": "52d226555827",
         "modelos/hooks/registrar-aprovacao.mjs": "a99917006c1d",
         "modelos/hooks/registro.mjs": "a09169874a36",
-        "modelos/politica-de-integracao.mjs": "4d32e0c62971",
-        "nucleo/05-git-github-e-ci.md": "56a429e877f8"
+        "modelos/politica-de-integracao.mjs": "722db13d22f0",
+        "nucleo/05-git-github-e-ci.md": "f59bf9553623"
       },
-      "text": "aa891a54a653",
-      "note": "o caminho do PR não mudou; a guarda só ganhou a recusa de comando destrutivo, que não faz parte do PR"
+      "text": "510da30c12a5",
+      "note": "a guarda só ganhou a exceção do primeiro push e a política lê a lista da issue de bug; o caminho de um PR não muda"
     },
     {
       "doc": "README.md#as-três-trilhas",
@@ -84,10 +84,10 @@
         "modelos/agentes/designer.md": "6619eaa37cee",
         "modelos/agentes/lead.md": "fe110faf9b5b",
         "modelos/agentes/product.md": "2b62d6f291ef",
-        "nucleo/02-sessoes-e-papeis.md": "6fda7b5c5266"
+        "nucleo/02-sessoes-e-papeis.md": "adaf036e9d60"
       },
-      "text": "2c3062df4005",
-      "note": "os papéis não mudaram; a Lead só planeja a issue de documentação"
+      "text": "d07c14c7fdb4",
+      "note": "o núcleo 02 só corrigiu o modelo pela trilha e o acompanhamento sem o Orca; os papéis não mudam"
     },
     {
       "doc": "README.md#o-registro-das-skills",
@@ -141,10 +141,10 @@
         "modelos/prompt-lead.md": "20e0762c21fd",
         "modelos/prompt-sessao-do-metodo.md": "798012d23e00",
         "skills/lead/SKILL.md": "60ec8fd0fca8",
-        "skills/novo-projeto/SKILL.md": "3f51c1e66c25"
+        "skills/novo-projeto/SKILL.md": "0f74572de32b"
       },
-      "text": "821de102c75e",
-      "note": "o uso não mudou; o gerador só anota o arquivo .figcraft"
+      "text": "59803b93e086",
+      "note": "os próximos passos da novo-projeto só mudaram de ordem; o começo não muda"
     },
     {
       "doc": "README.md#instalação-em-detalhe",
@@ -159,13 +159,13 @@
         ".claude-plugin/marketplace.json": "f6fa95d6b672",
         "fontes.json": "1b9bc6a871dc",
         "scripts/atualizar-fontes.mjs": "37563d07743e",
-        "scripts/novo-projeto.sh": "5eb08129c8f3",
+        "scripts/novo-projeto.sh": "51de4f2308f8",
         "skills/atualizar-projeto/SKILL.md": "bd751ead9d37",
         "skills/consultar/SKILL.md": "8575694867a9",
-        "skills/novo-projeto/SKILL.md": "3f51c1e66c25"
+        "skills/novo-projeto/SKILL.md": "0f74572de32b"
       },
-      "text": "f6d5902879dc",
-      "note": "a adoção não mudou; fontes.json só ganhou as fontes de system design"
+      "text": "01f568a55a67",
+      "note": "o gerador só reescreveu o primeiro próximo passo; a instalação não muda"
     },
     {
       "doc": "README.md#por-dentro",
@@ -191,10 +191,10 @@
         "modelos/referencias/builder.md": "f2ce8ad68c32",
         "modelos/referencias/designer.md": "6be4bcb7266a",
         "modelos/referencias/lead.md": "23d3db399005",
-        "modelos/referencias/product.md": "ba3b687df5d4"
+        "modelos/referencias/product.md": "b0033924d4a1"
       },
       "text": "fdcd22312e3a",
-      "note": "as skills não mudaram; a referência só ganhou os capítulos do livro"
+      "note": "a referência do Product só esclareceu que a planning-and-task-breakdown é dos dois papéis; as tabelas não mudam"
     },
     {
       "doc": "docs/reference.md#o-que-o-gerador-cria",
@@ -218,10 +218,10 @@
         "modelos/nova-tarefa.sh": "8f99503ce71e",
         "modelos/pull_request_template.md": "5300c0cb9573",
         "modelos/remover-tarefa.sh": "8197d00832e2",
-        "scripts/novo-projeto.sh": "5eb08129c8f3"
+        "scripts/novo-projeto.sh": "51de4f2308f8"
       },
       "text": "82a7ab7508df",
-      "note": "o gerador cria os mesmos arquivos; só a linha do CLAUDE.md sobre documentação mudou"
+      "note": "o gerador só mudou o texto de um próximo passo; os arquivos criados são os mesmos"
     },
     {
       "doc": "imagens/src/identity.json",
@@ -260,14 +260,14 @@
       ],
       "seen": {
         "modelos/aprovacoes.json": "ea5ae9af3fc2",
-        "modelos/hooks/guardar-integracao.mjs": "60706aba4f54",
+        "modelos/hooks/guardar-integracao.mjs": "52d226555827",
         "modelos/hooks/registrar-aprovacao.mjs": "a99917006c1d",
         "modelos/hooks/registrar-skill.mjs": "4ae7d0b2b8db",
         "modelos/hooks/registro.mjs": "a09169874a36",
-        "modelos/politica-de-integracao.mjs": "4d32e0c62971",
+        "modelos/politica-de-integracao.mjs": "722db13d22f0",
         "skills/project-showcase/hooks.json": "0ee6050a6dfa"
       },
-      "text": "fd6ffd5615ea"
+      "text": "43abc715f56e"
     },
     {
       "doc": "imagens/src/pdf/tecnica/architecture.md",
@@ -285,16 +285,16 @@
       "seen": {
         "modelos/hooks/hooks.json": "44a3aefd268e",
         "scripts/atualizar-fontes.mjs": "37563d07743e",
-        "scripts/novo-projeto.sh": "5eb08129c8f3",
+        "scripts/novo-projeto.sh": "51de4f2308f8",
         "skills/atualizar-projeto/SKILL.md": "bd751ead9d37",
         "skills/consultar/SKILL.md": "8575694867a9",
         "skills/lead/SKILL.md": "60ec8fd0fca8",
-        "skills/novo-projeto/SKILL.md": "3f51c1e66c25",
+        "skills/novo-projeto/SKILL.md": "0f74572de32b",
         "skills/project-showcase/SKILL.md": "ba5d5f30d622",
         "skills/project-showcase/hooks.json": "0ee6050a6dfa"
       },
       "text": "6bb2125ce0c2",
-      "note": "a SKILL.md só mudou os caminhos da tabela de frentes; a arquitetura não muda"
+      "note": "a novo-projeto e o gerador só mudaram os próximos passos; a arquitetura não muda"
     },
     {
       "doc": "imagens/src/pdf/tecnica/operations.md",
@@ -320,11 +320,11 @@
       ],
       "seen": {
         "modelos/aprovacoes.json": "ea5ae9af3fc2",
-        "scripts/novo-projeto.sh": "5eb08129c8f3",
+        "scripts/novo-projeto.sh": "51de4f2308f8",
         "skills/lead/SKILL.md": "60ec8fd0fca8",
-        "skills/novo-projeto/SKILL.md": "3f51c1e66c25"
+        "skills/novo-projeto/SKILL.md": "0f74572de32b"
       },
-      "text": "8a55e18d09bc"
+      "text": "f65ad98a1d95"
     },
     {
       "doc": "imagens/src/pdf/de-quem-usa/how-to/aprovar-o-plano.md",
@@ -333,10 +333,11 @@
         "modelos/hooks/guardar-integracao.mjs"
       ],
       "seen": {
-        "modelos/hooks/guardar-integracao.mjs": "60706aba4f54",
+        "modelos/hooks/guardar-integracao.mjs": "52d226555827",
         "modelos/hooks/registrar-aprovacao.mjs": "a99917006c1d"
       },
-      "text": "ef2a93acc715"
+      "text": "00546a894c9f",
+      "note": "a guarda só ganhou a exceção do primeiro push; aprovar o plano e um PR não muda"
     },
     {
       "doc": "imagens/src/pdf/de-quem-usa/how-to/aprovar-um-pr.md",
@@ -345,10 +346,11 @@
         "modelos/hooks/guardar-integracao.mjs"
       ],
       "seen": {
-        "modelos/hooks/guardar-integracao.mjs": "60706aba4f54",
+        "modelos/hooks/guardar-integracao.mjs": "52d226555827",
         "modelos/hooks/registrar-aprovacao.mjs": "a99917006c1d"
       },
-      "text": "b034c2f78cef"
+      "text": "34069fec91be",
+      "note": "a guarda só ganhou a exceção do primeiro push; aprovar o plano e um PR não muda"
     },
     {
       "doc": "imagens/src/pdf/de-quem-usa/how-to/abrir-sessoes-sem-o-orca.md",
@@ -393,10 +395,10 @@
         "modelos/politica-de-integracao.mjs"
       ],
       "seen": {
-        "modelos/hooks/guardar-integracao.mjs": "60706aba4f54",
-        "modelos/politica-de-integracao.mjs": "4d32e0c62971"
+        "modelos/hooks/guardar-integracao.mjs": "52d226555827",
+        "modelos/politica-de-integracao.mjs": "722db13d22f0"
       },
-      "text": "c1fd73b56ea0"
+      "text": "3b162347633b"
     },
     {
       "doc": "README.md#o-código-e-a-arquitetura",
@@ -438,9 +440,10 @@
         "modelos/referencias/builder.md": "f2ce8ad68c32",
         "modelos/referencias/designer.md": "6be4bcb7266a",
         "modelos/referencias/lead.md": "23d3db399005",
-        "modelos/referencias/product.md": "ba3b687df5d4"
+        "modelos/referencias/product.md": "b0033924d4a1"
       },
-      "text": "c900f087bf50"
+      "text": "c900f087bf50",
+      "note": "a referência do Product só esclareceu a planning-and-task-breakdown; o capítulo já diz que o Product a carrega"
     },
     {
       "doc": "imagens/src/pdf/tecnica/sessoes.md",
@@ -457,9 +460,10 @@
         "modelos/prompt-lead.md": "20e0762c21fd",
         "modelos/prompt-sessao-do-metodo.md": "798012d23e00",
         "modelos/remover-tarefa.sh": "8197d00832e2",
-        "nucleo/02-sessoes-e-papeis.md": "6fda7b5c5266"
+        "nucleo/02-sessoes-e-papeis.md": "adaf036e9d60"
       },
-      "text": "fedf4db63898"
+      "text": "fedf4db63898",
+      "note": "o núcleo 02 passou a dizer o que o capítulo já dizia (modelo pela trilha, gh issue view, passo 6)"
     },
     {
       "doc": "imagens/src/pdf/tecnica/skills-e-testes.md",
@@ -487,14 +491,14 @@
         "modelos/aprovacoes.json": "ea5ae9af3fc2",
         "modelos/ci-node.yml": "d7876c2e5bbe",
         "modelos/ci-politica.yml": "8e36d9bd06d2",
-        "modelos/hooks/guardar-integracao.mjs": "60706aba4f54",
+        "modelos/hooks/guardar-integracao.mjs": "52d226555827",
         "modelos/hooks/hooks.json": "44a3aefd268e",
         "modelos/hooks/registrar-aprovacao.mjs": "a99917006c1d",
         "modelos/hooks/registrar-skill.mjs": "4ae7d0b2b8db",
         "modelos/hooks/registro.mjs": "a09169874a36",
-        "modelos/politica-de-integracao.mjs": "4d32e0c62971"
+        "modelos/politica-de-integracao.mjs": "722db13d22f0"
       },
-      "text": "831e4374d9cb"
+      "text": "eea0886d906e"
     },
     {
       "doc": "imagens/src/pdf/tecnica/git-e-ci.md",
@@ -508,9 +512,9 @@
         "modelos/issue-config.yml": "190ceaeeb200",
         "modelos/issue-tarefa.yml": "0626d38ce4aa",
         "modelos/pull_request_template.md": "5300c0cb9573",
-        "nucleo/05-git-github-e-ci.md": "56a429e877f8"
+        "nucleo/05-git-github-e-ci.md": "f59bf9553623"
       },
-      "text": "8fde7f8713ba"
+      "text": "16adac9d18c6"
     },
     {
       "doc": "imagens/src/pdf/tecnica/referencias-e-engenharia-reversa.md",
@@ -539,14 +543,14 @@
         "fontes.json": "1b9bc6a871dc",
         "modelos/CLAUDE-projeto.md": "2075f6cf1c6c",
         "scripts/atualizar-fontes.mjs": "37563d07743e",
-        "scripts/novo-projeto.sh": "5eb08129c8f3",
+        "scripts/novo-projeto.sh": "51de4f2308f8",
         "skills/atualizar-projeto/SKILL.md": "bd751ead9d37",
         "skills/consultar/SKILL.md": "8575694867a9",
         "skills/lead/SKILL.md": "60ec8fd0fca8",
-        "skills/novo-projeto/SKILL.md": "3f51c1e66c25",
+        "skills/novo-projeto/SKILL.md": "0f74572de32b",
         "skills/project-showcase/SKILL.md": "ba5d5f30d622"
       },
-      "text": "f47ad0e6457b"
+      "text": "38b3ffa568d9"
     },
     {
       "doc": "imagens/src/pdf/tecnica/documentacao-do-produto.md",
@@ -598,11 +602,11 @@
         "decisoes/028-agentes-enxutos-e-penpot.md": "a6d5d7393aa2",
         "decisoes/029-alinhamento-dos-agentes.md": "5440ff01ac98",
         "decisoes/030-metodo-como-plugin.md": "157304e5c2d5",
-        "decisoes/031-builder-por-issue-e-issues-como-lista.md": "35b6c6693e66",
+        "decisoes/031-builder-por-issue-e-issues-como-lista.md": "eb49384cb1f9",
         "decisoes/032-lead-integra-sem-impacto.md": "f1e068751203",
         "decisoes/033-skills-carregadas-de-fato.md": "0540041cb91e",
-        "decisoes/034-aprovacao-so-no-que-e-maior.md": "ce32932da68e",
-        "decisoes/035-project-showcase-no-metodo.md": "ac1ab4c14180",
+        "decisoes/034-aprovacao-so-no-que-e-maior.md": "3be72648645c",
+        "decisoes/035-project-showcase-no-metodo.md": "a10f10e1b179",
         "decisoes/036-auditoria-por-unidades.md": "c6163c9a8a0c",
         "decisoes/037-modelo-pela-complexidade.md": "002765800ad7",
         "decisoes/038-um-claude-md-por-projeto.md": "2bd250bf1fbf",
@@ -621,9 +625,10 @@
         "decisoes/051-documentacao-em-pdf-e-titulos-sem-pergunta.md": "47973315ead5",
         "decisoes/052-readme-sem-historia-e-pdf-unico.md": "ab57b9272b22",
         "decisoes/053-documentacao-so-em-pdf-e-completa.md": "65d21079b8f9",
+        "decisoes/054-correcoes-de-coerencia.md": "783915dae2e9",
         "decisoes/_modelo-decisao.md": "08fc16e503ac"
       },
-      "text": "90210b850753"
+      "text": "269f14bcaed3"
     },
     {
       "doc": "imagens/src/pdf/de-quem-usa/etapas.md",
@@ -646,10 +651,10 @@
         "skills/atualizar-projeto/SKILL.md": "bd751ead9d37",
         "skills/consultar/SKILL.md": "8575694867a9",
         "skills/lead/SKILL.md": "60ec8fd0fca8",
-        "skills/novo-projeto/SKILL.md": "3f51c1e66c25",
+        "skills/novo-projeto/SKILL.md": "0f74572de32b",
         "skills/project-showcase/SKILL.md": "ba5d5f30d622"
       },
-      "text": "283461d4ae3d"
+      "text": "444bfd53d612"
     }
   ]
 }

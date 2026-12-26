@@ -97,7 +97,7 @@ DOC
 
 echo "Projeto preparado em: $alvo (método $versao, Claude Code)"
 echo "Próximos passos:"
-echo "  1. Faça o primeiro push da main, deixe o CI rodar e só depois ative a proteção da main."
+echo "  1. Faça o primeiro push da main com o repositório do GitHub ainda vazio (a guarda só deixa passar esse), deixe o CI rodar e só depois ative a proteção da main."
 echo "  2. Preencha a seção Este projeto do CLAUDE.md (telas e comandos) e processo/memoria-do-projeto.md."
 echo "  3. Ajuste os caminhos das áreas sensíveis em processo/aprovacoes.json à stack, e torne obrigatório o check Política de integração."
 echo "  4. Abra a Lead com /metodo:lead (plugin metodo) e defina com ela o alvo da primeira entrega. Os hooks da política vêm do plugin."

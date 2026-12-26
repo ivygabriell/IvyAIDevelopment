@@ -85,7 +85,7 @@ Uma **worktree** é uma segunda pasta do mesmo repositório, em outra branch, se
 |---|---|---|
 | Duas tarefas mexeram no mesmo arquivo | Listas de arquivos não conferidas | A Lead confere as listas ao abrir cada issue; tarefas que se cruzam vão em sequência |
 | A cota acabou com várias sessões abertas | A Lead seguiu abrindo sessões | No primeiro aviso de limite, a Lead para de abrir sessões; as abertas passam a tarefa como na passagem por cota |
-| Branch desatualizada gerou conflito | A Builder não trouxe a `main` | Regra do passo 5 do Builder; a proteção da `main` exige a branch em dia |
+| Branch desatualizada gerou conflito | A Builder não trouxe a `main` | Regra do passo 6 do Builder ("Confira antes do PR"); com a proteção da `main` ativa, o GitHub também exige a branch em dia |
 | A Builder perguntou à pessoa | Prompt sem a regra | O [prompt](../modelos/prompt-builder.md) manda subir a dúvida para a Lead |
 | "CI verde" aceito como prova | Validação superficial | O checklist da Lead exige abrir o navegador e comparar com os critérios |
 | A Lead virou gargalo | Valida demais, relê tudo | Foco no que mudou; critérios de aceite objetivos desde a issue |
@@ -98,9 +98,9 @@ O [Orca](https://github.com/stablyai/orca) coordena vários agentes de código, 
 
 | Sessões abertas à mão | Com o Orca |
 |---|---|
-| A pessoa abre uma sessão por tarefa e cola o [prompt da Builder](../modelos/prompt-builder.md) | A Lead abre o agente na worktree com `orca orchestration worker-start --agent claude --model claude-opus-5-6`, passando a especificação da tarefa |
+| A pessoa abre uma sessão por tarefa e cola o [prompt da Builder](../modelos/prompt-builder.md) | A Lead abre o agente na worktree com `orca orchestration worker-start --agent claude`, com o modelo e o esforço da tabela do harness da Lead pela trilha, passando a especificação da tarefa |
 | `nova-tarefa.sh` cria a worktree | O Orca cria a worktree (`worker-start --worktree new-child`, ou `orca worktree create`) |
-| A Builder comenta na issue e a pessoa avisa a Lead | O agente pergunta com `orca orchestration ask` e espera; a Lead responde com `orca orchestration reply` |
+| A Builder comenta na issue, e a Lead acompanha pelo `gh issue view --comments` ([decisão 049](../decisoes/049-papeis-e-sessoes.md)) | O agente pergunta com `orca orchestration ask` e espera; a Lead responde com `orca orchestration reply` |
 | A pessoa acompanha cada terminal | A Lead espera com `orca orchestration check --wait` e o painel do Orca avisa quando um agente termina |
 | Portão humano: a sessão para e espera no chat | A Lead cria um portão (`orca orchestration gate-create`) e só o resolve (`gate-resolve`) com a resposta da pessoa |
 | `remover-tarefa.sh` remove a worktree | A Lead libera o agente (`worker-release`) e o Orca remove a worktree (`orca worktree rm`) |
@@ -142,7 +142,7 @@ Cada papel tem um harness, e o harness é a fonte de regras do papel: os prompts
 | Agente | Tema | Como entra | Presença |
 |---|---|---|---|
 | Lead | coordenação, descoberta, spec, plano, validação final (QA) e integração | a pessoa abre | sempre |
-| Designer | UI e UX: identidade, design system e todas as telas no FigCraft (Fase 2, antes do código), registro em `processo/telas/`; não escreve código do produto | sessão que a Lead abre | com interface (Fases 1 e 2, tela nova) |
+| Designer | UI e UX: identidade, design system e todas as telas no FigCraft (Fases 1 e 2, antes do código), registro em `processo/telas/`; não escreve código do produto | sessão que a Lead abre | com interface (Fases 1 e 2, tela nova) |
 | Builder | constrói uma issue: API e dados, interface ou CI e publicação | sessão que a Lead abre, uma sessão por issue; várias ao mesmo tempo quando as issues não colidem | em tarefa de construção |
 | Product | necessidade, requisitos R-xx com o peso, riscos e aceite | guia que a Lead aplica na própria sessão; sessão própria só quando o volume pede | Fases 0 a 2 e requisito novo |
 | Architect | estrutura, contrato da API, decisões técnicas e mapa de riscos de segurança | guia que a Lead aplica na própria sessão; sessão própria só quando o volume pede | decisão técnica, contrato, desenho inicial, mudança de exposição |

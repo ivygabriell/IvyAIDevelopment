@@ -144,7 +144,7 @@ O título começa com `[bug] ` e a issue nasce com a etiqueta `bug`. Qualquer um
 | Plano e passo | Linha | A Lead preenche | "Sem plano" e o motivo, se for o caso |
 | Sessão | Linha | A Lead preenche | O nome da Builder ("Builder #31 · login-expira") e a branch |
 
-O título da seção de arquivos permitidos do bug é "Arquivos que a correção PODE tocar". A política procura a seção "Arquivos que a tarefa PODE tocar", então só a issue de tarefa entra na cobertura pelo plano.
+O título da seção de arquivos permitidos do bug é "Arquivos que a correção PODE tocar". A política lê essa seção como lê a da tarefa, então a issue de bug também cobre o PR pelo plano.
 
 ## As etiquetas
 

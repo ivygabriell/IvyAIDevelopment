@@ -2,6 +2,15 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 33.5.0 (2026-12-26)
+
+Correções de coerência entre o método e o código ([decisão 054](decisoes/054-correcoes-de-coerencia.md)).
+
+- **Issue de bug:** a política lê "Arquivos que a correção PODE tocar", e a issue de bug aprovada passa a cobrir o PR pelo plano.
+- **Primeiro push:** a guarda deixa passar o push da `main` só quando o remoto ainda não a tem, o primeiro push de um repositório vazio. Com a `main` no remoto, ou sem conseguir perguntar, recusa como antes.
+- **Textos:** os núcleos 02 e 05, os status das decisões 031, 034 e 035, a referência do Product, o gabarito dos harnesses e os próximos passos da skill `novo-projeto` acompanham as decisões vigentes. A documentação técnica e a de quem usa descrevem o comportamento novo.
+- **Documentação em dia no CI:** o verificador roda `drift.mjs status`, e uma seção atrás do código falha no CI, e não só no hook do `git push`.
+
 ## 33.4.0 (2026-12-26)
 
 A documentação é só o PDF, e ela cobre cada ponto do método ([decisão 053](decisoes/053-documentacao-so-em-pdf-e-completa.md)).

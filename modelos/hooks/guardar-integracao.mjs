@@ -2,6 +2,7 @@
 // Hook PreToolUse do Claude Code (decisão 027 do método).
 // Bloqueia merge e push fora da política de integração, e o comando que apaga trabalho não commitado (decisão 049). Código 2 bloqueia a ação e devolve o motivo à sessão.
 // Decisão 033: o merge também exige o registro das skills e das personas que a política pede.
+import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NOME_REGISTRO, NOME_SKILLS, avaliarPr, conferirSkills, lerEntrada, lerRegistro, projetoComPolitica } from './registro.mjs';
@@ -46,10 +47,19 @@ for (const trecho of cmd.split(/&&|\|\||;|\n|\|/)) {
   if (sub === 'restore' && (!/\s(--staged|-S)\s/.test(args) || /\s(--worktree|-W)\s/.test(args))) bloquear(DESTRUTIVO);
 }
 
+// A única exceção é o primeiro push de um repositório vazio: o remoto ainda não tem a main.
+// Sem conseguir perguntar ao remoto, a guarda bloqueia, como se a main existisse.
+function mainNoRemoto(trecho) {
+  const args = trecho.replace(/^.*?\bgit\s+push\b/, '').trim().split(/\s+/).filter((t) => t && !t.startsWith('-'));
+  const remoto = args.length > 1 ? args[0] : 'origin';
+  const r = spawnSync('git', ['-C', raiz, 'ls-remote', '--heads', remoto, 'main', 'master'], { encoding: 'utf8', timeout: 20000 });
+  return r.status !== 0 || r.stdout.trim() !== '';
+}
+
 for (const trecho of cmd.split(/&&|\|\||;|\n|\|/)) {
   if (!/\bgit\s+push\b/.test(trecho)) continue;
   if (/(^|\s)(--force|--force-with-lease|-f)(=|\s|$)/.test(trecho)) bloquear('push --force só com a confirmação explícita da pessoa, e quem roda é ela.');
-  if (/\s(\+?\S*:)?(main|master)(\s|$)/.test(trecho.replace(/\bgit\s+push\b/, ''))) bloquear('nada vai direto para a main. Abra um PR.');
+  if (/\s(\+?\S*:)?(main|master)(\s|$)/.test(trecho.replace(/\bgit\s+push\b/, '')) && mainNoRemoto(trecho)) bloquear('nada vai direto para a main. Abra um PR.');
 }
 
 if (/\bgh\s+api\b[^;&|\n]*\/pulls\/\d+\/merge/.test(cmd)) bloquear('integre com gh pr merge N --merge --match-head-commit <SHA>, para a política conferir o PR.');

@@ -51,4 +51,4 @@ Este modelo segue a anatomia das [personas do Agent Skills](https://github.com/a
 - **Chame por:** a Lead, com `worker-start` e o caminho deste harness no `--spec`.
 - **Não chame de outra sessão.** Se for preciso outra revisão ou outro papel, recomende no relatório; quem decide é a Lead.
 
-Fale com a Lead pelo Orca: `orca orchestration send --type escalation` para decisão ou mudança de alcance, e `orca orchestration send --type status` para evidências, decisões e consumo, que ela grava na memória.
+Fale com a Lead pelo Orca: `orca orchestration send --type escalation` para decisão ou mudança de alcance, e `orca orchestration send --type status` para evidências, decisões e consumo, que ela grava na memória. **Sem o Orca**, comente na issue da tarefa: a dúvida, o pedido de decisão e as notas de status. A Lead acompanha pelo `gh issue view --comments` ([decisão 049](../../decisoes/049-papeis-e-sessoes.md)).

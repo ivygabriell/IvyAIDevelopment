@@ -126,7 +126,7 @@ O [`SKILL.md`](../../../../skills/novo-projeto/SKILL.md) prepara um projeto para
 1. Confere que a pasta existe e é um repositório Git. Se não for, pergunta à pessoa antes de rodar `git init`.
 2. Roda o gerador da cópia instalada, `"${CLAUDE_PLUGIN_ROOT}/scripts/novo-projeto.sh" "<pasta>"`. O gerador nunca sobrescreve um arquivo que já existe.
 3. Mostra à pessoa o que foi criado e o que o gerador avisou.
-4. Diz os próximos passos: ajustar os caminhos das áreas sensíveis em `processo/aprovacoes.json` à stack do projeto; com interface, anotar o arquivo `.figcraft` na linha `Telas:` da seção Este projeto do `CLAUDE.md`; fazer o primeiro commit e o push só com a autorização da pessoa; abrir a Lead com `/metodo:lead`.
+4. Diz os próximos passos, na ordem do gerador: o primeiro commit e o push da `main` só com a autorização da pessoa, com o repositório do GitHub ainda vazio, o CI verde e só então a proteção da `main`; a seção Este projeto do `CLAUDE.md` (com interface, o arquivo `.figcraft` na linha `Telas:`) e a memória; os caminhos das áreas sensíveis em `processo/aprovacoes.json` e o check Política de integração obrigatório; a Lead, com `/metodo:lead`.
 
 A skill lê a pasta do projeto e o gerador. Quem escreve no projeto é o gerador.
 
@@ -225,7 +225,7 @@ No fim, o gerador escreve:
 ```text
 Projeto preparado em: <pasta> (método <versão>, Claude Code)
 Próximos passos:
-  1. Faça o primeiro push da main, deixe o CI rodar e só depois ative a proteção da main.
+  1. Faça o primeiro push da main com o repositório do GitHub ainda vazio (a guarda só deixa passar esse), deixe o CI rodar e só depois ative a proteção da main.
   2. Preencha a seção Este projeto do CLAUDE.md (telas e comandos) e processo/memoria-do-projeto.md.
   3. Ajuste os caminhos das áreas sensíveis em processo/aprovacoes.json à stack, e torne obrigatório o check Política de integração.
   4. Abra a Lead com /metodo:lead (plugin metodo) e defina com ela o alvo da primeira entrega. Os hooks da política vêm do plugin.

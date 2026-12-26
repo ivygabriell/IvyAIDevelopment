@@ -196,7 +196,7 @@ checar('fluxo: Fase 7 pede a auditoria de segurança antes da primeira publicaç
 checar('fluxo: Fase 2 modela riscos com security-and-hardening', ((fluxo.split('## Fase 2')[1] || '').split('## Fase 3')[0]).includes('security-and-hardening') && ((fluxo.split('## Fase 2')[1] || '').split('## Fase 3')[0]).includes('mapa de riscos'));
 
 const sessoes = ler('nucleo/02-sessoes-e-papeis.md');
-for (const termo of ['## Quando dividir', '## Quando NÃO dividir', 'Lead', 'Builder', '## Modos de falha'])
+for (const termo of ['## Quando abrir uma Builder', 'Lead', 'Builder', '## Modos de falha'])
   checar(`sessões: ${termo}`, sessoes.includes(termo));
 checar('039: sessões sem limite fixo, uma Builder por issue pronta, limitadas pela colisão e pela cota', ['Sem limite fixo de sessões', 'issue pronta', 'não colide', 'ponto quente', 'O limite é a cota'].every((t) => sessoes.includes(t)) && !sessoes.includes('No máximo **4 sessões**') && !sessoes.includes('Uma Builder por vez'));
 checar('039: modos de falha cobrem a cota esgotada com várias sessões', sessoes.includes('primeiro aviso de limite'));
@@ -850,6 +850,13 @@ checar('026: VERSION é 14.0.0 ou maior', Number(versao.split('.')[0]) >= 14, ve
     checar('027: o hook bloqueia o Write no registro de aprovações', r.status === 2, r.stderr);
     for (const cmd of ['git push -u origin feat/12-login', 'ls -la', 'gh pr create --base main --head feat/x'])
       checar(`027: o hook deixa passar "${cmd}"`, bash(cmd, prBasico).status === 0);
+    // 32.0.0 (decisão 049): a guarda recusa, em qualquer sessão, o comando que apaga trabalho não commitado
+    for (const cmd of ['git reset --hard', 'git reset --hard origin/main', 'git -C ../wt reset --hard HEAD~1', 'git clean -fd', 'git clean -xdf', 'git clean --force', 'git checkout -- .', 'git checkout -- src/app.ts', 'git checkout .', 'git restore .', 'git restore src/app.ts', 'git add . && git restore --worktree src/a.ts', 'cd x; git reset --hard']) {
+      r = bash(cmd, prBasico);
+      checar(`049: a guarda bloqueia "${cmd}"`, r.status === 2 && r.stderr.includes('apaga trabalho'), r.stderr);
+    }
+    for (const cmd of ['git reset', 'git reset --soft HEAD~1', 'git reset src/a.ts', 'git clean -n', 'git checkout -b feat/12-x', 'git checkout main', 'git restore --staged src/a.ts', 'git status'])
+      checar(`049: a guarda deixa passar "${cmd}"`, bash(cmd, prBasico).status === 0);
   } finally {
     rmSync(base, { recursive: true, force: true });
   }
@@ -1621,6 +1628,19 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('047: a referência cita Designing Data-Intensive Applications', r47.includes('*Designing Data-Intensive Applications*'));
   const v = versao.split('.').map(Number);
   checar('047: decisão registrada e VERSION 31.2.0 ou maior', existsSync(join(RAIZ, 'decisoes/047-system-design-e-stack.md')) && (v[0] > 31 || (v[0] === 31 && v[1] >= 2)), versao);
+}
+
+// 32.0.0 (decisão 049): papéis e sessões coerentes com as sessões em paralelo, caminho sem o Orca e a guarda contra comando destrutivo
+{
+  const s49 = ler('nucleo/02-sessoes-e-papeis.md');
+  checar('049: o núcleo 02 não condiciona a divisão a 20 ou 30 minutos nem ao consumo', !/20 a 30 minutos/.test(s49) && !/aguenta o consumo/.test(s49) && s49.includes('## Quando abrir uma Builder'));
+  checar('049: a tabela de modos de falha não fala em Fase A ou Fase B', !/Fase [AB]\b/.test(s49));
+  for (const papel of ['builder', 'designer', 'product', 'architect'])
+    checar(`049: o harness ${papel} diz como falar com a Lead sem o Orca`, /Sem o Orca/.test(ler(`modelos/agentes/${papel}.md`)) && ler(`modelos/agentes/${papel}.md`).includes('comente na issue'));
+  checar('049: a Lead sabe acompanhar as sessões sem o Orca', /Sem o Orca/.test(ler('modelos/agentes/lead.md')) && ler('modelos/agentes/lead.md').includes('gh issue view'));
+  checar('049: o núcleo 02 cita a guarda contra comando destrutivo', s49.includes('git reset --hard') && s49.includes('guardar-integracao.mjs'));
+  const v = versao.split('.').map(Number);
+  checar('049: decisão registrada e VERSION 32.0.0 ou maior', existsSync(join(RAIZ, 'decisoes/049-papeis-e-sessoes.md')) && v[0] >= 32, versao);
 }
 
 // 31.3.0 (decisão 048): Clean Code é o princípio principal, separado dos demais, e a Clean Architecture é a base de toda arquitetura

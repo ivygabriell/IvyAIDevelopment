@@ -69,13 +69,23 @@ Toda tarefa segue o mesmo roteiro de 8 passos: entender, planejar, construir, ve
 
 ## A sua aprovação
 
-![A aprovação de cada mudança. Precisa da sua aprovação, com a etiqueta precisa-da-sua-aprovacao: segurança (login, permissões, segredos, vulnerabilidade), pagamentos, dados (pessoais, migração, exclusão), contrato da API, publicação em produção, o que não se desfaz com git revert e as regras do método. A Lead integra sozinha todo o resto, com a etiqueta lead-integra, mesmo fora do plano: bug, refatoração, teste, documentação, CI e infraestrutura e o resto do Profundo, depois da revisão da trilha.](imagens/aprovacao.svg)
+![Três colunas. Você aprova uma vez, na sessão da Lead: os requisitos e a especificação, a identidade e cada tela, o plano com aprovo o plano ou uma issue nova com aprovo a issue #N, o plano que já traz a publicação e a auditoria de segurança, e toda mudança de escopo. Espera o seu aprovo #N, com a etiqueta precisa-da-sua-aprovacao, o PR que sai do plano e toca segurança, pagamentos, dados, contrato da API, publicação em produção, o que não se desfaz com git revert ou as regras do método. A Lead integra sozinha, com a etiqueta lead-integra, o PR que segue uma issue aprovada, até nas áreas da lista, e bug, refatoração, teste, documentação, CI e infraestrutura, mesmo fora do plano.](imagens/aprovacao.svg)
 
-Um PR fora do plano espera o seu `aprovo #N` quando toca uma destas áreas. São elas segurança, pagamentos, dados, contrato da API (o que outros sistemas esperam dele), publicação em produção, o que não volta com `git revert` e as regras do método. As regras ficam na lista para que um agente não afrouxe o guarda que o vigia.
+A integração é automática enquanto o plano não muda. Você aprova uma vez, na sessão da Lead, os requisitos e a especificação, a identidade e cada tela, e o plano, escrevendo `aprovo o plano`. Uma issue nova no meio do caminho se aprova com `aprovo a issue #N`. O plano já traz a publicação e a auditoria completa de segurança, com o custo estimado, e por isso aprová-lo autoriza as duas.
 
-O resto a Lead integra depois da revisão da trilha, inclusive CI e infraestrutura, e lista no resumo por marco. Você pode reverter qualquer item. Na lista de PRs do GitHub, a etiqueta `precisa-da-sua-aprovacao` mostra quais esperam por você, e `lead-integra` marca os outros.
+Daí em diante, a Lead integra em loop todo PR que fecha uma issue aprovada (`Closes #N`) e só toca os arquivos que ela permite, até em login, pagamentos ou dados. O guarda confere esse encaixe antes do merge. A trilha não muda: no Profundo, o PR passa por todas as personas.
 
-O que segue o escopo aprovado é automático. Você escreve `aprovo o plano` uma vez, e a Lead integra em loop todo PR que segue uma issue aprovada, até nas áreas da lista. O guarda confere que o PR só toca os arquivos que a issue permite. Ela só chama você quando o plano muda, quando falta descoberta ou para aprovar as telas. [Portões de aprovação](nucleo/01-fluxo-de-ponta-a-ponta.md#portões-de-aprovação)
+O loop para e chama você em três casos:
+
+- **Desvio do plano:** o PR toca um arquivo fora da issue, traz um critério de aceite novo, faz uma tarefa que não está no plano ou segue uma issue editada depois da sua aprovação. Se esse PR toca segurança, pagamentos, dados, contrato da API (o que outros sistemas esperam dele), publicação em produção, o que não volta com `git revert` ou as regras do método, ele recebe a etiqueta `precisa-da-sua-aprovacao` e espera o seu `aprovo #N`. As regras ficam na lista para que um agente não afrouxe o guarda que o vigia.
+- **Descoberta:** uma ambiguidade que a especificação não resolve, uma falha sem correção óbvia ou um caminho melhor, que muda o plano.
+- **Telas:** cada tela nova passa por você.
+
+Fora da lista, a Lead integra sozinha, com a etiqueta `lead-integra`, mesmo o que não estava no plano: um bug, uma refatoração, um teste, a documentação, CI e infraestrutura. Tudo depois do CI verde e da revisão da trilha, e tudo entra no resumo por marco, que você lê quando quiser. Você pode reverter qualquer item.
+
+Também ficam com você: custo fora do plano, aceitar um risco ou deixar aberto um achado `critical` ou `high`, publicar ou auditar fora do plano, apagar dados ou branches, reescrever o histórico, `push --force` e incidentes. Na dúvida, a Lead pergunta.
+
+Só vale a frase escrita por você na sessão da Lead, e ela precisa ser inequívoca: "parece bom" não aprova. Comentário, etiqueta ou review no GitHub não valem, porque os agentes usam a sua conta. O `aprovo #N` vale para o commit em que o PR está, e um commit novo pede outra aprovação. [Portões de aprovação](nucleo/01-fluxo-de-ponta-a-ponta.md#portões-de-aprovação)
 
 ## Tecnologias e conceitos
 
@@ -93,7 +103,7 @@ Todo projeto parte da **Clean Architecture**. A regra de negócio fica no centro
 
 ### A documentação do produto
 
-A `metodo:project-showcase` faz três documentos do produto, na identidade visual dele: o README, a documentação técnica e, quando há alguém usando uma interface, a documentação de quem usa, cada uma também num PDF único. Eles nascem numa issue do plano, antes da primeira publicação. O arquivo `docs/showcase.json` liga cada seção ao código que ela explica, e um hook recusa o `git push` quando o código muda e o texto não. Este README segue a mesma regra.
+A `metodo:project-showcase` faz três documentos do produto, na identidade visual dele: o README, a documentação técnica e, quando há alguém usando uma interface, a documentação de quem usa, cada uma num PDF único. A pasta da documentação guarda só o PDF, e as páginas em Markdown ficam como fonte. A documentação técnica cobre cada peça, papel, fluxo e regra, com todos os pontos. Eles nascem numa issue do plano, antes da primeira publicação. O arquivo `docs/showcase.json` liga cada seção ao código que ela explica, e um hook recusa o `git push` quando o código muda e o texto não. Este README segue a mesma regra.
 
 ### Jira, opcional
 
@@ -130,7 +140,7 @@ O último comando cria o `CLAUDE.md`, a política e o CI e termina com a lista d
 | Escreve `aprovo #N` só nos PRs que saíram do plano | Integra os outros e envia o resumo por marco |
 | Acompanha pelo resumo por marco | Publica quando chega a issue de publicação e confere o site no ar |
 
-O passo a passo completo, com a saída de cada comando, está nos [primeiros passos](docs/user/getting-started.md).
+O passo a passo completo, com a saída de cada comando, está na [documentação de quem usa](docs/user/documentacao-de-quem-usa.pdf).
 
 ## Instalação em detalhe
 
@@ -169,8 +179,8 @@ claude --plugin-dir ./IvyAIDevelopment   # testa o plugin local, sem instalar
 
 ## Documentação
 
-- [Guia de quem usa](docs/user/README.md): os primeiros passos, do plugin ao plano aprovado, uma página por tarefa e os problemas comuns. Em PDF: [documentação de quem usa](docs/user/documentacao-de-quem-usa.pdf).
-- [Documentação técnica](docs/technical/README.md): as regras de negócio com exemplo e prova, a arquitetura, as decisões importantes e a operação. Em PDF: [documentação técnica](docs/technical/documentacao-tecnica.pdf).
+- [Documentação técnica (PDF)](docs/technical/documentacao-tecnica.pdf): o método por dentro, ponto por ponto. Traz o fluxo de cada fase, cada papel e cada sessão, as skills e os testes, a política e os hooks, Git e CI, o plugin e o gerador, a documentação do produto, as regras de negócio com exemplo e prova e todas as decisões.
+- [Documentação de quem usa (PDF)](docs/user/documentacao-de-quem-usa.pdf): cada etapa do método vista por você, os comandos e as frases que valem, um guia por tarefa e os problemas comuns.
 - [Consulta](docs/reference.md): as tabelas de skills, personas e papéis e o que o gerador cria.
 
 ## Por dentro
@@ -182,7 +192,7 @@ claude --plugin-dir ./IvyAIDevelopment   # testa o plugin local, sem instalar
 | [`modelos/`](modelos/) | Os harnesses, as referências e os hooks, que as sessões usam da cópia do método, e os arquivos que o gerador copia para o projeto |
 | [`decisoes/`](decisoes/) | Por que cada regra mudou |
 | [`planos/`](planos/), [`scripts/`](scripts/) e [`imagens/`](imagens/) | Planos de mudança, gerador, verificador e atualizador das fontes, e as figuras e os PDFs, gerados por `imagens/src/figuras.mjs` e `imagens/src/pdfs.mjs` na identidade visual do portfólio |
-| [`docs/`](docs/) | A documentação de quem usa, a técnica, as tabelas de consulta e o mapa que liga a documentação ao código |
+| [`docs/`](docs/) | Os dois PDFs da documentação, as tabelas de consulta e o mapa que liga a documentação ao código. A fonte dos PDFs fica em `imagens/src/pdf/` |
 
 ## Limites, ajuda e contribuição
 

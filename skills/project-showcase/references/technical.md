@@ -21,7 +21,9 @@ O que não está em nenhum desses arquivos nem foi visto rodando vira pergunta p
 
 ## Os arquivos
 
-Ficam em `docs/technical/`, com um índice em `docs/technical/README.md`. Crie só o que tem conteúdo real. A documentação inteira sai também num PDF único, `docs/technical/documentacao-tecnica.pdf`, com capa, sumário, a apresentação do produto e um capítulo por página, como em [documents.md](documents.md#pdf-da-documentação).
+A entrega é o PDF único `docs/technical/documentacao-tecnica.pdf`, e a pasta `docs/technical/` guarda só ele. O PDF tem capa, sumário, a apresentação do produto e um capítulo por arquivo, como em [documents.md](documents.md#pdf-da-documentação). Os arquivos abaixo são a fonte do PDF e ficam em `docs/assets/src/documentacao/tecnica/`, junto da apresentação.
+
+**A documentação técnica cobre todos os pontos do sistema, sem omitir nenhum.** Cada peça, papel, fluxo, regra, configuração, comando e decisão que existe no projeto tem a sua seção, com todos os passos, entradas, saídas, exceções e mensagens que a fonte traz. Se a fonte tem nove passos, o capítulo tem os nove. Quando o sistema tem mais assuntos que a tabela abaixo, como os papéis de um time de agentes ou as fases de um processo, cada assunto ganha o seu arquivo. Toda afirmação cita o arquivo de origem.
 
 | Arquivo | O que responde | Mídia |
 |---|---|---|

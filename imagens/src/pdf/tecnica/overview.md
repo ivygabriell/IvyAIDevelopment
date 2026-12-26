@@ -2,7 +2,7 @@
 
 O IvyAIDevelopment é um método para construir software com agentes no Claude Code. Ele chega a um projeto como o plugin `metodo` e decide três coisas: quem faz cada parte do trabalho, quanto cada mudança é verificada e quais mudanças esperam a aprovação da pessoa dona do produto.
 
-![Diagrama de contexto. Você pede, responde e aprova na sessão da Lead, dentro do Claude Code com o plugin metodo. Abaixo, quatro sistemas: o GitHub, o Agent Skills, a security-audit e, por MCP, o FigCraft, o Jira e o Orca.](../../imagens/contexto.svg)
+![Diagrama de contexto. Você pede, responde e aprova na sessão da Lead, dentro do Claude Code com o plugin metodo. Abaixo, quatro sistemas: o GitHub, o Agent Skills, a security-audit e, por MCP, o FigCraft, o Jira e o Orca.](../../../contexto.svg)
 
 ## Para quem é
 
@@ -26,8 +26,8 @@ O verificador, `node scripts/verificar.mjs`, roda no CI a cada PR. Ele e o hook 
 
 ## Restrições
 
-- **Só o Claude Code.** Os hooks só enxergam comandos dados por ele ([decisão 024](../../decisoes/024-so-claude-code.md)). Um merge feito pelo site do GitHub não passa pela guarda.
-- **Duas fontes de skills:** o Agent Skills, do Addy Osmani, e a `security-audit`, da Cloudflare ([decisão 023](../../decisoes/023-addy-e-cloudflare-como-fontes.md)).
+- **Só o Claude Code.** Os hooks só enxergam comandos dados por ele ([decisão 024](../../../../decisoes/024-so-claude-code.md)). Um merge feito pelo site do GitHub não passa pela guarda.
+- **Duas fontes de skills:** o Agent Skills, do Addy Osmani, e a `security-audit`, da Cloudflare ([decisão 023](../../../../decisoes/023-addy-e-cloudflare-como-fontes.md)).
 - **Repositório público, com a `main` sem proteção no GitHub.** A regra de uma branch e um PR por mudança depende da sessão que mantém o método.
 - **Área sensível pelo caminho.** A política reconhece uma área sensível pelo caminho do arquivo, e os caminhos diferenciam maiúsculas de minúsculas: `src/Auth/` escapa de `**/auth/**`.
-- **Pouco uso real.** Boa parte das decisões foi aceita pela pessoa sem um projeto real por trás, e o status de cada uma diz isso. A [Fase 9](../../nucleo/01-fluxo-de-ponta-a-ponta.md) traz de volta o que um projeto ensinar.
+- **Pouco uso real.** Boa parte das decisões foi aceita pela pessoa sem um projeto real por trás, e o status de cada uma diz isso. A [Fase 9](../../../../nucleo/01-fluxo-de-ponta-a-ponta.md) traz de volta o que um projeto ensinar.

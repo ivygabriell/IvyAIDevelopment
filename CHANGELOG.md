@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 33.4.0 (2026-12-26)
+
+A documentação é só o PDF, e ela cobre cada ponto do método ([decisão 053](decisoes/053-documentacao-so-em-pdf-e-completa.md)).
+
+- **Só o PDF:** `docs/technical/` e `docs/user/` guardam só o PDF. As páginas viram a fonte, em `imagens/src/pdf/tecnica/` e `imagens/src/pdf/de-quem-usa/`, e o `pdfs.mjs` recusa gerar o PDF quando uma página da fonte fica de fora. O README leva direto aos dois PDFs.
+- **Documentação técnica completa:** capítulos novos para o fluxo de cada fase, cada papel, as sessões, as skills e os testes, a política e cada hook, Git e CI, as referências, o plugin e o gerador e a documentação do produto. As regras de negócio vão de 8 para 26, e a tabela de decisões traz todas. O verificador confere que ela cita cada papel, fase, skill, hook e decisão.
+- **Documentação de quem usa completa:** cada etapa, da Fase 0 à Fase 9, os comandos e as frases que valem e um guia para cada momento em que a pessoa age.
+- **A sua aprovação no README:** o texto e a figura seguem a aprovação pelo plano: a integração é automática enquanto o plano não muda, e o `aprovo #N` só vale para o PR que sai do plano e toca a lista.
+- **Skill:** a `project-showcase` passa a pedir a pasta da documentação só com o PDF, a fonte em `docs/assets/src/documentacao/` e a cobertura de todos os pontos. Os títulos da fonte dos PDFs também não perguntam.
+
 ## 33.3.0 (2026-12-26)
 
 O README mostra como o produto foi feito e como usar, sem história, e cada documentação sai num PDF único ([decisão 052](decisoes/052-readme-sem-historia-e-pdf-unico.md)).

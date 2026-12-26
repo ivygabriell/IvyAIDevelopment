@@ -18,7 +18,7 @@ Nome, uma frase e o motivo ocupando a cena. Desenhe o motivo em SVG para este pr
 
 Um diagrama responde uma pergunta. Comece listando as peças e as ligações encontradas no código, e o arquivo de cada uma.
 
-- **Mapa geral:** 4 a 7 peças, para quem nunca viu. **Fluxo:** um por imagem, setas numeradas na ordem. **Mapa completo:** só em `docs/technical/architecture.md`.
+- **Mapa geral:** 4 a 7 peças, para quem nunca viu. **Fluxo:** um por imagem, setas numeradas na ordem. **Mapa completo:** só no capítulo de arquitetura da documentação técnica.
 - Use a forma do assunto: linha do tempo, camadas, ciclo, estados, antes e depois. Caixas com setas são uma opção, não o padrão.
 - **Os números do fluxo são os do texto.** Cada passo leva o número, um verbo curto e o nome da peça; o texto ao lado explica o motivo.
 - Cada peça mostra o nome técnico e, embaixo, o papel em palavras comuns: "Fila" e "guarda os pedidos até alguém atender".

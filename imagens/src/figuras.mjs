@@ -190,6 +190,48 @@ ${corpo}
   console.log(`ok: imagens/${nome}`);
 }
 
+// Quem aprova cada coisa, pela decisão 041 e pelos portões do núcleo 01: o que você aprova uma vez,
+// o que espera o seu aprovo #N (o PR que sai do plano e toca a lista) e o que a Lead integra sozinha.
+function quebra(texto, max = 33) {
+  const linhas = [''];
+  for (const p of texto.split(' ')) {
+    const atual = linhas[linhas.length - 1];
+    if (atual && (atual + ' ' + p).length > max) linhas.push(p);
+    else linhas[linhas.length - 1] = atual ? `${atual} ${p}` : p;
+  }
+  return linhas;
+}
+function coluna({ x, cls, ponto, titulo, pilula, nota, itens }) {
+  const L = 292;
+  const partes = [`<rect class="${cls}" x="${x}" y="94" width="${L}" height="404" rx="18" stroke-width="1.5"/>`, `<text class="b" x="${x + 20}" y="130">${esc(titulo)}</text>`];
+  let y = 150;
+  if (pilula) {
+    const w = pilula.texto.length * 7.9 + 22;
+    partes.push(`<rect class="${pilula.cls}" x="${x + 20}" y="${y - 4}" width="${w.toFixed(0)}" height="24" rx="12"/><text class="code ptext" x="${(x + 20 + w / 2).toFixed(1)}" y="${y + 12}" text-anchor="middle">${esc(pilula.texto)}</text>`);
+    y += 34;
+  }
+  if (nota) { quebra(nota, 36).forEach((l, i) => partes.push(`<text class="s m" x="${x + 20}" y="${y + 10 + i * 18}">${esc(l)}</text>`)); y += 18 * quebra(nota, 36).length + 14; }
+  y += 14;
+  for (const item of itens) {
+    const ls = quebra(item);
+    partes.push(`<circle class="${ponto}" cx="${x + 26}" cy="${y - 4.5}" r="4"/>`);
+    ls.forEach((l, i) => partes.push(`<text class="s" x="${x + 40}" y="${y + i * 18}">${esc(l)}</text>`));
+    y += 18 * ls.length + 13;
+  }
+  return partes.join('\n');
+}
+function aprovacao() {
+  const corpo = [
+    coluna({ x: 30, cls: 'gate', ponto: 'dgate', titulo: 'Você aprova uma vez', nota: 'Na sessão da Lead, antes de construir.', itens: ['Os requisitos e a especificação', 'A identidade e cada tela', 'O plano, com aprovo o plano, ou uma issue nova, com aprovo a issue #N', 'O plano já traz a publicação e a auditoria de segurança, com o custo', 'Toda mudança de escopo ou de critério de aceite'] }),
+    coluna({ x: 334, cls: 'deep', ponto: 'dgate', titulo: 'Espera o seu aprovo #N', pilula: { cls: 'pgate', texto: 'precisa-da-sua-aprovacao' }, nota: 'O PR que sai do plano e toca:', itens: ['Segurança: login, permissões, segredos', 'Pagamentos e cobrança', 'Dados: pessoais, migração, exclusão', 'Contrato da API', 'Publicação em produção', 'O que não se desfaz com git revert', 'As regras do método'] }),
+    coluna({ x: 638, cls: 'basic', ponto: 'dbasic', titulo: 'A Lead integra sozinha', pilula: { cls: 'pbasic', texto: 'lead-integra' }, nota: 'Depois do CI verde e da revisão da trilha.', itens: ['O PR que segue uma issue aprovada, até nas áreas da lista', 'Bug, refatoração, teste e documentação, mesmo fora do plano', 'CI e infraestrutura', 'Tudo entra no resumo por marco, e você pode reverter'] }),
+    '<text class="s m" x="30" y="528">Também ficam com você: custo fora do plano, risco aceito, apagar dados, push --force e incidentes.</text>',
+    '<text class="s m" x="30" y="548">Só vale a frase escrita na sessão da Lead. Comentário ou review no GitHub não vale, e um commit novo pede outra.</text>',
+  ].join('\n');
+  const desc = 'Três colunas. Você aprova uma vez, na sessão da Lead: os requisitos e a especificação, a identidade e cada tela, o plano com aprovo o plano ou uma issue nova com aprovo a issue #N, o plano que já traz a publicação e a auditoria de segurança, e toda mudança de escopo. Espera o seu aprovo #N, com a etiqueta precisa-da-sua-aprovacao, o PR que sai do plano e toca segurança, pagamentos, dados, contrato da API, publicação em produção, o que não se desfaz com git revert ou as regras do método. A Lead integra sozinha, com a etiqueta lead-integra, o PR que segue uma issue aprovada, até nas áreas da lista, e bug, refatoração, teste, documentação, CI e infraestrutura, mesmo fora do plano. Também ficam com você o custo fora do plano, o risco aceito, apagar dados, push --force e incidentes. Comentário ou review no GitHub não vale.';
+  diagrama('aprovacao.svg', 960, 572, 'A sua aprovação e a da Lead', 'Você aprova o escopo uma vez. Depois, só o PR que sai do plano e tem impacto espera você.', desc, corpo);
+}
+
 // C4, nível 1: o método e os sistemas em volta dele.
 function contexto() {
   const corpo = [
@@ -238,5 +280,6 @@ banner();
 capa();
 contexto();
 conteineres();
-for (const nome of ['fluxo.svg', 'caminho-do-pr.svg', 'trilhas.svg', 'aprovacao.svg']) restilizar(nome);
+for (const nome of ['fluxo.svg', 'caminho-do-pr.svg', 'trilhas.svg']) restilizar(nome);
+aprovacao();
 restilizar('equipe.svg', botsDaEquipe);

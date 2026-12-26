@@ -625,10 +625,11 @@
         "decisoes/051-documentacao-em-pdf-e-titulos-sem-pergunta.md": "47973315ead5",
         "decisoes/052-readme-sem-historia-e-pdf-unico.md": "ab57b9272b22",
         "decisoes/053-documentacao-so-em-pdf-e-completa.md": "65d21079b8f9",
-        "decisoes/054-correcoes-de-coerencia.md": "783915dae2e9",
+        "decisoes/054-correcoes-de-coerencia.md": "61d33d64d67a",
         "decisoes/_modelo-decisao.md": "08fc16e503ac"
       },
-      "text": "269f14bcaed3"
+      "text": "269f14bcaed3",
+      "note": "a 054 só ganhou o item do CI; a linha da tabela continua certa"
     },
     {
       "doc": "imagens/src/pdf/de-quem-usa/etapas.md",

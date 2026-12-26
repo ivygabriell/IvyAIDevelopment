@@ -12,7 +12,18 @@ O GitHub define o README pelas perguntas que ele responde ([About READMEs](https
 - onde pedir ajuda;
 - quem mantém e contribui.
 
-As perguntas guiam quem escreve e nunca viram título. O README responde todas com o que o projeto tem: se não há canal de ajuda, a resposta é a issue do repositório.
+O README responde todas, mas as perguntas guiam só quem escreve e nunca aparecem no README: nada de pergunta como título, rótulo em negrito, coluna de tabela ou pergunta ao leitor. Quem lê recebe uma explicação corrida e, ao terminar, já sabe as respostas, como em [writing.md](writing.md#termos-técnicos). A resposta usa o que o projeto tem: se não há canal de ajuda, é a issue do repositório.
+
+## Imagens, GIFs e vídeos
+
+O README conta a história em duas linguagens, o texto e a mídia, e cada uma se sustenta sozinha. Ele mantém:
+
+- o **banner**, com o nome e a frase do projeto;
+- o **diagrama** geral e um diagrama numerado por fluxo principal ([images.md](images.md));
+- a **captura** de cada estado de tela que a explicação cita;
+- o **GIF** da ação principal, logo no começo, e o **vídeo** da demonstração completa, com o quadro parado apontando para ele ([motion.md](motion.md)).
+
+Toda mídia responde a uma pergunta da seção onde está e segue a identidade do projeto. Uma mídia que não responde a nada sai, e uma seção que pede mídia não fica só no texto.
 
 ## Ordem do README
 
@@ -40,7 +51,8 @@ Se o README for longo, ponha um índice depois do GIF e uma ligação direta par
 
 ## Conferir
 
-- [ ] As cinco perguntas do GitHub têm resposta, sem aparecer como título.
+- [ ] As cinco perguntas do GitHub têm resposta, e nenhuma aparece no texto.
+- [ ] O README tem o GIF ou a captura do fluxo principal, o diagrama geral e um diagrama por fluxo, e o vídeo quando há demonstração completa.
 - [ ] O banner, os diagramas e as capturas seguem a identidade do projeto.
 - [ ] A seção Documentação leva a cada documento que existe, e nenhum link está quebrado.
 - [ ] A conferência de [writing.md](writing.md#conferir-a-explicação) passou.
